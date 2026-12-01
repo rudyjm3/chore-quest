@@ -1,4 +1,6 @@
-# Build health report — Phase 1 foundation
+# Build health report — Phases 1–5
+
+This is a chronological record. Statements inside an earlier phase describe the state at that time; the Phase 5 slice 4 section is the latest implementation snapshot. Current open work is tracked in `NEXT_STEPS.md` and `PHASE_6_SCOPE.md`.
 
 Date: 2026-11-11 · Branch: `ccr-8753e764-e4q7i6` · Environment: Linux sandbox, Node 22.23, pnpm 10.28,
 PostgreSQL 16 (local cluster), Chromium 1243 (pre-installed Playwright browser).

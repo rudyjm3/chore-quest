@@ -206,8 +206,8 @@ More: [docs/gameplay/GAME_ENGINE.md](docs/gameplay/GAME_ENGINE.md),
 - Server state is the source of truth and is read by server components on each request.
 - Mutations go through server actions returning `ActionResult<T>`; `ActionForm` shows errors/toasts
   and `revalidatePath` refreshes the view.
-- Ephemeral client state (puzzle taps, dialog open/closed) stays in component state. Zustand is
-  reserved for the richer game scenes in Phase 4 (animation/UI state only, never rewards).
+- Ephemeral client state (puzzle taps, dialog open/closed) stays in component state. Zustand is used
+  for richer game-scene animation/UI state and the device-local sound preference only; rewards and progress remain server-owned.
 
 ## Error handling
 
