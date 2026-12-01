@@ -147,9 +147,8 @@ Locations: Quest Board, Dig Site (stage 1, needs 5 map fragments held), Chest Ca
 
 ## Art direction (reference)
 
-Polished colourful 3D-cartoon illustration, tropical pirate environments, wooden/parchment UI, big
-readable markers, friendly characters, clear distinction between playable locations and decoration. All
-current assets are flat-colour placeholders flagged `placeholder: true` in the manifest.
+Polished colourful 2.5D/3D-cartoon illustration, tropical pirate environments, wooden/parchment UI, big
+readable markers, friendly characters, clear distinction between playable locations and decoration. The approved direction, production palette, camera and export rules are in [`../../design/PRODUCTION_VISUAL_STYLE_GUIDE.md`](../../design/PRODUCTION_VISUAL_STYLE_GUIDE.md). All current manifest assets remain flat-colour placeholders flagged `placeholder: true`.
 
 ## Home Port scene: design note and status
 
@@ -166,8 +165,8 @@ the cove requires a `map-fragment` and rewards the `cove-pearl` collectible; Pip
   client-only Zustand.
 - **Lighthouse.** A once-per-day "look out to sea" interaction that surfaces the next unlock hint for the current chapter; the text is read-only
   chapter config (`hint`), the daily limit is the small `lighthouse.lastLookDate` state key written by `lookOutFromLighthouse` (ADR 0017).
-- **Hidden cove.** Gated by an achievement or collectible (`requiresItemKey`, reusing ADR 0012 rules); the first visit grants a small one-time
-  reward through `grantItem` with a `sourceKey` per child and cove. Needs an ADR before it is built because it adds a reward source.
+- **Hidden cove.** Gated by a collectible (`requiresItemKey`, reusing ADR 0012 rules); the first visit grants a small one-time
+  reward through `grantItem` with a `sourceKey` per child and cove (implemented under ADR 0014).
 - **Pip dialogue.** Static, theme-authored lines keyed by situation (`greeting`, `quest-complete`, `low-supplies`), selected by pure functions over engine state.
   No free text, no external services, no child data.
 - All artwork continues to go through the asset manifest with placeholders.

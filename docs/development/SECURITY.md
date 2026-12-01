@@ -27,13 +27,15 @@
   rate limited. The reset request never reveals whether an address exists. Mail links are never logged.
 - **Post-auth redirects** only accept same-site relative paths (`safeNext`).
 - **PIN reset** revokes all of the child's sessions. **Family code rotation** (OWNER) invalidates the old code immediately.
-- **Dev email driver** stores links in `email_outbox`; in production it logs a warning (mail is not delivered) and `/dev/outbox` returns 404.
+- **Email outbox** holds parent addresses and live links for up to 7 days, with both drivers (ADR 0023): database access and
+  backups must be restricted accordingly. In production `/dev/outbox` returns 404, and the `dev` driver logs a warning (mail is not
+  delivered). `EMAIL_API_KEY` is server-only; provider responses are never stored or logged.
 
 ## Deferred (tracked in ROADMAP.md)
 
 - Content-Security-Policy (after the asset/CDN decision), HSTS at the platform level.
 - Edge rate limiting for child sign-in and health endpoint (Better Auth covers parent endpoints only).
-- A real email provider (verification/reset/invites currently use the development driver), 2FA for parents.
+- Going live with the email provider (account, DNS and smoke test; see EMAIL.md), 2FA for parents.
 - Dependency scanning in CI (`pnpm audit`, Dependabot/Renovate).
 - Session device listing / "sign out everywhere" for parents.
 - Formal threat model and penetration test before pilot.

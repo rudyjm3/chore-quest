@@ -1,8 +1,8 @@
 import type { DbClient } from "@/lib/db/prisma";
-import { pruneOutbox } from "@/lib/email/dev-driver";
 import { log } from "@/lib/logging";
 import { addDays, localDateToDb, todayIn, type LocalDate } from "@/lib/utils/dates";
 
+import { pruneOutbox } from "./email-outbox.service";
 import { pruneNotifications } from "./notification.service";
 import { reprocessPendingCompletions } from "./progression.service";
 import { ensureRoutineRuns } from "./routine.service";

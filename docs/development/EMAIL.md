@@ -1,29 +1,58 @@
 # Email
 
 Parents receive three kinds of mail: **email verification**, **password reset** and **guardian invitations**.
-Application code never talks to a mail vendor; it calls `getEmailSender().send(message)` (`src/lib/email`).
+Application code never talks to a mail vendor; it calls `getEmailSender().send(message)` (`src/lib/email`; every `email_outbox` write is in `src/server/services/email-outbox.service.ts`, selection in `email-sender.service.ts`). `src/lib` cannot import `src/server`, so the entry point registers a factory: `src/instrumentation.ts` (Next runs `register` once before the server handles requests) validates the environment and calls `registerEmailSenderFactory(() => createConfiguredEmailSender(prisma))`. `createConfiguredEmailSender(db)` takes its client as an argument and nothing registers on import. Entry points outside Next must register explicitly with their own root client: `prisma/seed-dev.ts` registers with the seed's client, and integration tests call `resetEmailSenderRegistryForTests()` then `registerEmailSenderFactory(() => createConfiguredEmailSender(db))` with the test client. Before registration `getEmailSender()` throws instead of dropping mail, and registering a different factory twice throws (the same factory is a no-op). Mail is plain text and
+contains no child data.
 
-## Today: the development driver (`EMAIL_DRIVER=dev`)
+| `EMAIL_DRIVER`  | Delivery                              | Needs                         |
+| --------------- | ------------------------------------- | ----------------------------- |
+| `dev` (default) | None: stored in `email_outbox`        | Nothing                       |
+| `resend`        | Resend HTTPS API (ADR 0023), recorded | `EMAIL_API_KEY`, `EMAIL_FROM` |
 
-- Nothing is delivered. Each message is stored in the `email_outbox` table; only its _kind_ is logged (addresses and links are
-  PII/secrets and are never logged).
+## The outbox
+
+Every message gets one `email_outbox` row. `dev` writes it as `SENT` at once. With `resend` it starts `PENDING` and ends `SENT` (with
+the provider message id) or `FAILED` (with `lastErrorCode`: `timeout`, `network_error`, `provider_rejected` or `invalid_response`).
+Nothing is resent automatically.
+
+Rows hold **parent email addresses and short-lived secret links**. They must never be exposed outside the development outbox or
+operational database access, including through backups. The maintenance job deletes rows of every status after 7 days. Addresses,
+bodies, links, keys and provider responses are never logged.
+
+If the provider accepts a message but the `SENT` update fails, the send still succeeds for the caller, the row stays `PENDING` and
+`email.outbox_success_update_failed` is logged with the row id. Reconcile it against the provider dashboard; do not resend it. Any other
+old `PENDING` row (for example after a process stopped mid-send) is ambiguous too: check the dashboard before resending.
+
+## The development driver (`EMAIL_DRIVER=dev`)
+
 - Local development: open <http://localhost:3000/dev/outbox> to read the latest 20 messages and click the link. The page returns 404 when
   `NODE_ENV=production`.
-- Tests: `latestOutboxMessage(db, to, kind)` and `extractLink(text)` in `src/lib/email/dev-driver.ts` (integration); `tests/e2e/outbox.ts` (e2e).
-- Old rows are pruned after 7 days by the maintenance job.
+- Tests: `latestOutboxMessage(db, to, kind)` in `src/server/services/email-outbox.service.ts` and `extractLink(text)` in `src/lib/email/extract-link.ts` (integration); `tests/e2e/outbox.ts` (e2e).
 - Guardian invitations additionally show the invite link **once** to the owner after creation, so a household works even when no mail is
   delivered.
-- Verification and reset mail cannot reach a real inbox with this driver. A deployment with no provider should set
-  `REQUIRE_EMAIL_VERIFICATION=false` (otherwise nobody can sign in), and should treat password reset as unavailable.
+- Verification and reset mail cannot reach a real inbox with this driver. A production start logs `email.dev_driver_in_production` on
+  first use.
 
-## Plugging in a real provider (not done: no paid service was signed up for)
+## What users see when delivery fails
 
-1. Add `src/lib/email/<provider>-driver.ts` exporting `createXxxEmailSender(config): EmailSender` that maps an `EmailMessage`
-   (`kind`, `to`, `subject`, plain-text `text`) to the provider's API and throws if the message was not accepted.
-2. Add the provider's secrets to `src/lib/env.ts` (server-only), `.env.example`, `docs/development/ENVIRONMENT.md`, the README table and the CI
-   workflow (use a dummy value in CI).
-3. Extend `EMAIL_DRIVER` in `src/lib/env.ts` (e.g. `z.enum(["dev", "resend"])`) and the `switch` in `src/lib/email/index.ts`.
-4. Set `EMAIL_DRIVER`, keep `REQUIRE_EMAIL_VERIFICATION=true`, and verify the sending domain (SPF/DKIM) with the provider.
-5. Do not log message bodies, links or recipient addresses. Keep the copy plain text and free of child data.
+- Guardian invitation: the invitation stays valid and the owner is told the mail was not sent and given the link.
+- Verification (sign-up, sign-in) and password reset: Better Auth logs the error and the screen still reports success (ADR 0023). Watch
+  for `FAILED` rows.
 
-Any provider with an HTTPS API or SMTP fits the interface; no other code changes are needed.
+## Going live with Resend
+
+1. Create the Resend account and verify the sending domain by publishing the SPF and DKIM records it lists. Also publish a DMARC record
+   (`_dmarc.<domain>`; start with `p=none` and tighten once reports look clean).
+2. Add `EMAIL_API_KEY` (a key limited to sending) and `EMAIL_FROM` (a `no-reply` address on that domain, for example
+   `Chore Quests <no-reply@example.com>`) to the deployment secret store. Never commit either key or put it in a `NEXT_PUBLIC_*` name.
+3. Set `EMAIL_DRIVER=resend` and keep `REQUIRE_EMAIL_VERIFICATION=true`. The server refuses to start with incomplete values.
+4. Smoke test: send a verification, a password reset and a guardian invitation to test parent accounts. Confirm acceptance in the
+   provider dashboard and arrival in the inbox, without copying addresses or links into an issue or log.
+5. Roll back with `EMAIL_DRIVER=dev`. If the site stays public, also set `REQUIRE_EMAIL_VERIFICATION=false` and treat verification and
+   reset as unavailable until delivery is restored.
+
+## Adding another provider
+
+Add `src/lib/email/<provider>-driver.ts` returning a `ProviderEmailSender` that throws `EmailDeliveryError`, extend `EMAIL_DRIVER` and
+its validation in `src/lib/env.ts`, wrap it with `createAuditedEmailSender` in `src/server/services/email-sender.service.ts`, and update `.env.example`,
+`ENVIRONMENT.md`, the README table and CI.

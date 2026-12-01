@@ -27,7 +27,7 @@ Depends on: Phase 1. Delivered in the Phase 2 branch; see `docs/BUILD_HEALTH_REP
 
 - ✅ Guardian invitations by email (hashed single-use tokens, 7-day expiry, audit; link shown to the owner as a fallback) and membership management UI
 - ✅ Email verification + password reset (Better Auth) behind the `EmailSender` interface; development driver only (ADR 0008)
-- ⬜ **Plug in a real email provider** (deliberately not chosen: no paid service was signed up for). Steps in `docs/development/EMAIL.md`
+- ✅ **Real email provider**: Resend driver built in Phase 6 (ADR 0023); going live is a deployment task
 - ✅ Child profiles: fixed avatar set, archive/restore UI, PIN reset UX (confirm + sign-out everywhere), family code rotation
 - ✅ Task library UI: edit/archive/restore tasks, preset browser grouped by category
 - ✅ Assignments: edit schedule, points, due time, end date; pause/resume/archive (edits never rewrite generated occurrences)
@@ -48,7 +48,7 @@ Depends on: Phase 2 (history pages and scheduled job are done). Delivered on the
 - ✅ Achievements gallery for children (locked = hint only)
 - ✅ Parent audit log view (OWNER/GUARDIAN, cursor, action-prefix and date-range filters, readable summaries)
 - ✅ Parent "sign out everywhere" (Phase 2 carry-over); server session reads now bypass the cookie cache so revocation is immediate
-- ⬜ Real email provider (Phase 2 carry-over): needs an account and API key from a provider; nothing was signed up for. Steps in `docs/development/EMAIL.md`
+- ✅ Real email provider (Phase 2 carry-over): built in Phase 6 (ADR 0023)
 - ✅ Adding/removing steps of an existing routine (Phase 2 carry-over): steps are retired, never deleted; unfinished runs from today on are reconciled (ADR 0011)
 - ✅ Child can cancel their own open reward request (refund, stock restored); audit and notification times shown in household-local time; notification retention job (read 90 d / unread 180 d)
 - ⬜ Not in scope, noted for later: notification email/push
@@ -66,7 +66,7 @@ Depends on: Phase 3 pipeline stability, production artwork.
 - ✅ Home Port polish: lighthouse once per day (ADR 0017); quest detail dialog on the quest board and a dressed-up crew-camp ship scene (ADR 0018)
 - ✅ Bundle/image pass measured: only the quest detail dialog is loaded lazily (quest board first-load JS −18 KB); chapter pages and the (SVG, ~1 KB) images have nothing worth splitting yet — see `docs/BUILD_HEALTH_REPORT.md`
 
-## Phase 5 — Complete Pirate Campaign 🟡
+## Phase 5 — Complete Pirate Campaign ✅
 
 Depends on: Phase 4.
 
@@ -74,12 +74,14 @@ Depends on: Phase 4.
 - ✅ Skull Reef (functional, placeholder art): voyager ship gate and cove economy, chart pieces, the `route-plan` puzzle and a three-stage Kraken built from chained puzzle objectives with no cost (ADR 0020)
 - ✅ Whispering Jungle (functional, placeholder art): artifacts as held items found by chained chore objectives, the `clue-order` puzzle, a multi-item location gate (`requiresItems`) and a two-step temple; no ship gate because the captain ship is out of economic reach (ADR 0021)
 - ✅ Treasure Island (functional, placeholder art): legendary ship gate (1,000 coins) with the economy rebalanced so it is reachable, the dig and three guards, the 1,000-coin finale reward with treasure and wearable flag, campaign-complete card and a once-only parent notification (ADR 0022). **Phase 5 content is complete.**
-- 🟡 Additional puzzle types in `src/game/puzzles` (`pair-match` ✅, `route-plan` ✅, `clue-order` ✅)
+- ✅ Additional puzzle types in `src/game/puzzles`: `pair-match`, `route-plan` and `clue-order`
 
-## Phase 6 — MVP Testing and Launch Preparation ⬜
+## Phase 6 — MVP Testing and Launch Preparation 🟡
 
 Depends on: Phases 2–5.
 
+- 🟡 Production email (slice A): Resend driver and audited outbox built and tested locally (ADR 0023); provider account, DNS records
+  and a live smoke test remain
 - ⬜ Full parent/child e2e journeys; load test of the approval pipeline
 - ⬜ Security review (CSP, rate limiting on child sign-in at the edge, dependency audit)
 - ⬜ Accessibility audit (WCAG 2.2 AA) for both shells

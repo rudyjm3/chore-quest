@@ -1,6 +1,6 @@
 # Phase 6 scope: launch preparation
 
-Status: proposed scope, nothing started. Written after Phase 5 (the whole pirate campaign) was merged.
+Status: slice A is built (ADR 0023, awaiting provider account, DNS and a live smoke test); slices B to H are not started. Written after Phase 5 (the whole pirate campaign) was merged.
 Each slice gets its own ADR first, then tests, then a PR. Slices run in the order below.
 
 ## Order of work
@@ -79,13 +79,15 @@ Format and naming:
 - Each asset keeps its manifest id as its filename.
 - Every asset needs provenance and licence notes, which matters for a children's app.
 
-### Assets already created
+### Asset readiness
 
-The assets that were created before the build were not found in the repo: it holds no raster or audio files. To hand them over:
+Four pre-build ZIP packages have been received and audited. They contain prototype/reference art, not production-ready assets. The approved Parrot Island reference is preserved separately and defines the direction for all six chapters.
 
-- commit them to a branch of the repo (for example under `design/incoming/`) and note the formats;
-- confirm who made them and that the owner holds the rights;
-- they will then be mapped to manifest ids, with a gap list returned.
+- Audit, inventories and provenance: `../design/asset-audit/`
+- Owner approvals and recommendations: `../design/ASSET_DECISIONS.md`
+- Production brief: `../design/PRODUCTION_VISUAL_STYLE_GUIDE.md`
+
+No incoming prototype was copied into `public/` or switched into the manifest. The ZIP binaries remain under the git-ignored `design/incoming/` workflow; their checksums and classifications are committed in the audit.
 
 ## Decisions for you
 
@@ -99,12 +101,12 @@ The assets that were created before the build were not found in the repo: it hol
 
 Answer inline (edit this file or reply in the chat). The ones marked **first** block the first slice.
 
-**Assets** (needed for the art list and slice E)
+**Assets** (needed for slice E)
 
-1. **First:** where are the assets that were created before the build? The repo has none. Commit them to a branch (for example under `design/incoming/`).
-2. What formats are they (SVG, PNG, WebP, audio files)? At what sizes?
-3. Who made them, and does the project own the rights? Is there a licence or credit line to record?
-4. Which items from the art list do they already cover, and which are still missing?
+1. **First:** approve the pilot art strategy and the production visual style guide in `../design/ASSET_DECISIONS.md`.
+2. Choose and clear the single Chore Quests logo direction.
+3. Approve the one-time hotspot-retune policy and the five-ship production rig.
+4. Complete the open provenance and commercial-rights fields in `../design/asset-audit/PROVENANCE.md` before any art ships.
 
 **Email provider** (slice A)
 

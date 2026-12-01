@@ -42,22 +42,22 @@ flowchart LR
 
 ## Module responsibilities
 
-| Module (directory)        | Responsibility                                                                                                                                                                         |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app`                 | Routing only. Route groups `(auth)`, `(parent)`, `(child)`, `(child-public)`, `(onboarding)`, `api`. Pages load data through services and render components.                           |
-| `src/features/<domain>`   | Domain glue: server actions (`actions.ts`), pure domain logic (e.g. `tasks/recurrence.ts`, `goals/progress.ts`), and feature-specific components.                                      |
-| `src/server/services`     | The only place that writes to the database. Plain async functions, `db` first argument, transactions where invariants span tables.                                                     |
-| `src/server/policies`     | Who is acting (`ParentContext` / `ChildContext`) and what they may do. Pure helpers are unit-tested.                                                                                   |
-| `src/game/schemas`        | Zod schemas for chapter/quest/objective/puzzle/adventure configuration and asset manifests. JSON in the DB is always parsed through these.                                             |
-| `src/game/engine`         | Pure functions: objective eligibility, counters, unlock conditions, chapter completion, levels. No I/O.                                                                                |
-| `src/game/themes/<theme>` | Authored content: the Pirate adventure definition, items, achievements, asset manifest. Seeded into the DB.                                                                            |
-| `src/game/puzzles`        | Server-side puzzle verifiers keyed by `type` (`sequence-match`, `pair-match`, `route-plan`, `clue-order`).                                                                             |
-| `src/game/chapters`       | Loads chapter rows and validates their config.                                                                                                                                         |
-| `src/lib/email`           | `EmailSender` interface, the development driver (stores mail in `email_outbox`), pure message templates. Real providers plug in here (ADR 0008).                                       |
-| `src/lib`                 | Cross-cutting: `auth` (Better Auth + child sessions), `db` (Prisma client), `env`, `errors`, `validation` (Zod input schemas), `utils` (dates, source keys), `logging`.                |
-| `src/components`          | `ui` (shadcn, generated), `layout` (parent/child shells + navs), `shared` (status badge, progress bar, quest/goal cards, map marker, dialog panel, empty/loading states, action form). |
-| `prisma`                  | Schema, migrations, idempotent seed, dev-only demo seed.                                                                                                                               |
-| `tests`                   | `unit` (pure), `integration` (real PostgreSQL), `e2e` (Playwright), `helpers`.                                                                                                         |
+| Module (directory)        | Responsibility                                                                                                                                                                                                                                                                                                                        |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app`                 | Routing only. Route groups `(auth)`, `(parent)`, `(child)`, `(child-public)`, `(onboarding)`, `api`. Pages load data through services and render components.                                                                                                                                                                          |
+| `src/features/<domain>`   | Domain glue: server actions (`actions.ts`), pure domain logic (e.g. `tasks/recurrence.ts`, `goals/progress.ts`), and feature-specific components.                                                                                                                                                                                     |
+| `src/server/services`     | The only place that writes to the database (including `email_outbox`: `email-outbox.service.ts`, `email-sender.service.ts`, whose `createConfiguredEmailSender(db)` is registered explicitly by `src/instrumentation.ts`, the seed and tests). Plain async functions, `db` first argument, transactions where invariants span tables. |
+| `src/server/policies`     | Who is acting (`ParentContext` / `ChildContext`) and what they may do. Pure helpers are unit-tested.                                                                                                                                                                                                                                  |
+| `src/game/schemas`        | Zod schemas for chapter/quest/objective/puzzle/adventure configuration and asset manifests. JSON in the DB is always parsed through these.                                                                                                                                                                                            |
+| `src/game/engine`         | Pure functions: objective eligibility, counters, unlock conditions, chapter completion, levels. No I/O.                                                                                                                                                                                                                               |
+| `src/game/themes/<theme>` | Authored content: the Pirate adventure definition, items, achievements, asset manifest. Seeded into the DB.                                                                                                                                                                                                                           |
+| `src/game/puzzles`        | Server-side puzzle verifiers keyed by `type` (`sequence-match`, `pair-match`, `route-plan`, `clue-order`).                                                                                                                                                                                                                            |
+| `src/game/chapters`       | Loads chapter rows and validates their config.                                                                                                                                                                                                                                                                                        |
+| `src/lib/email`           | `EmailSender` interface, the Resend transport driver, pure message templates and `extractLink`; no database access (ADRs 0008, 0023).                                                                                                                                                                                                 |
+| `src/lib`                 | Cross-cutting: `auth` (Better Auth + child sessions), `db` (Prisma client), `env`, `errors`, `validation` (Zod input schemas), `utils` (dates, source keys), `logging`.                                                                                                                                                               |
+| `src/components`          | `ui` (shadcn, generated), `layout` (parent/child shells + navs), `shared` (status badge, progress bar, quest/goal cards, map marker, dialog panel, empty/loading states, action form).                                                                                                                                                |
+| `prisma`                  | Schema, migrations, idempotent seed, dev-only demo seed.                                                                                                                                                                                                                                                                              |
+| `tests`                   | `unit` (pure), `integration` (real PostgreSQL), `e2e` (Playwright), `helpers`.                                                                                                                                                                                                                                                        |
 
 Dependency direction: `app → features → server/services → lib`, and `services → game/engine`.
 `features` never import from `app`; `game/engine` never imports Prisma; `lib` never imports `server`.
@@ -111,7 +111,7 @@ Date rules: [docs/database/TIMEZONES.md](docs/database/TIMEZONES.md).
 
 | Service                   | Responsibility                                                                                                                               |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `maintenance.service`     | The scheduled job body: 7-day materialization per family, goal-assignment expiry, completion retry, dev-outbox pruning (idempotent).         |
+| `maintenance.service`     | The scheduled job body: 7-day materialization per family, goal-assignment expiry, completion retry, email-outbox pruning (idempotent).       |
 | `history.service`         | Cursor-paginated verified-completion history for parents (per child, date range) and children (own rows only).                               |
 | `invitation.service`      | Guardian invitations (hashed single-use tokens, expiry, email binding, row-locked accept), guardian removal. OWNER only.                     |
 | `task.service` (extended) | Edit/archive tasks, preset → library, edit assignment schedule/points/due time/end date. Never rewrites generated occurrences.               |
@@ -206,8 +206,8 @@ More: [docs/gameplay/GAME_ENGINE.md](docs/gameplay/GAME_ENGINE.md),
 - Server state is the source of truth and is read by server components on each request.
 - Mutations go through server actions returning `ActionResult<T>`; `ActionForm` shows errors/toasts
   and `revalidatePath` refreshes the view.
-- Ephemeral client state (puzzle taps, dialog open/closed) stays in component state. Zustand is
-  reserved for the richer game scenes in Phase 4 (animation/UI state only, never rewards).
+- Ephemeral client state (puzzle taps, dialog open/closed) stays in component state. Zustand is used
+  for richer game-scene animation/UI state and the device-local sound preference only; rewards and progress remain server-owned.
 
 ## Error handling
 

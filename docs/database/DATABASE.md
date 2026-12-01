@@ -26,6 +26,7 @@ dates are `date` columns.
 | 15  | `20261113110000_notification_created_at_index`           | Index on `notification.createdAt` for the retention job (ADR 0009)                                                                                                                                                                                                                              |
 | 16  | `20261113120000_inventory_source_location_reward`        | `InventorySourceType.LOCATION_REWARD` (one-time location rewards, ADR 0014). Enum value only; no table changes.                                                                                                                                                                                 |
 | 17  | `20261115120000_notification_kind_adventure_completed`   | `NotificationKind.ADVENTURE_COMPLETED` (a parent is told once when a child finishes every chapter of an adventure, ADR 0022)                                                                                                                                                                    |
+| 18  | `20261201133553_production_email_delivery`               | `EmailOutboxStatus`; delivery columns and `(status, createdAt)` index on `email_outbox`; hand-added backfill of existing rows as sent `dev` mail; `status`/`driver` defaults kept for rolling deploys (ADR 0023)                                                                                |
 
 Workflow: edit the schema → `pnpm db:migrate --name <change>` (dev) → commit SQL → CI runs
 `prisma migrate deploy` and a drift check (`prisma migrate diff --from-config-datasource --to-schema`).
@@ -97,8 +98,12 @@ erDiagram
 - `family_invitation` (Phase 2): email-bound, single-use guardian invite. `tokenHash` is the SHA-256 of the link token (unique; the raw
   token is never stored). Pending = `acceptedAt IS NULL AND revokedAt IS NULL AND expiresAt > now()`. CHECKs: `role = 'GUARDIAN'`,
   not both accepted and revoked, accepted ⇒ `acceptedById`. Partial unique `(familyId, email)` while neither accepted nor revoked.
-- `email_outbox` (Phase 2): mail captured by the **development** email driver only. It has no `familyId` on purpose (auth mail exists
-  before a family does) and is pruned after 7 days by the maintenance job. Real providers never write to it.
+- `email_outbox` (Phase 2, extended in Phase 6): one row per outgoing message, for the `dev` driver and real providers (ADR 0023).
+  `status` PENDING | SENT | FAILED, `driver`, `providerMessageId`, `attemptCount`, `lastAttemptAt`, `sentAt`, `lastErrorCode`
+  (sanitized code only); indexed by `(toAddress, createdAt)`, `(createdAt)` and `(status, createdAt)`. It has no `familyId` on
+  purpose (auth mail exists before a family does). Rows contain parent email addresses and short-lived secret links: never expose
+  them outside the development outbox or operational database access. Pruned after 7 days by the maintenance job. The `SENT`/`dev`
+  column defaults serve only pre-0023 releases during a rolling deploy; drop them in a later migration.
 
 ### Tasks and routines
 

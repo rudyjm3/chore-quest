@@ -15,8 +15,10 @@ import { pirateAdventure } from "../src/game/themes/pirate";
 import { auth } from "../src/lib/auth/auth";
 import { hashPin } from "../src/lib/auth/pin";
 import { prisma } from "../src/lib/db/prisma";
+import { registerEmailSenderFactory } from "../src/lib/email";
 import { todayIn } from "../src/lib/utils/dates";
 import { startAdventure } from "../src/server/services/adventure.service";
+import { createConfiguredEmailSender } from "../src/server/services/email-sender.service";
 import { generateFamilyCode } from "../src/server/services/family.service";
 import { ensureRoutineRuns } from "../src/server/services/routine.service";
 import { ensureTaskOccurrences } from "../src/server/services/task.service";
@@ -33,9 +35,14 @@ export const DEMO_CHILDREN = [
 ];
 export const DEMO_TIMEZONE = "America/New_York";
 
+// Seeds run outside Next, so nothing has registered a sender: bind it to this root client.
+// A stable function keeps repeated calls (tests) a no-op instead of a conflicting registration.
+const seedEmailSenderFactory = () => createConfiguredEmailSender(prisma);
+
 export async function seedDemoFamily() {
   if (process.env.NODE_ENV === "production")
     throw new Error("seed-dev must never run in production");
+  registerEmailSenderFactory(seedEmailSenderFactory);
   await seedReferenceData();
 
   let user = await prisma.user.findUnique({ where: { email: DEMO_PARENT.email } });

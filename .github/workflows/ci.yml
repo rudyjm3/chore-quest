@@ -18,6 +18,9 @@ env:
   CHILD_SESSION_SECRET: ci-only-child-secret-value-that-is-long-enough-0123
   CRON_SECRET: ci-only-cron-secret-value-0123456789
   EMAIL_DRIVER: dev
+  # Dummy values: the dev driver ignores them and CI never calls the provider.
+  EMAIL_API_KEY: ci-only-dummy-email-api-key
+  EMAIL_FROM: Chore Quests <no-reply@example.com>
   REQUIRE_EMAIL_VERIFICATION: "true"
 
 jobs:
