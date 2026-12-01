@@ -1,7 +1,7 @@
 # Email
 
 Parents receive three kinds of mail: **email verification**, **password reset** and **guardian invitations**.
-Application code never talks to a mail vendor; it calls `getEmailSender().send(message)` (`src/lib/email`). Mail is plain text and
+Application code never talks to a mail vendor; it calls `getEmailSender().send(message)` (`src/lib/email`; every `email_outbox` write is in `src/server/services/email-outbox.service.ts`, selection in `email-sender.service.ts`). `src/lib` cannot import `src/server`, so the entry point registers a factory: `src/instrumentation.ts` (Next runs `register` once before the server handles requests) validates the environment and calls `registerEmailSenderFactory(() => createConfiguredEmailSender(prisma))`. `createConfiguredEmailSender(db)` takes its client as an argument and nothing registers on import. Entry points outside Next must register explicitly with their own root client: `prisma/seed-dev.ts` registers with the seed's client, and integration tests call `resetEmailSenderRegistryForTests()` then `registerEmailSenderFactory(() => createConfiguredEmailSender(db))` with the test client. Before registration `getEmailSender()` throws instead of dropping mail, and registering a different factory twice throws (the same factory is a no-op). Mail is plain text and
 contains no child data.
 
 | `EMAIL_DRIVER`  | Delivery                              | Needs                         |
@@ -27,7 +27,7 @@ old `PENDING` row (for example after a process stopped mid-send) is ambiguous to
 
 - Local development: open <http://localhost:3000/dev/outbox> to read the latest 20 messages and click the link. The page returns 404 when
   `NODE_ENV=production`.
-- Tests: `latestOutboxMessage(db, to, kind)` and `extractLink(text)` in `src/lib/email/dev-driver.ts` (integration); `tests/e2e/outbox.ts` (e2e).
+- Tests: `latestOutboxMessage(db, to, kind)` in `src/server/services/email-outbox.service.ts` and `extractLink(text)` in `src/lib/email/extract-link.ts` (integration); `tests/e2e/outbox.ts` (e2e).
 - Guardian invitations additionally show the invite link **once** to the owner after creation, so a household works even when no mail is
   delivered.
 - Verification and reset mail cannot reach a real inbox with this driver. A production start logs `email.dev_driver_in_production` on
@@ -54,5 +54,5 @@ old `PENDING` row (for example after a process stopped mid-send) is ambiguous to
 ## Adding another provider
 
 Add `src/lib/email/<provider>-driver.ts` returning a `ProviderEmailSender` that throws `EmailDeliveryError`, extend `EMAIL_DRIVER` and
-its validation in `src/lib/env.ts`, wrap it with `createAuditedEmailSender` in `src/lib/email/index.ts`, and update `.env.example`,
+its validation in `src/lib/env.ts`, wrap it with `createAuditedEmailSender` in `src/server/services/email-sender.service.ts`, and update `.env.example`,
 `ENVIRONMENT.md`, the README table and CI.

@@ -1,48 +1,56 @@
-import { prisma } from "@/lib/db/prisma";
-import { getServerEnv } from "@/lib/env";
-import { log } from "@/lib/logging";
-
-import { createAuditedEmailSender } from "./audited-sender";
-import { createDevEmailSender } from "./dev-driver";
-import { createResendEmailSender } from "./resend-driver";
 import type { EmailSender } from "./types";
 
 export type { EmailKind, EmailMessage, EmailSender } from "./types";
 
-let cached: EmailSender | undefined;
-let warned = false;
+type EmailSenderFactory = () => EmailSender;
+
+interface Registry {
+  factory?: EmailSenderFactory;
+  sender?: EmailSender;
+}
+
+// Kept on globalThis so the instrumentation bundle and route/action bundles, which a bundler may
+// load as separate module instances, still share one registration.
+const REGISTRY_KEY = Symbol.for("chore-quest.email-sender-registry");
+const globals = globalThis as typeof globalThis & { [REGISTRY_KEY]?: Registry };
+
+function registry(): Registry {
+  return (globals[REGISTRY_KEY] ??= {});
+}
 
 /**
- * The configured sender (`EMAIL_DRIVER`, default "dev"). Add providers by extending the switch;
- * an unknown or incomplete configuration fails environment validation instead of dropping mail.
+ * Registers how the configured sender is built. `src/lib` cannot import `src/server`, so the
+ * composition (which touches `email_outbox`) is supplied by the entry point: `src/instrumentation.ts`
+ * for the Next server, an explicit call in seeds and integration tests. Registering the same
+ * factory again is a no-op; registering a different one throws rather than silently swapping the
+ * sender that is already in use.
+ */
+export function registerEmailSenderFactory(next: EmailSenderFactory): void {
+  const state = registry();
+  if (state.factory === next) return;
+  if (state.factory) {
+    throw new Error("An email sender factory is already registered");
+  }
+  state.factory = next;
+}
+
+/**
+ * The configured sender (`EMAIL_DRIVER`, default "dev"). Fails closed before registration instead
+ * of silently dropping mail.
  */
 export function getEmailSender(): EmailSender {
-  if (cached) return cached;
-  const env = getServerEnv();
-  switch (env.EMAIL_DRIVER) {
-    case "dev":
-      if (env.NODE_ENV === "production" && !warned) {
-        warned = true;
-        log.warn("email.dev_driver_in_production", {
-          note: "Mail is stored in email_outbox and NOT delivered. Configure a real provider.",
-        });
-      }
-      cached = createDevEmailSender(prisma);
-      return cached;
-    case "resend": {
-      const { EMAIL_API_KEY: apiKey, EMAIL_FROM: from } = env;
-      // Already enforced by the env schema; this narrows the optional types.
-      if (!apiKey || !from) throw new Error("Resend email configuration is incomplete");
-      cached = createAuditedEmailSender(
-        prisma,
-        "resend",
-        createResendEmailSender({ apiKey, from }),
-      );
-      return cached;
-    }
-    default: {
-      const unsupported: never = env.EMAIL_DRIVER;
-      throw new Error(`Unsupported EMAIL_DRIVER "${String(unsupported)}"`);
-    }
+  const state = registry();
+  if (state.sender) return state.sender;
+  if (!state.factory) {
+    throw new Error(
+      "Email sender is not registered (register it in src/instrumentation.ts or the entry point)",
+    );
   }
+  state.sender = state.factory();
+  return state.sender;
+}
+
+/** Test-only seam: clears the registration so a suite can register its own database client. */
+export function resetEmailSenderRegistryForTests(): void {
+  globals[REGISTRY_KEY] = {};
 }

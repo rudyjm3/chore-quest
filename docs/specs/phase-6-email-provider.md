@@ -70,7 +70,7 @@ The thrown error may include the HTTP status and internal code, but not the resp
 
 The current comment that real providers never write to `email_outbox` will be removed. Production delivery must leave an audit/retry record.
 
-Add a small wrapper in `src/lib/email/audited-sender.ts`:
+Add a small wrapper in `src/server/services/email-outbox.service.ts` (services own database writes; `db` first):
 
 ```ts
 createAuditedEmailSender(db, driverName, inner): EmailSender
@@ -97,7 +97,7 @@ Keep `createDevEmailSender(db)` as the local/test capture path. It inserts a `SE
 - `lastAttemptAt` and `sentAt` set to the insertion time
 - no provider message id
 
-It must continue to expose `latestOutboxMessage`, `extractLink` and `pruneOutbox` for tests and local development.
+It must continue to expose `latestOutboxMessage` and `pruneOutbox` (from `src/server/services/email-outbox.service.ts`) and the pure `extractLink` (`src/lib/email/extract-link.ts`) for tests and local development.
 
 ### Environment validation
 
@@ -157,15 +157,17 @@ Keep the existing address, subject and body columns so local links remain readab
 
 - `docs/architecture/adr/0023-production-email-delivery.md`
 - `src/lib/email/resend-driver.ts`
-- `src/lib/email/audited-sender.ts`
+- `src/server/services/email-outbox.service.ts` (audited sender, dev capture, `latestOutboxMessage`, `pruneOutbox`)
+- `src/server/services/email-sender.service.ts` (`createConfiguredEmailSender(db)` driver selection; registration is explicit in `src/instrumentation.ts`, the seed and tests)
+- `src/lib/email/extract-link.ts`
 - unit tests for both sender layers
 - one Prisma migration generated through `pnpm db:migrate --name production_email_delivery`
 
 ### Existing
 
 - `prisma/schema.prisma`
-- `src/lib/email/index.ts`
-- `src/lib/email/dev-driver.ts`
+- `src/lib/email/index.ts` (factory registry only)
+- `src/lib/email/dev-driver.ts` (removed: moved to the outbox service)
 - `src/lib/env.ts`
 - `.env.example`
 - `.github/workflows/ci.yml`

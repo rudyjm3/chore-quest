@@ -11,11 +11,11 @@ Email verification is on by default and required for the pilot, but the only dri
 - **Resend** over `POST https://api.resend.com/emails` with the platform `fetch`: no SDK and no new dependency.
 - **Inline delivery.** The hourly cron is too slow for verification mail. One request per message, 10 s timeout, no automatic retry,
   so the caller gets one unambiguous result.
-- **`email_outbox` is the audit and retry record** for real providers too. `createAuditedEmailSender` inserts a `PENDING` row, sends,
+- **`email_outbox` is the audit and retry record** for real providers too. `createAuditedEmailSender` (`src/server/services/email-outbox.service.ts`, `db` first, per the services-only-write boundary) inserts a `PENDING` row, sends,
   then marks it `SENT` or `FAILED`. Rows carry `status`, `driver`, `providerMessageId`, `attemptCount`, `lastAttemptAt`, `sentAt` and
   `lastErrorCode`; the index `(status, createdAt)` is for a later bounded retry query.
 - **Idempotency key = outbox row id.** `EmailSender` is unchanged. Vendor drivers implement `ProviderEmailSender`, which also takes the
-  key and returns the provider id; only the audited wrapper uses those.
+  key and returns the provider id; only the audited wrapper uses those. `src/lib/email` keeps transport, types, templates and pure helpers; every `email_outbox` write (audited sender, dev capture, pruning) lives in `src/server/services`. Because `src/lib` must not import `src/server`, `getEmailSender()` resolves a factory registered explicitly by the entry point: `src/instrumentation.ts` for the Next server (registers `createConfiguredEmailSender(prisma)`), and the seed and integration tests with their own client. The registry fails closed before registration and rejects conflicting re-registration (see docs/development/EMAIL.md).
 - **Sanitized failures only**: `timeout`, `network_error`, `provider_rejected`, `invalid_response` plus the HTTP status. Provider
   response bodies and database error text are never stored, thrown or logged.
 - **Configuration is validated at startup** by `src/instrumentation.ts` calling `getServerEnv()`: `EMAIL_DRIVER=resend` requires

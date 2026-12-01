@@ -1,13 +1,13 @@
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 
 import type { PrismaClient } from "@/generated/prisma/client";
+import type { EmailSender } from "@/lib/email";
+import { extractLink } from "@/lib/email/extract-link";
 import {
   createDevEmailSender,
-  extractLink,
   latestOutboxMessage,
   pruneOutbox,
-} from "@/lib/email/dev-driver";
-import type { EmailSender } from "@/lib/email";
+} from "@/server/services/email-outbox.service";
 import {
   acceptInvitation,
   createInvitation,

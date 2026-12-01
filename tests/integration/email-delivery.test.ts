@@ -4,10 +4,19 @@ import { Client } from "pg";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { auth } from "@/lib/auth/auth";
-import { getEmailSender } from "@/lib/email";
-import { createAuditedEmailSender } from "@/lib/email/audited-sender";
-import { extractLink, latestOutboxMessage, pruneOutbox } from "@/lib/email/dev-driver";
+import {
+  getEmailSender,
+  registerEmailSenderFactory,
+  resetEmailSenderRegistryForTests,
+} from "@/lib/email";
+import { extractLink } from "@/lib/email/extract-link";
 import { createResendEmailSender } from "@/lib/email/resend-driver";
+import {
+  createAuditedEmailSender,
+  latestOutboxMessage,
+  pruneOutbox,
+} from "@/server/services/email-outbox.service";
+import { createConfiguredEmailSender } from "@/server/services/email-sender.service";
 import { createInvitation, previewInvitation } from "@/server/services/invitation.service";
 
 import { disconnectTestDb, resetHouseholdData, testDb } from "../helpers/db";
@@ -28,6 +37,9 @@ vi.mock("@/lib/email", async (importOriginal) => {
 });
 
 const db = testDb();
+// Nothing registers on import: bind the configured sender to the test client explicitly.
+resetEmailSenderRegistryForTests();
+registerEmailSenderFactory(() => createConfiguredEmailSender(db));
 const APP = "http://localhost:3100";
 const PASSWORD = "correct-horse-battery";
 

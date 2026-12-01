@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { DbClient } from "@/lib/db/prisma";
-import { createAuditedEmailSender } from "@/lib/email/audited-sender";
 import { EmailDeliveryError, type EmailMessage, type ProviderEmailSender } from "@/lib/email/types";
+import { createAuditedEmailSender } from "@/server/services/email-outbox.service";
 
 const message: EmailMessage = {
   kind: "reset-password",
