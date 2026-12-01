@@ -11,12 +11,18 @@ import type { EmailMessage, EmailSender } from "./types";
 export function createDevEmailSender(db: DbClient): EmailSender {
   return {
     async send(message: EmailMessage) {
+      const now = new Date();
       await db.emailOutbox.create({
         data: {
           kind: message.kind,
           toAddress: message.to.toLowerCase(),
           subject: message.subject,
           textBody: message.text,
+          status: "SENT",
+          driver: "dev",
+          attemptCount: 1,
+          lastAttemptAt: now,
+          sentAt: now,
         },
       });
       log.info("email.captured", { kind: message.kind });
@@ -37,7 +43,7 @@ export function extractLink(text: string): string | null {
   return /https?:\/\/[^\s]+/.exec(text)?.[0] ?? null;
 }
 
-/** Delete captured mail older than `days` (called by the maintenance job). */
+/** Delete outbox rows of every status older than `days` (called by the maintenance job). */
 export async function pruneOutbox(db: DbClient, days = 7, now = new Date()) {
   const result = await db.emailOutbox.deleteMany({
     where: { createdAt: { lt: new Date(now.getTime() - days * 86_400_000) } },

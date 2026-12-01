@@ -1,6 +1,6 @@
 # ADR 0008 — EmailSender interface with a development driver
 
-Status: accepted (Phase 2)
+Status: accepted (Phase 2). Extended by ADR 0023 (Resend driver; the outbox now also records production mail).
 
 ## Context
 

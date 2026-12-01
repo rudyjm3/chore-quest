@@ -26,7 +26,7 @@ Email verification is enabled by default and is required for the pilot. With the
 - Application code depends on `EmailSender`, not a vendor SDK.
 - Messages remain plain text and contain no child data.
 - Recipient addresses, message bodies and action links are never logged.
-- Verification and password-reset callbacks propagate delivery failure to Better Auth.
+- Verification and password-reset callbacks propagate delivery failure to Better Auth. Better Auth may deliberately return a generic success response to the browser so an attacker cannot discover whether an account exists; operators use the `FAILED` outbox row and sanitized log event to detect delivery problems.
 - Guardian invitation creation survives delivery failure, returns `emailSent: false` and still exposes the one-time manual invitation URL to the owner.
 - `EMAIL_DRIVER=dev` remains the local/test default and `/dev/outbox` remains development-only.
 
@@ -147,6 +147,8 @@ Migration backfill for existing development rows:
 - `lastAttemptAt = createdAt`
 - `sentAt = createdAt`
 
+For rolling deploys, `status` and `driver` keep the database defaults `SENT` and `dev` so the previous release can still insert rows. A later migration drops them once no such release remains.
+
 Keep the existing address, subject and body columns so local links remain readable and a future retry can reconstruct a message. Continue pruning rows after seven days. Document that these rows contain parent email addresses and short-lived secret links and therefore must never be exposed outside the development outbox or operational database access.
 
 ## Files expected to change
@@ -190,19 +192,19 @@ No application route or component should need provider-specific code.
 
 ## Failure behavior and edge cases
 
-| Case                                                  | Required behavior                                                                                                                                                 |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Provider accepts message                              | Mark outbox `SENT`; caller resolves                                                                                                                               |
-| Provider returns non-success                          | Mark `FAILED`; throw sanitized error                                                                                                                              |
-| Response lacks message id                             | Mark `FAILED` as `invalid_response`; throw                                                                                                                        |
-| Request times out                                     | Abort; mark `FAILED` as `timeout`; throw                                                                                                                          |
-| Network fails before response                         | Mark `FAILED` as `network_error`; throw                                                                                                                           |
-| Outbox insert fails                                   | Do not call provider; throw                                                                                                                                       |
-| Outbox success update fails after provider acceptance | Throw and log only row id/kind plus a fixed event name; the stable provider idempotency key must permit a controlled reconciliation without blindly sending again |
-| Guardian invite delivery fails                        | Invitation remains valid; action reports `emailSent: false`                                                                                                       |
-| Verification/reset delivery fails                     | Better Auth flow reports failure; it must not claim that mail was sent                                                                                            |
-| `EMAIL_DRIVER=dev`                                    | Existing capture behavior continues                                                                                                                               |
-| Unknown driver                                        | Environment validation fails before sender creation                                                                                                               |
+| Case                                                  | Required behavior                                                                                                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Provider accepts message                              | Mark outbox `SENT`; caller resolves                                                                                                                           |
+| Provider returns non-success                          | Mark `FAILED`; throw sanitized error                                                                                                                          |
+| Response lacks message id                             | Mark `FAILED` as `invalid_response`; throw                                                                                                                    |
+| Request times out                                     | Abort; mark `FAILED` as `timeout`; throw                                                                                                                      |
+| Network fails before response                         | Mark `FAILED` as `network_error`; throw                                                                                                                       |
+| Outbox insert fails                                   | Do not call provider; throw                                                                                                                                   |
+| Outbox success update fails after provider acceptance | Caller resolves (the provider accepted); leave the row `PENDING` and log only row id/kind plus a fixed event name for operator reconciliation; do not resend  |
+| Guardian invite delivery fails                        | Invitation remains valid; action reports `emailSent: false`                                                                                                   |
+| Verification/reset delivery fails                     | Record `FAILED` and throw from the callback. Keep Better Auth's generic browser success response where it suppresses the error to prevent account enumeration |
+| `EMAIL_DRIVER=dev`                                    | Existing capture behavior continues                                                                                                                           |
+| Unknown driver                                        | Environment validation fails before sender creation                                                                                                           |
 
 ## Test plan
 
@@ -266,3 +268,4 @@ A manual provider smoke test is separate and requires the owner's sandbox API ke
 3. Use a `no-reply` sender. The final domain will be supplied before deployment; the owner can edit its DNS records.
 4. Retain the parent recipient address and short-lived action-link body for up to seven days as the audit/future-retry record.
 5. Build and test locally first. Docker Desktop is installed on the owner's laptop and may provide PostgreSQL for integration tests. Provider-account creation, DNS verification and a live smoke test remain deployment tasks.
+6. Keep Better Auth's security-safe generic success response when sign-up or password-reset delivery fails. Operators detect failures from the outbox and logs; do not add a browser response that reveals whether an account exists.

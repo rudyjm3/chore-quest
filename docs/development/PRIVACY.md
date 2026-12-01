@@ -21,7 +21,8 @@ are included. Next.js anonymous telemetry applies to the build tool only (opt ou
 `npx next telemetry disable`).
 
 Phase 2 added **no new child data**. Adult data added: invitee email addresses (`family_invitation`, kept until the owner
-revokes it or the family is deleted) and, with the development email driver only, captured mail (`email_outbox`, pruned after 7 days).
+revokes it or the family is deleted) and outgoing mail (`email_outbox`: address, subject and body with its link, pruned after 7 days; ADR 0023). With
+`EMAIL_DRIVER=resend` the address and message are also processed by Resend: include it in the legal review.
 
 Phase 3 added **no new child data**. Notifications and reward requests reference the child's existing display name and the parent-entered
 reward/chore titles and notes. Parent notes on approvals are shown only to the child they are about.

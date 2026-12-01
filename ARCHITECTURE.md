@@ -53,7 +53,7 @@ flowchart LR
 | `src/game/themes/<theme>` | Authored content: the Pirate adventure definition, items, achievements, asset manifest. Seeded into the DB.                                                                            |
 | `src/game/puzzles`        | Server-side puzzle verifiers keyed by `type` (`sequence-match`, `pair-match`, `route-plan`, `clue-order`).                                                                             |
 | `src/game/chapters`       | Loads chapter rows and validates their config.                                                                                                                                         |
-| `src/lib/email`           | `EmailSender` interface, the development driver (stores mail in `email_outbox`), pure message templates. Real providers plug in here (ADR 0008).                                       |
+| `src/lib/email`           | `EmailSender` interface, the development driver, the Resend driver and the audited wrapper that records each send in `email_outbox`, pure message templates (ADRs 0008, 0023).         |
 | `src/lib`                 | Cross-cutting: `auth` (Better Auth + child sessions), `db` (Prisma client), `env`, `errors`, `validation` (Zod input schemas), `utils` (dates, source keys), `logging`.                |
 | `src/components`          | `ui` (shadcn, generated), `layout` (parent/child shells + navs), `shared` (status badge, progress bar, quest/goal cards, map marker, dialog panel, empty/loading states, action form). |
 | `prisma`                  | Schema, migrations, idempotent seed, dev-only demo seed.                                                                                                                               |
@@ -111,7 +111,7 @@ Date rules: [docs/database/TIMEZONES.md](docs/database/TIMEZONES.md).
 
 | Service                   | Responsibility                                                                                                                               |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `maintenance.service`     | The scheduled job body: 7-day materialization per family, goal-assignment expiry, completion retry, dev-outbox pruning (idempotent).         |
+| `maintenance.service`     | The scheduled job body: 7-day materialization per family, goal-assignment expiry, completion retry, email-outbox pruning (idempotent).       |
 | `history.service`         | Cursor-paginated verified-completion history for parents (per child, date range) and children (own rows only).                               |
 | `invitation.service`      | Guardian invitations (hashed single-use tokens, expiry, email binding, row-locked accept), guardian removal. OWNER only.                     |
 | `task.service` (extended) | Edit/archive tasks, preset → library, edit assignment schedule/points/due time/end date. Never rewrites generated occurrences.               |

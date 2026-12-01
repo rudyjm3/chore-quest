@@ -242,19 +242,37 @@ model FamilyInvitation {
   @@map("family_invitation")
 }
 
-/// Outgoing mail captured by the DEVELOPMENT email driver so local dev and tests can read links.
-/// Not household data (auth mail exists before a family does), so it has no familyId. Rows older
-/// than 7 days are pruned by the maintenance job. Real providers never write here.
+enum EmailOutboxStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+/// One row per outgoing message: captured by the `dev` driver, or the audit/retry record of a real
+/// provider (ADR 0023). Not household data (auth mail exists before a family does), so it has no
+/// familyId. Holds parent addresses and short-lived secret links. Rows older than 7 days are pruned
+/// by the maintenance job.
 model EmailOutbox {
-  id        String   @id @default(uuid(7)) @db.Uuid
-  kind      String
-  toAddress String
-  subject   String
-  textBody  String
-  createdAt DateTime @default(now())
+  id                String            @id @default(uuid(7)) @db.Uuid
+  kind              String
+  toAddress         String
+  subject           String
+  textBody          String
+  /// The `status` and `driver` defaults exist only for releases older than ADR 0023, which insert
+  /// neither column. Current writers set both. Drop them in a later migration.
+  status            EmailOutboxStatus @default(SENT)
+  driver            String            @default("dev")
+  providerMessageId String?
+  attemptCount      Int               @default(0)
+  lastAttemptAt     DateTime?
+  sentAt            DateTime?
+  /// Sanitized internal code only, never a provider response body.
+  lastErrorCode     String?
+  createdAt         DateTime          @default(now())
 
   @@index([toAddress, createdAt])
   @@index([createdAt])
+  @@index([status, createdAt])
   @@map("email_outbox")
 }
 

@@ -1,6 +1,6 @@
 # Phase 6 scope: launch preparation
 
-Status: proposed scope, nothing started. Written after Phase 5 (the whole pirate campaign) was merged.
+Status: slice A is built (ADR 0023, awaiting provider account, DNS and a live smoke test); slices B to H are not started. Written after Phase 5 (the whole pirate campaign) was merged.
 Each slice gets its own ADR first, then tests, then a PR. Slices run in the order below.
 
 ## Order of work
