@@ -8,4 +8,4 @@ Imported December 1, 2026 from the ChatGPT project **Gamified Child Chore App**.
 
 These files preserve the historical planning conversations. Current repository documentation and approved specifications remain authoritative when they conflict with these imports.
 
-Recovered third-party reference thumbnails remain local and uncommitted because their source URLs and reuse rights are unknown. The approved Parrot Island reference is preserved under `design/reference/`.
+Owner-confirmed inspiration thumbnails recovered from the conversation remain local and uncommitted because their source URLs and reuse rights are unknown. They are not ChatGPT-created Chore Quests designs. The approved Parrot Island reference is preserved under `design/reference/`.
