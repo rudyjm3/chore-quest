@@ -204,7 +204,11 @@ describe("Skull Reef: chart pieces and the route puzzle", () => {
     ]);
     expect(JSON.stringify(view)).not.toMatch(/"(moves|path|route|solution)"/);
 
-    for (const bad of [
+    // Wrong answers are spaced past the 30-second backoff cap (ADR 0024), so every one is verified.
+    const start = Date.now() - 60 * 60 * 1000;
+    const spaced = (i: number) => ({ now: new Date(start + i * 31_000) });
+    const chartId = await puzzleId("reef-chart-puzzle");
+    for (const [i, bad] of [
       { moves: ["right", "right"] }, // (2,4) is a reef
       { moves: ["up", "up"] }, // (0,2) is a reef
       { moves: ["left"] }, // off the board
@@ -213,10 +217,18 @@ describe("Skull Reef: chart pieces and the route puzzle", () => {
       { moves: [] },
       "nonsense",
       null,
-    ]) {
-      expect((await submit(kid, "reef-chart-puzzle", bad)).correct).toBe(false);
+    ].entries()) {
+      expect((await submitPuzzleAnswer(db, kid.ctx, chartId, bad, spaced(i))).correct).toBe(false);
     }
-    expect(await attemptsFor(kid, "reef-chart-puzzle")).toBe(8);
+    // Wrong answers only count on the throttle row; no attempt rows (ADR 0024).
+    expect(await attemptsFor(kid, "reef-chart-puzzle")).toBe(0);
+    expect(
+      (
+        await db.puzzleAttemptThrottle.findUniqueOrThrow({
+          where: { childId_puzzleId: { childId: kid.child.id, puzzleId: chartId } },
+        })
+      ).failedCount,
+    ).toBe(8);
     expect((await submit(kid, "reef-chart-puzzle", { moves: CHART_ROUTE_TWO })).correct).toBe(true);
     expect((await getPuzzleForChild(db, kid.ctx, params)).solved).toBe(true);
     expect((await submit(kid, "reef-chart-puzzle", { moves: CHART_ROUTE })).alreadyCompleted).toBe(

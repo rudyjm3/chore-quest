@@ -12,6 +12,7 @@ import {
   createOccurrenceFixture,
   createTaskFixture,
 } from "../helpers/fixtures";
+import { clearChildSignInRateLimits } from "./rate-limits";
 
 /**
  * Parrot Island: feather grove, compass shrine and the richer puzzle screen. The family is created
@@ -22,6 +23,7 @@ const db = createPrismaClient(process.env.DATABASE_URL ?? "");
 const PIN = "4321";
 
 async function signInChildDirect(page: Page, familyCode: string, name: string) {
+  await clearChildSignInRateLimits();
   await page.goto("/child/sign-in");
   await page.getByLabel("Family code").fill(familyCode);
   await page.getByRole("button", { name: "Find my crew" }).click();
@@ -137,9 +139,16 @@ test.describe("phase 4: Parrot Island feather grove and compass puzzle", () => {
         "cq-needle-wobble",
       );
       // The wrong attempt was recorded server-side and nothing was granted.
+      // Wrong answers update the backoff row only (ADR 0024): no FAILED attempt, no stored answer.
       expect(await db.puzzleAttempt.count({ where: { childId: child.id, status: "FAILED" } })).toBe(
-        1,
+        0,
       );
+      expect(
+        await db.puzzleAttemptThrottle.findFirst({
+          where: { childId: child.id },
+          select: { failedCount: true },
+        }),
+      ).toEqual({ failedCount: 1 });
       expect(
         await db.puzzleAttempt.count({ where: { childId: child.id, status: "COMPLETED" } }),
       ).toBe(0);

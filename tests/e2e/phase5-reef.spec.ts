@@ -17,6 +17,7 @@ import {
   createOccurrenceFixture,
   createTaskFixture,
 } from "../helpers/fixtures";
+import { clearChildSignInRateLimits } from "./rate-limits";
 
 /**
  * Skull Reef (Phase 5, slice 2): voyager gate, chart pieces, the route-plan puzzle and the three Kraken stages.
@@ -27,6 +28,7 @@ const db = createPrismaClient(process.env.DATABASE_URL ?? "");
 const PIN = "2468";
 
 async function signInChildDirect(page: Page, familyCode: string, name: string) {
+  await clearChildSignInRateLimits();
   await page.goto("/child/sign-in");
   await page.getByLabel("Family code").fill(familyCode);
   await page.getByRole("button", { name: "Find my crew" }).click();

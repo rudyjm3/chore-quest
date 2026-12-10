@@ -52,6 +52,13 @@ Each chapter scene lists its locations. A `quest-board` location with a `questKe
 - **Feedback**: a needle dial spins when the server says "solved" and wobbles on a wrong attempt; a sound toggle (off by default, remembered on
   this device only) plays a short synthesised chime. All of it is CSS/SVG and client-only (ADR 0016) and is switched off by `prefers-reduced-motion`.
 
+### Puzzle wrong-answer backoff
+
+All Pirate Adventure puzzles use the same child-friendly backoff (ADR 0024): the first three
+consecutive wrong answers have no wait, then waits increase through 2, 4, 8 and 16 seconds to a
+30-second cap. The sequence resets after 15 minutes without a wrong answer. Blocked submissions are
+not checked or stored, and solving the puzzle clears its backoff state.
+
 ## Shipwreck Cove (chapter 3, ADR 0019)
 
 Unlock: Parrot Island completed **and** one `ship-explorer` (150 coins, sold once Parrot Island is completed, so there is no cycle). Buying the

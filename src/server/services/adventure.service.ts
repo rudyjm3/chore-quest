@@ -22,6 +22,11 @@ import {
 } from "@/game/schemas";
 import { lockChildRow, type DbClient } from "@/lib/db/prisma";
 import { AppError } from "@/lib/errors";
+import {
+  PUZZLE_BACKOFF,
+  nextPuzzleThrottle,
+  puzzleRetryAfterSeconds,
+} from "@/lib/security/puzzle-backoff";
 import { sourceKeys } from "@/lib/utils/source-keys";
 import type { ChildContext } from "@/server/policies/context";
 
@@ -484,7 +489,6 @@ export async function claimChapterReward(db: DbClient, ctx: ChildContext, chapte
   });
 }
 
-/** Child submits a puzzle answer. Verified server-side; completion recorded at most once. */
 /**
  * A puzzle as the browser may see it (ADR 0015): `view` comes from the verifier's `toClientView`, so it
  * never contains the answer. Scoped to the child: refuses chapters the child has not unlocked.
@@ -544,12 +548,22 @@ export async function getPuzzleForChild(
   };
 }
 
+/**
+ * Child submits a puzzle answer. Verified server-side; completion recorded at most once.
+ *
+ * Wrong answers are throttled per child and puzzle (ADR 0024): the `puzzle_attempt_throttle` row is
+ * read and written under the child-row lock, so concurrent submissions are counted one at a time.
+ * A wrong answer only updates that row (the answer is never stored); a correct one creates the
+ * COMPLETED attempt (the reward/idempotency record) and deletes the row.
+ */
 export async function submitPuzzleAnswer(
   db: DbClient,
   ctx: ChildContext,
   puzzleId: string,
   answer: unknown,
+  options: { now?: Date } = {},
 ) {
+  const now = options.now ?? new Date();
   return db.$transaction(async (tx) => {
     await lockChildRow(tx, ctx.childId);
     const puzzle = await tx.puzzleDefinition.findUnique({
@@ -571,6 +585,13 @@ export async function submitPuzzleAnswer(
         alreadyCompleted: true as const,
         feedback: "Already solved!",
       };
+
+    const throttle = await tx.puzzleAttemptThrottle.findUnique({
+      where: { childId_puzzleId: { childId: ctx.childId, puzzleId: puzzle.id } },
+    });
+    if (puzzleRetryAfterSeconds(throttle, now) > 0) {
+      throw new AppError("RATE_LIMITED", "Take a short break, then try again in a few seconds.");
+    }
 
     // The place may need the child to hold enough of an item (never consumed, ADR 0019).
     const chapterConfig = chapterConfigSchema.parse(puzzle.chapter.config);
@@ -599,22 +620,31 @@ export async function submitPuzzleAnswer(
     const config = puzzleConfigSchema.parse(puzzle.config);
     const verifier = getPuzzleVerifier(puzzle.type);
     const verdict = verifier.verify(verifier.parseConfig(config.data), answer);
-    const attempt = await tx.puzzleAttempt.create({
-      data: {
-        familyId: ctx.familyId,
-        childId: ctx.childId,
-        puzzleId: puzzle.id,
-        status: verdict.correct ? "COMPLETED" : "FAILED",
-        attemptData: JSON.parse(JSON.stringify({ answer })),
-        completedAt: verdict.correct ? new Date() : null,
-      },
-    });
-    if (!verdict.correct)
+    if (!verdict.correct) {
+      const next = nextPuzzleThrottle(throttle, now);
+      await tx.puzzleAttemptThrottle.upsert({
+        where: { childId_puzzleId: { childId: ctx.childId, puzzleId: puzzle.id } },
+        create: { familyId: ctx.familyId, childId: ctx.childId, puzzleId: puzzle.id, ...next },
+        update: next,
+      });
       return {
         correct: false as const,
         alreadyCompleted: false as const,
         feedback: verdict.feedback,
       };
+    }
+
+    // The completed attempt is the reward/idempotency record. The answer itself is not stored.
+    const attempt = await tx.puzzleAttempt.create({
+      data: {
+        familyId: ctx.familyId,
+        childId: ctx.childId,
+        puzzleId: puzzle.id,
+        status: "COMPLETED",
+        completedAt: now,
+      },
+    });
+    if (throttle) await clearPuzzleThrottle(tx, throttle.id);
 
     await grantRewardBundle(tx, {
       familyId: ctx.familyId,
@@ -641,6 +671,42 @@ export async function submitPuzzleAnswer(
     });
     return { correct: true as const, alreadyCompleted: false as const, feedback: verdict.feedback };
   });
+}
+
+/** Clear solved-puzzle backoff without failing if maintenance removed the stale row concurrently. */
+export async function clearPuzzleThrottle(db: DbClient, throttleId: string): Promise<void> {
+  await db.puzzleAttemptThrottle.deleteMany({ where: { id: throttleId } });
+}
+
+/** Delete throttle rows with no wrong answer for 24 hours (maintenance), in bounded batches. */
+export async function prunePuzzleThrottles(
+  db: DbClient,
+  options: { now?: Date; batchSize?: number; maxBatches?: number } = {},
+): Promise<number> {
+  const now = options.now ?? new Date();
+  const cutoff = new Date(now.getTime() - PUZZLE_BACKOFF.pruneAfterSeconds * 1000);
+  const batchSize = options.batchSize ?? 1000;
+  const maxBatches = options.maxBatches ?? 50;
+  let deleted = 0;
+  for (let batch = 0; batch < maxBatches; batch += 1) {
+    const rows = await db.puzzleAttemptThrottle.findMany({
+      where: { lastFailedAt: { lte: cutoff } },
+      select: { id: true },
+      orderBy: { lastFailedAt: "asc" },
+      take: batchSize,
+    });
+    if (rows.length === 0) break;
+    const result = await db.puzzleAttemptThrottle.deleteMany({
+      where: {
+        id: { in: rows.map((r) => r.id) },
+        // A concurrent puzzle attempt can refresh a row after the select; recheck before deleting.
+        lastFailedAt: { lte: cutoff },
+      },
+    });
+    deleted += result.count;
+    if (rows.length < batchSize) break;
+  }
+  return deleted;
 }
 
 async function puzzleObjectiveGate(tx: Tx, childId: string, chapterId: string, puzzleKey: string) {

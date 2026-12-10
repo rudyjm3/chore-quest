@@ -54,6 +54,7 @@ flowchart LR
 | `src/game/puzzles`        | Server-side puzzle verifiers keyed by `type` (`sequence-match`, `pair-match`, `route-plan`, `clue-order`).                                                                                                                                                                                                                            |
 | `src/game/chapters`       | Loads chapter rows and validates their config.                                                                                                                                                                                                                                                                                        |
 | `src/lib/email`           | `EmailSender` interface, the Resend transport driver, pure message templates and `extractLink`; no database access (ADRs 0008, 0023).                                                                                                                                                                                                 |
+| `src/lib/security`        | CSP builder and nonce (`csp.ts`), fixed-window math and HMAC keys (`rate-limit.ts`), puzzle backoff schedule (`puzzle-backoff.ts`): pure. `client-address.ts` is the one server-only helper that reads forwarding headers. No database access (ADR 0024).                                                                             |
 | `src/lib`                 | Cross-cutting: `auth` (Better Auth + child sessions), `db` (Prisma client), `env`, `errors`, `validation` (Zod input schemas), `utils` (dates, source keys), `logging`.                                                                                                                                                               |
 | `src/components`          | `ui` (shadcn, generated), `layout` (parent/child shells + navs), `shared` (status badge, progress bar, quest/goal cards, map marker, dialog panel, empty/loading states, action form).                                                                                                                                                |
 | `prisma`                  | Schema, migrations, idempotent seed, dev-only demo seed.                                                                                                                                                                                                                                                                              |
@@ -100,9 +101,10 @@ Date rules: [docs/database/TIMEZONES.md](docs/database/TIMEZONES.md).
 - **Contexts**: `getParentContext()` resolves the user's active family membership (role OWNER or
   GUARDIAN); `getChildContext()` resolves the child session. They are distinct TypeScript types, so a
   service that needs a `ParentContext` cannot be called with a child session.
-- **Enforcement points**: `src/proxy.ts` is an optimistic cookie check only. Layouts
-  (`(parent)/parent/layout.tsx`, `(child)/child/layout.tsx`) and every server action re-resolve the
-  context. Services call `assertFamilyScope`, `assertPermission`, `requireChildInFamily` and always
+- **Enforcement points**: `src/proxy.ts` is an optimistic cookie check only (it also sets the
+  per-request CSP). Layouts (`(parent)/parent/layout.tsx`, `(child)/child/layout.tsx`) and every
+  server action re-resolve the context; `tests/unit/action-auth-coverage.test.ts` fails on an exported
+  action that does not, unless it is in that test's reviewed exception list (ADR 0024). Services call `assertFamilyScope`, `assertPermission`, `requireChildInFamily` and always
   query with `familyId` in the `where` clause.
 - **Roles**: OWNER manages family settings and members; GUARDIAN manages children, tasks, approvals,
   rewards. Children can only submit their own occurrences/steps, play, and claim their own rewards.
@@ -151,6 +153,17 @@ Date rules: [docs/database/TIMEZONES.md](docs/database/TIMEZONES.md).
 - `adventure.service.getAdventureState` now also returns each quest's `rewards` and each chapter's `hint`. The quest board (`src/features/adventures/quest-board.ts`, pure) only filters that state; it has no tables or writes.
 - Pure engine modules: `src/game/engine/dialogue.ts` (situation and line selection over engine state, rotating by household-local date) and `lighthouse.ts` (hint of the current chapter). Authored text lives in `src/game/themes/pirate/dialogue.ts` and chapter `config.hint`.
 - Child routes: `/child/port` (hub with Pip), `/child/port/quest-board`, `/child/port/crew-camp`, `/child/port/lighthouse`, `/child/port/hidden-cove`; reachable from the "More" menu. Chapter scene locations open `/child/adventure/[chapterKey]/[locationKey]` (feather grove, compass shrine; pure selection in `src/features/adventures/location-view.ts`). The quest board opens a quest detail dialog (`quest-detail-dialog.tsx`; the Radix content is split out and loaded on first tap; `findQuestLocation` in `quest-board.ts`; ADR 0018). Client-only scene state (Zustand store, feedback dial, sound toggle) lives in `src/features/adventures/` and is never persisted (ADR 0016).
+
+## Phase 6 services
+
+- `rate-limit.service` (ADR 0024): `consumeRateLimit` / `enforceRateLimit` count one request in
+  `rate_limit_bucket` with a single atomic `INSERT … ON CONFLICT DO UPDATE … RETURNING`;
+  `pruneRateLimitBuckets` deletes ended windows in bounded batches. Request headers are read by the
+  caller (`src/lib/security/client-address.ts`), never by the service.
+- `adventure.service` (ADR 0024): `submitPuzzleAnswer` reads `puzzle_attempt_throttle` under the child
+  lock before verifying, updates only that row on a wrong answer (no `FAILED` attempt, no stored
+  answer) and deletes it on completion; `prunePuzzleThrottles` removes rows idle for 24 hours.
+- `maintenance.service` (ext.): also prunes rate-limit buckets and puzzle throttles.
 
 ## Service relationships and the approval pipeline
 
@@ -221,7 +234,14 @@ More: [docs/gameplay/GAME_ENGINE.md](docs/gameplay/GAME_ENGINE.md),
 
 - Browser code never receives database credentials, service keys or another family's data.
 - `server-only` guards Next-specific auth modules; services are framework-agnostic but only run server-side.
-- Security headers are set in `next.config.ts`; CSP is deferred until the asset/CDN strategy is fixed.
+- Static security headers (and production-only HSTS) are set in `next.config.ts`. The nonce-based CSP
+  is per request: `src/proxy.ts` puts it on the forwarded request and the response, and the root layout
+  awaits `connection()` so every page renders per request and can be nonced.
+- Public endpoints (family-code lookup, child PIN sign-in, `/api/health`) are limited per client by
+  `rate-limit.service.ts`, called first in the action or route handler. Only an HMAC of the client
+  address is stored. Vercel Firewall is the deployment-layer control (ADR 0024).
+- Threats, trust boundaries and residual risks:
+  [docs/development/THREAT_MODEL.md](docs/development/THREAT_MODEL.md).
 - Sensitive parent/reward actions write `audit_log` rows in the same transaction.
 - See [docs/development/SECURITY.md](docs/development/SECURITY.md) and
   [docs/development/PRIVACY.md](docs/development/PRIVACY.md).
@@ -239,3 +259,4 @@ More: [docs/gameplay/GAME_ENGINE.md](docs/gameplay/GAME_ENGINE.md),
 ## Architecture decision records
 
 See `docs/architecture/adr/`. Phase 3 added 0009 (in-app notifications) and 0010 (reward reservation on request).
+Phase 6 added 0023 (production email delivery) and 0024 (database-backed rate limits and puzzle backoff).

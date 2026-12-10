@@ -1,5 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
+import { clearChildSignInRateLimits } from "./rate-limits";
+
 /** Demo parent created by `pnpm db:seed:dev`. */
 export const DEMO_PARENT = { email: "demo.parent@chorequests.local", password: "DemoPassword123!" };
 
@@ -25,6 +27,7 @@ export async function signInAsChild(
   childName: "Ava" | "Max",
   pin: string,
 ) {
+  await clearChildSignInRateLimits();
   await parentPage.goto("/parent/children");
   const header = await parentPage.getByText(/Family code for child sign-in:/).textContent();
   const familyCode = header?.split(":").pop()?.trim();

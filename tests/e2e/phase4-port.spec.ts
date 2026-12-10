@@ -29,6 +29,11 @@ test.describe("phase 4: Home Port quest board and crew camp", () => {
 
     const ctx = await browser.newContext(ANONYMOUS);
     const child = await ctx.newPage();
+    // Signed-in pages and the Radix dialog (runtime-injected styles) must run under the nonce CSP.
+    const cspViolations: string[] = [];
+    child.on("console", (message) => {
+      if (/content security policy/i.test(message.text())) cspViolations.push(message.text());
+    });
     await signInAsChild(page, child, "Ava", "1234");
 
     // Make sure the adventure is started (idempotent on re-runs).
@@ -120,6 +125,7 @@ test.describe("phase 4: Home Port quest board and crew camp", () => {
     await child.getByTestId("unequip-cosmetic-captain-hat").click();
     await expect(child.getByTestId("camp-slot-head").locator('[data-worn="true"]')).toHaveCount(0);
     await expect(child.getByTestId("scene-slot-head")).toHaveAttribute("data-worn", "false");
+    expect(cspViolations).toEqual([]);
     await ctx.close();
   });
 

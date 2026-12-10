@@ -17,6 +17,7 @@ import {
   createOccurrenceFixture,
   createTaskFixture,
 } from "../helpers/fixtures";
+import { clearChildSignInRateLimits } from "./rate-limits";
 
 /**
  * Treasure Island (Phase 5, slice 4): the legendary ship gate, the dig, the three guards, the finale reward and the
@@ -27,6 +28,7 @@ const db = createPrismaClient(process.env.DATABASE_URL ?? "");
 const PIN = "2468";
 
 async function signInChildDirect(page: Page, familyCode: string, name: string) {
+  await clearChildSignInRateLimits();
   await page.goto("/child/sign-in");
   await page.getByLabel("Family code").fill(familyCode);
   await page.getByRole("button", { name: "Find my crew" }).click();

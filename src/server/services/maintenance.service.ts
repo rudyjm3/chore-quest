@@ -2,9 +2,11 @@ import type { DbClient } from "@/lib/db/prisma";
 import { log } from "@/lib/logging";
 import { addDays, localDateToDb, todayIn, type LocalDate } from "@/lib/utils/dates";
 
+import { prunePuzzleThrottles } from "./adventure.service";
 import { pruneOutbox } from "./email-outbox.service";
 import { pruneNotifications } from "./notification.service";
 import { reprocessPendingCompletions } from "./progression.service";
+import { pruneRateLimitBuckets } from "./rate-limit.service";
 import { ensureRoutineRuns } from "./routine.service";
 import { ensureTaskOccurrences } from "./task.service";
 
@@ -20,6 +22,8 @@ export interface MaintenanceSummary {
   completionsReprocessed: number;
   outboxPruned: number;
   notificationsPruned: number;
+  rateLimitBucketsPruned: number;
+  puzzleThrottlesPruned: number;
   familyFailures: number;
 }
 
@@ -69,6 +73,8 @@ export async function runScheduledMaintenance(
     completionsReprocessed: 0,
     outboxPruned: 0,
     notificationsPruned: 0,
+    rateLimitBucketsPruned: 0,
+    puzzleThrottlesPruned: 0,
     familyFailures: 0,
   };
 
@@ -109,5 +115,7 @@ export async function runScheduledMaintenance(
   summary.completionsReprocessed = results.length;
   summary.outboxPruned = await pruneOutbox(db, 7, options.now);
   summary.notificationsPruned = await pruneNotifications(db, { now: options.now });
+  summary.rateLimitBucketsPruned = await pruneRateLimitBuckets(db, { now: options.now });
+  summary.puzzleThrottlesPruned = await prunePuzzleThrottles(db, { now: options.now });
   return summary;
 }
