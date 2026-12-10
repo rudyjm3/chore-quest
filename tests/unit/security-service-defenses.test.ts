@@ -6,7 +6,7 @@ vi.mock("@/lib/env", () => ({
 }));
 
 import { RATE_LIMITS } from "@/lib/security/rate-limit";
-import { prunePuzzleThrottles } from "@/server/services/adventure.service";
+import { clearPuzzleThrottle, prunePuzzleThrottles } from "@/server/services/adventure.service";
 import { consumeRateLimit } from "@/server/services/rate-limit.service";
 
 describe("security service defensive behavior", () => {
@@ -45,5 +45,15 @@ describe("security service defensive behavior", () => {
         lastFailedAt: { lte: new Date("2026-12-09T12:00:00.000Z") },
       },
     });
+  });
+
+  it("tolerates maintenance deleting a throttle before correct-answer cleanup", async () => {
+    const deleteMany = vi.fn().mockResolvedValue({ count: 0 });
+    const db = {
+      puzzleAttemptThrottle: { deleteMany },
+    } as unknown as Parameters<typeof clearPuzzleThrottle>[0];
+
+    await expect(clearPuzzleThrottle(db, "already-deleted")).resolves.toBeUndefined();
+    expect(deleteMany).toHaveBeenCalledWith({ where: { id: "already-deleted" } });
   });
 });

@@ -644,7 +644,7 @@ export async function submitPuzzleAnswer(
         completedAt: now,
       },
     });
-    if (throttle) await tx.puzzleAttemptThrottle.delete({ where: { id: throttle.id } });
+    if (throttle) await clearPuzzleThrottle(tx, throttle.id);
 
     await grantRewardBundle(tx, {
       familyId: ctx.familyId,
@@ -671,6 +671,11 @@ export async function submitPuzzleAnswer(
     });
     return { correct: true as const, alreadyCompleted: false as const, feedback: verdict.feedback };
   });
+}
+
+/** Clear solved-puzzle backoff without failing if maintenance removed the stale row concurrently. */
+export async function clearPuzzleThrottle(db: DbClient, throttleId: string): Promise<void> {
+  await db.puzzleAttemptThrottle.deleteMany({ where: { id: throttleId } });
 }
 
 /** Delete throttle rows with no wrong answer for 24 hours (maintenance), in bounded batches. */

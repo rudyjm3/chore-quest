@@ -102,6 +102,12 @@ answer; the server parses the stored config and verifies. Completed attempts are
 The submit action sends `sequence-match` answers as repeated `sequence` fields and other types as one JSON `answerJson` field (2000 characters at most);
 the verifier validates the shape.
 
+Wrong answers use a per-child, per-puzzle backoff (ADR 0024). The first three consecutive wrong
+answers have no wait; later wrong answers require waits of 2, 4, 8, 16 and then at most 30 seconds.
+The sequence resets after 15 minutes without a wrong answer. A blocked submission is not verified or
+recorded, submitted answers are never stored, and a correct answer clears the throttle. The service
+enforces this under the child-row lock; maintenance removes throttle rows idle for 24 hours.
+
 ## Chained quests and puzzle stages (ADR 0020)
 
 A multi-stage challenge needs no engine type: one quest with a `COMPLETE_PUZZLE` objective per stage, each with `requiresObjectiveKey` on the previous one, optionally behind
