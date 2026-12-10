@@ -83,7 +83,10 @@ Depends on: Phases 2–5.
 - 🟡 Production email (slice A): Resend driver and audited outbox built and tested locally (ADR 0023); provider account, DNS records
   and a live smoke test remain
 - ⬜ Full parent/child e2e journeys; load test of the approval pipeline
-- ⬜ Security review (CSP, rate limiting on child sign-in at the edge, dependency audit)
+- ✅ Security hardening (slice B, ADR 0024): per-request nonce CSP and production HSTS; database-backed per-client limits on
+  family-code lookup, child PIN sign-in and `/api/health` (HMAC-keyed, pruned); puzzle backoff instead of one `FAILED` row per
+  wrong answer; `pnpm audit` in CI with narrow Prisma transitive overrides and Dependabot; server-action actor-coverage test;
+  threat model (`docs/development/THREAT_MODEL.md`). Vercel Firewall rules and a penetration test remain deployment/pilot tasks
 - ⬜ Accessibility audit (WCAG 2.2 AA) for both shells
 - ⬜ Mobile performance budget; PWA manifest + offline shell
 - ⬜ Privacy/COPPA legal review, data retention + deletion flows, parental consent copy

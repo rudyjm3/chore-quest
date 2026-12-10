@@ -275,8 +275,12 @@ describe("Shipwreck Cove: salvage and repair", () => {
     expect(view.gate?.met).toBe(true);
     expect(JSON.stringify(view)).not.toContain('"pairs"');
 
-    for (const bad of [WRONG, { pairs: { hull: "hammer" } }, { pairs: {} }, "nonsense", null]) {
-      const verdict = await submitPuzzleAnswer(db, kid.ctx, id, bad);
+    // Wrong answers are spaced past the 30-second backoff cap (ADR 0024), so every one is verified.
+    const start = Date.now() - 60 * 60 * 1000;
+    const spaced = (i: number) => ({ now: new Date(start + i * 31_000) });
+    const bads = [WRONG, { pairs: { hull: "hammer" } }, { pairs: {} }, "nonsense", null];
+    for (const [i, bad] of bads.entries()) {
+      const verdict = await submitPuzzleAnswer(db, kid.ctx, id, bad, spaced(i));
       expect(verdict.correct).toBe(false);
     }
     const coinsBefore = (await getWallets(db, kid.child.id)).COINS;

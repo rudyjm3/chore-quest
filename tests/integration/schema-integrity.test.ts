@@ -300,3 +300,43 @@ describe("routine step partial unique indexes (ADR 0011)", () => {
     ).rejects.toThrow(/Unique/);
   });
 });
+
+describe("phase 6 security limits (ADR 0024)", () => {
+  const T0 = new Date("2026-12-10T10:00:00.000Z");
+  const later = (s: number) => new Date(T0.getTime() + s * 1000);
+
+  it("rate-limit buckets count at least one request and end after they start", async () => {
+    await db.rateLimitBucket.deleteMany();
+    const base = { scope: "schema-test", keyHash: "b".repeat(64), windowStart: T0 };
+    await expect(
+      db.rateLimitBucket.create({ data: { ...base, count: 0, expiresAt: later(60) } }),
+    ).rejects.toThrow(/rate_limit_bucket_count_positive_chk/);
+    await expect(db.rateLimitBucket.create({ data: { ...base, expiresAt: T0 } })).rejects.toThrow(
+      /rate_limit_bucket_window_chk/,
+    );
+    await expect(
+      db.rateLimitBucket.create({ data: { ...base, expiresAt: later(60) } }),
+    ).resolves.toBeTruthy();
+    await db.rateLimitBucket.deleteMany();
+  });
+
+  it("a puzzle throttle row records at least one failure and never allows before it", async () => {
+    const { family } = await createFamilyFixture(db);
+    const { child } = await createChildFixture(db, family.id);
+    const puzzle = await db.puzzleDefinition.findFirstOrThrow();
+    const base = { familyId: family.id, childId: child.id, puzzleId: puzzle.id, lastFailedAt: T0 };
+    await expect(
+      db.puzzleAttemptThrottle.create({ data: { ...base, failedCount: 0, nextAllowedAt: T0 } }),
+    ).rejects.toThrow(/puzzle_attempt_throttle_failed_count_positive_chk/);
+    await expect(
+      db.puzzleAttemptThrottle.create({
+        data: { ...base, failedCount: 1, nextAllowedAt: later(-1) },
+      }),
+    ).rejects.toThrow(/puzzle_attempt_throttle_next_allowed_chk/);
+    await db.puzzleAttemptThrottle.create({ data: { ...base, failedCount: 1, nextAllowedAt: T0 } });
+    // One row per child and puzzle.
+    await expect(
+      db.puzzleAttemptThrottle.create({ data: { ...base, failedCount: 2, nextAllowedAt: T0 } }),
+    ).rejects.toThrow(/Unique/);
+  });
+});

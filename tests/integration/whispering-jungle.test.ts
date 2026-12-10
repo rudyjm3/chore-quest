@@ -174,7 +174,11 @@ describe("Whispering Jungle: the ruins need all three artifacts", () => {
     expect(Object.keys(view.view).sort()).toEqual(["clues", "hint", "items", "slots"]);
     expect(JSON.stringify(view)).not.toMatch(/"(order|solution|rule)"/);
 
-    for (const bad of [
+    // Wrong answers are spaced past the 30-second backoff cap (ADR 0024), so every one is verified.
+    const start = Date.now() - 60 * 60 * 1000;
+    const spaced = (i: number) => ({ now: new Date(start + i * 31_000) });
+    const ruinsId = await puzzleId("ruins-puzzle");
+    for (const [i, bad] of [
       { order: [...RUINS.order].reverse() },
       { order: RUINS.order.slice(0, 4) },
       { order: ["idol", "idol", "bowl", "mask", "key"] },
@@ -182,10 +186,18 @@ describe("Whispering Jungle: the ruins need all three artifacts", () => {
       {},
       null,
       "nonsense",
-    ]) {
-      expect((await submit(kid, "ruins-puzzle", bad)).correct).toBe(false);
+    ].entries()) {
+      expect((await submitPuzzleAnswer(db, kid.ctx, ruinsId, bad, spaced(i))).correct).toBe(false);
     }
-    expect(await attemptsFor(kid, "ruins-puzzle")).toBe(7);
+    // Wrong answers only count on the throttle row; no attempt rows (ADR 0024).
+    expect(await attemptsFor(kid, "ruins-puzzle")).toBe(0);
+    expect(
+      (
+        await db.puzzleAttemptThrottle.findUniqueOrThrow({
+          where: { childId_puzzleId: { childId: kid.child.id, puzzleId: ruinsId } },
+        })
+      ).failedCount,
+    ).toBe(7);
     const before = (await getWallets(db, kid.child.id)).COINS;
     expect((await submit(kid, "ruins-puzzle", RUINS)).correct).toBe(true);
     // Puzzle reward (25) and the Clue Reader achievement (50).

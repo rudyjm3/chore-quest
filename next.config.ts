@@ -14,20 +14,23 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Security headers applied to every response. CSP is deferred until the
-  // asset/CDN strategy is settled (see docs/development/SECURITY.md).
+  // Security headers applied to every response. The nonce-based CSP is per request, so it is set
+  // in src/proxy.ts (see docs/development/SECURITY.md). HSTS is production-only so local
+  // http://localhost keeps working.
   async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-        ],
-      },
+    const headers = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
     ];
+    if (process.env.NODE_ENV === "production") {
+      headers.push({
+        key: "Strict-Transport-Security",
+        value: "max-age=31536000; includeSubDomains",
+      });
+    }
+    return [{ source: "/(.*)", headers }];
   },
 };
 

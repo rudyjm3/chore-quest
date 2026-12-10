@@ -17,6 +17,7 @@ import {
   createOccurrenceFixture,
   createTaskFixture,
 } from "../helpers/fixtures";
+import { clearChildSignInRateLimits } from "./rate-limits";
 
 /**
  * Whispering Jungle (Phase 5, slice 3): artifacts found by chores, the ruins that need all three, the clue-order
@@ -27,6 +28,7 @@ const db = createPrismaClient(process.env.DATABASE_URL ?? "");
 const PIN = "2468";
 
 async function signInChildDirect(page: Page, familyCode: string, name: string) {
+  await clearChildSignInRateLimits();
   await page.goto("/child/sign-in");
   await page.getByLabel("Family code").fill(familyCode);
   await page.getByRole("button", { name: "Find my crew" }).click();
@@ -191,9 +193,16 @@ test.describe("phase 5: Whispering Jungle", () => {
       const text = (await feedback.textContent()) ?? "";
       expect(text).toContain("Not quite");
       expect(text).not.toMatch(/\d|bowl|idol|statue|mask|key/i);
+      // Wrong answers update the backoff row only (ADR 0024): no FAILED attempt, no stored answer.
       expect(await db.puzzleAttempt.count({ where: { childId: child.id, status: "FAILED" } })).toBe(
-        1,
+        0,
       );
+      expect(
+        await db.puzzleAttemptThrottle.findFirst({
+          where: { childId: child.id },
+          select: { failedCount: true },
+        }),
+      ).toEqual({ failedCount: 1 });
 
       // Take one back, then do it properly.
       await page.getByTestId("clue-slot-1").click();

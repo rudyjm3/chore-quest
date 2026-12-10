@@ -1,6 +1,6 @@
 # Phase 6 scope: launch preparation
 
-Status: slice A is built (ADR 0023, awaiting provider account, DNS and a live smoke test); slices B to H are not started. Written after Phase 5 (the whole pirate campaign) was merged.
+Status: slice A is built (ADR 0023, awaiting provider account, DNS and a live smoke test); slice B is built (ADR 0024, spec `specs/phase-6-security.md`; Vercel Firewall rules are a slice H deployment task); slices C to H are not started. Written after Phase 5 (the whole pirate campaign) was merged.
 Each slice gets its own ADR first, then tests, then a PR. Slices run in the order below.
 
 ## Order of work
@@ -15,7 +15,7 @@ Each slice gets its own ADR first, then tests, then a PR. Slices run in the orde
 - Tests: the driver with a mocked `fetch` (accepted, rejected, timeout), outbox status, and the auth flows.
 - Limit: a live mail cannot be sent from the build container unless the environment allows the provider's host and holds a key. The key would be added through the credential flow, and the owner does a manual smoke test with a sandbox key.
 
-**B. Security.**
+**B. Security.** Built (ADR 0024). Every item below is done; the edge half of rate limiting (Vercel Firewall) moves to slice H with the rest of the Vercel setup. Threat model: `development/THREAT_MODEL.md`.
 
 - A nonce-based CSP through `src/proxy.ts`, plus HSTS.
 - Puzzle attempt limits: backoff rather than lockout, enforced under the child lock. Failed attempts become a counter that is pruned, instead of one row each.
@@ -52,6 +52,7 @@ Each slice gets its own ADR first, then tests, then a PR. Slices run in the orde
 **H. Pilot.**
 
 - Vercel and Supabase setup: pooled connections, a migration deploy job, secrets, backups.
+- Vercel Firewall rules for child sign-in and `/api/health` (the database limits from slice B are the application backstop), and the pilot prerequisites in `development/THREAT_MODEL.md`.
 - 3 to 5 families, with a feedback and triage loop.
 
 ## Art list

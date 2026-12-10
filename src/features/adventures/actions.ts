@@ -16,6 +16,8 @@ import {
 } from "@/lib/validation/adventures";
 import { childSignInSchema, familyCodeLookupSchema } from "@/lib/validation/families";
 import { formToObject, parseOrThrow } from "@/lib/validation/form";
+import { currentClientAddress } from "@/lib/security/client-address";
+import { RATE_LIMITS } from "@/lib/security/rate-limit";
 import { getChildContext, requireChildContext } from "@/server/policies/context";
 import {
   claimChapterReward,
@@ -30,11 +32,21 @@ import {
 import { equipCosmetic } from "@/server/services/crew-camp.service";
 import { lookOutFromLighthouse, visitLocation } from "@/server/services/location.service";
 import { purchaseItem } from "@/server/services/inventory.service";
+import { enforceRateLimit } from "@/server/services/rate-limit.service";
 
 // --- Child sign-in -----------------------------------------------------------
+// Public (no session yet): each step is limited per client before any input is checked. The message
+// is the same whatever was typed, so it never reveals whether a code, child or PIN exists.
+
+const TOO_MANY_TRIES = "Too many tries. Ask a parent, or wait a few minutes.";
 
 export async function lookupFamilyAction(_prev: ActionResult<unknown> | null, formData: FormData) {
   return runAction(async () => {
+    await enforceRateLimit(prisma, {
+      rule: RATE_LIMITS.familyLookup,
+      clientAddress: await currentClientAddress(),
+      message: TOO_MANY_TRIES,
+    });
     const input = parseOrThrow(familyCodeLookupSchema, formToObject(formData));
     const family = await lookupFamilyForChildSignIn(prisma, input.familyCode);
     if (!family) return { found: false as const };
@@ -49,6 +61,11 @@ export async function lookupFamilyAction(_prev: ActionResult<unknown> | null, fo
 
 export async function childSignInAction(_prev: ActionResult<unknown> | null, formData: FormData) {
   const result = await runAction(async () => {
+    await enforceRateLimit(prisma, {
+      rule: RATE_LIMITS.childSignIn,
+      clientAddress: await currentClientAddress(),
+      message: TOO_MANY_TRIES,
+    });
     const input = parseOrThrow(childSignInSchema, formToObject(formData));
     const { token, session } = await signInChild(prisma, input);
     await setChildSessionCookie(token, session.expiresAt);

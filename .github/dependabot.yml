@@ -1,0 +1,30 @@
+# Dependency update PRs (docs/development/SECURITY.md). Security advisories still raise PRs
+# immediately; these are the routine monthly updates. Version pins in AGENTS.md still apply: keep
+# prisma, @prisma/client and @prisma/adapter-pg on the same version and off Prisma 8 until Better
+# Auth supports it.
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm projects use the npm ecosystem; Dependabot updates pnpm-lock.yaml
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      development-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+      prisma:
+        patterns: ["prisma", "@prisma/*"]
+    ignore:
+      - dependency-name: "prisma"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@prisma/*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]

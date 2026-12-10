@@ -176,6 +176,7 @@ model Family {
   questProgress       QuestProgress[] // @s6
   questContributions  QuestContribution[] // @s6
   puzzleAttempts      PuzzleAttempt[] // @s6
+  puzzleThrottles     PuzzleAttemptThrottle[]
   inventoryItems      ChildInventoryItem[] // @s6
   inventoryGrants     InventoryGrant[] // @s6
   notifications       Notification[]
@@ -276,6 +277,25 @@ model EmailOutbox {
   @@map("email_outbox")
 }
 
+/// Fixed-window counter for an unauthenticated public endpoint (ADR 0024). Not household data (the
+/// caller is not signed in yet), so it has no familyId. `keyHash` is an HMAC of the scope and the
+/// client address; the address itself is never stored. Expired rows are pruned by the maintenance
+/// job. Incremented atomically with INSERT … ON CONFLICT DO UPDATE (rate-limit.service.ts).
+model RateLimitBucket {
+  /// Endpoint family, e.g. "child-signin". Never contains user input.
+  scope       String
+  /// Hex HMAC-SHA256 of scope + client address.
+  keyHash     String
+  windowStart DateTime
+  count       Int      @default(1)
+  expiresAt   DateTime
+
+  /// Natural key: one counter per client per window (the upsert conflict target).
+  @@id([scope, keyHash, windowStart])
+  @@index([expiresAt])
+  @@map("rate_limit_bucket")
+}
+
 // --- Children -----------------------------------------------------------------
 
 enum ChildStatus {
@@ -315,6 +335,7 @@ model Child {
   chapterProgress     ChildChapterProgress[] // @s6
   questProgress       QuestProgress[] // @s6
   puzzleAttempts      PuzzleAttempt[] // @s6
+  puzzleThrottles     PuzzleAttemptThrottle[]
   inventoryItems      ChildInventoryItem[] // @s6
   inventoryGrants     InventoryGrant[] // @s6
   notifications       Notification[]
@@ -1208,7 +1229,8 @@ model PuzzleDefinition {
   createdAt DateTime         @default(now())
   updatedAt DateTime         @updatedAt
 
-  attempts PuzzleAttempt[]
+  attempts  PuzzleAttempt[]
+  throttles PuzzleAttemptThrottle[]
 
   @@unique([chapterId, key])
   @@map("puzzle_definition")
@@ -1398,6 +1420,30 @@ model PuzzleAttempt {
 
   @@index([childId, puzzleId])
   @@map("puzzle_attempt")
+}
+
+/// Consecutive wrong answers for one child on one puzzle (ADR 0024). Replaces one FAILED
+/// PuzzleAttempt per wrong answer: a wrong answer only updates this row, and the submitted answer
+/// is never stored. Deleted when the puzzle is solved; rows idle for 24 hours are pruned.
+model PuzzleAttemptThrottle {
+  id            String           @id @default(uuid(7)) @db.Uuid
+  familyId      String           @db.Uuid
+  family        Family           @relation(fields: [familyId], references: [id], onDelete: Cascade)
+  childId       String           @db.Uuid
+  child         Child            @relation(fields: [childId], references: [id], onDelete: Cascade)
+  puzzleId      String           @db.Uuid
+  puzzle        PuzzleDefinition @relation(fields: [puzzleId], references: [id], onDelete: Cascade)
+  failedCount   Int
+  lastFailedAt  DateTime
+  /// The next answer is not checked before this instant.
+  nextAllowedAt DateTime
+  updatedAt     DateTime         @updatedAt
+
+  @@unique([childId, puzzleId])
+  @@index([familyId, childId])
+  /// Global pruning of idle rows (maintenance), across families.
+  @@index([lastFailedAt])
+  @@map("puzzle_attempt_throttle")
 }
 
 model ChildInventoryItem {

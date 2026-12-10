@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { DEMO_PARENT, PARENT_STORAGE_STATE, signInAsParent } from "./fixtures";
+import { clearChildSignInRateLimits } from "./rate-limits";
 
 /** Child devices start with no cookies, even inside describes that reuse the parent session. */
 const ANONYMOUS = { storageState: { cookies: [], origins: [] } };
@@ -36,6 +37,43 @@ test.describe("public routes", () => {
     const response = await request.get("/");
     expect(response.headers()["x-frame-options"]).toBe("DENY");
     expect(response.headers()["x-content-type-options"]).toBe("nosniff");
+    // `next start` is a production server: HSTS on, no development-only CSP sources.
+    expect(response.headers()["strict-transport-security"]).toBe(
+      "max-age=31536000; includeSubDomains",
+    );
+    const csp = response.headers()["content-security-policy"] ?? "";
+    expect(csp).toMatch(/script-src 'self' 'nonce-[A-Za-z0-9+/]+={0,2}' 'strict-dynamic'/);
+    expect(csp).not.toContain("unsafe-eval");
+  });
+
+  test("pages run under a per-request nonce CSP without violations", async ({ page }) => {
+    const violations: string[] = [];
+    page.on("console", (message) => {
+      if (/content security policy/i.test(message.text())) violations.push(message.text());
+    });
+    const nonces = new Set<string>();
+    for (const path of ["/", "/sign-in", "/child/sign-in"]) {
+      const response = await page.goto(path);
+      const csp = response?.headers()["content-security-policy"] ?? "";
+      const nonce = csp.match(/'nonce-([^']+)'/)?.[1];
+      expect(nonce, path).toBeTruthy();
+      // Browsers conceal nonce attribute values from selectors/getAttribute; read the nonce property.
+      const scriptNonces = await page
+        .locator("script[nonce]")
+        .evaluateAll((scripts) => scripts.map((script) => (script as HTMLScriptElement).nonce));
+      expect(scriptNonces, path).toContain(nonce);
+      nonces.add(nonce ?? "");
+    }
+    expect(nonces.size).toBe(3);
+    await page.goto("/child/sign-in");
+    await expect(page.getByTestId("child-signin-step-code")).toBeVisible();
+    expect(violations).toEqual([]);
+  });
+
+  test("optimistic redirects carry the CSP too", async ({ request }) => {
+    const response = await request.get("/parent", { maxRedirects: 0 });
+    expect(response.status()).toBe(307);
+    expect(response.headers()["content-security-policy"]).toContain("'nonce-");
   });
 });
 
@@ -227,6 +265,7 @@ test.describe("child flow", () => {
     page,
   }) => {
     // Read the family code from the parent UI, then sign in as a child in a fresh context.
+    await clearChildSignInRateLimits();
     await page.goto("/parent/children");
     const header = await page.getByText(/Family code for child sign-in:/).textContent();
     const familyCode = header?.split(":").pop()?.trim();
@@ -269,6 +308,7 @@ test.describe("child flow", () => {
   });
 
   test("wrong PIN is rejected", async ({ page, browser }) => {
+    await clearChildSignInRateLimits();
     await page.goto("/parent/children");
     const familyCode = (await page.getByText(/Family code for child sign-in:/).textContent())
       ?.split(":")

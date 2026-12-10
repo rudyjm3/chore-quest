@@ -17,6 +17,7 @@ import {
   createOccurrenceFixture,
   createTaskFixture,
 } from "../helpers/fixtures";
+import { clearChildSignInRateLimits } from "./rate-limits";
 
 /**
  * Shipwreck Cove (Phase 5, slice 1): ship gate, salvage, gated Wreck, pair-match repair and the chapter
@@ -27,6 +28,7 @@ const db = createPrismaClient(process.env.DATABASE_URL ?? "");
 const PIN = "2468";
 
 async function signInChildDirect(page: Page, familyCode: string, name: string) {
+  await clearChildSignInRateLimits();
   await page.goto("/child/sign-in");
   await page.getByLabel("Family code").fill(familyCode);
   await page.getByRole("button", { name: "Find my crew" }).click();
@@ -160,9 +162,16 @@ test.describe("phase 5: Shipwreck Cove", () => {
       expect(text).toContain("Not quite");
       expect(text).not.toMatch(/\d/);
       expect(text).not.toMatch(/hull|mast|sail|wheel|anchor|hammer|saw|needle|wrench|oil/i);
+      // Wrong answers update the backoff row only (ADR 0024): no FAILED attempt, no stored answer.
       expect(await db.puzzleAttempt.count({ where: { childId: child.id, status: "FAILED" } })).toBe(
-        1,
+        0,
       );
+      expect(
+        await db.puzzleAttemptThrottle.findFirst({
+          where: { childId: child.id },
+          select: { failedCount: true },
+        }),
+      ).toEqual({ failedCount: 1 });
 
       // Fix it: choose a part, then its tool (a tool moves off the part that had it).
       await page.getByTestId("part-hull").click();
