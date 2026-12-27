@@ -20,7 +20,7 @@ function markerState(chapter: MapChapter): MarkerState {
 }
 
 /** Island art width as a share of the map width (art is square, baseline at 950/1024). */
-const ISLAND_WIDTH = "clamp(64px, 15%, 160px)";
+const ISLAND_WIDTH = "min(15%, 160px)";
 const ISLAND_BASELINE_PERCENT = (950 / 1024) * 100;
 /** Marker offset (percent of map height) so the dot and label sit just below the island baseline. */
 const MARKER_OFFSET_Y = 4;
