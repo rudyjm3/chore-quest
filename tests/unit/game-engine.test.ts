@@ -139,16 +139,19 @@ describe("pirate theme data", () => {
     expect(() => assetManifestSchema.parse(pirateAssetManifest)).not.toThrow();
     const productionIds = new Set([
       "map.world",
+      "character.captain",
+      "character.pip",
+      "character.child-avatar-base",
       ...SHIP_TIERS.map((t) => `ship.${t}`),
       ...pirateAdventure.chapters.map((c) => `island.${c.key}`),
     ]);
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(12);
+    expect(productionIds.size).toBe(15);
   });
 
-  describe("production world-map art", () => {
+  describe("production art", () => {
     const PNG_SIGNATURE = "89504e470d0a1a0a";
     const COLOR_TYPE_RGBA = 6;
 
@@ -176,6 +179,29 @@ describe("pirate theme data", () => {
           colorType: COLOR_TYPE_RGBA,
         });
         expect([asset?.width, asset?.height]).toEqual([1024, 1024]);
+      }
+    });
+
+    it("has transparent 2x PNGs for the captain, Pip and the child avatar base", () => {
+      const expected = {
+        "character.captain": { file: "captain", size: [512, 768], display: [256, 384] },
+        "character.pip": { file: "pip", size: [512, 512], display: [256, 256] },
+        "character.child-avatar-base": {
+          file: "child-avatar-base",
+          size: [512, 768],
+          display: [256, 384],
+        },
+      } as const;
+      for (const [id, want] of Object.entries(expected)) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === id);
+        expect(asset?.type, id).toBe("character");
+        expect(asset?.path, id).toBe(`/assets/adventures/pirate/characters/${want.file}.png`);
+        expect([asset?.width, asset?.height], id).toEqual(want.display);
+        expect(readPngHeader(asset?.path ?? ""), id).toEqual({
+          width: want.size[0],
+          height: want.size[1],
+          colorType: COLOR_TYPE_RGBA,
+        });
       }
     });
 
