@@ -135,3 +135,7 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 - **Approval:** the assistant, under the owner's delegation; not individually reviewed by the owner.
 - **Not asserted:** the legal and commercial review of generated output is open; this entry does not claim it is cleared.
 - **Shipped files:** SHA-256 values are in `design/ASSET_DECISIONS.md`.
+
+## 2026-12-27 — Social share image
+
+- Composited with PIL from the shipped Home Port scene, wordmark and emblem (see their entries above); no new generation. Approved by the assistant under the owner's delegation. The legal and commercial review is open and not asserted here.

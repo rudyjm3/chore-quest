@@ -3,14 +3,20 @@ import { connection } from "next/server";
 
 import { CspNonceBridge } from "@/components/shared/csp-nonce-bridge";
 import { Toaster } from "@/components/ui/sonner";
+import { getServerEnv } from "@/lib/env";
 
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: { default: "Chore Quest", template: "%s · Chore Quest" },
-  description: "Turn everyday chores into adventures.",
-  applicationName: "Chore Quest",
-};
+// Resolved per request so the share image (src/app/opengraph-image.png) gets an absolute URL
+// from the validated NEXT_PUBLIC_APP_URL instead of a build-time guess.
+export function generateMetadata(): Metadata {
+  return {
+    metadataBase: new URL(getServerEnv().NEXT_PUBLIC_APP_URL),
+    title: { default: "Chore Quest", template: "%s · Chore Quest" },
+    description: "Turn everyday chores into adventures.",
+    applicationName: "Chore Quest",
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

@@ -201,3 +201,7 @@ Delegated approval as in the earlier 2026-12-27 records: the badges were not ind
 | `achievements/clue-reader.png`       | `b3ea2ba43fd8c54d348bf0dd4662b9636cdecbb143d4bca4a585f2846cd121d2` |
 | `achievements/temple-explorer.png`   | `8344de3e5ae9d43298fa77a21117ccf846ecf60cb450ca9d998e4fa176ccff33` |
 | `achievements/legend.png`            | `d76089c6534e6067ef7a28971e2df676a3670337ef90db9b6ca786565f36f554` |
+
+## Decision record — 2026-12-27: social share image
+
+`src/app/opengraph-image.png` (1200×630) is the wordmark and emblem over a darkened, blurred crop of the Home Port scene. It is composed locally from shipped assets (no new generation) and approved by the assistant under the owner's delegation; the owner has not individually reviewed it. SHA-256 `d40896c54330693938a13b24fa16f46bfd8c2ff1d941c22a8498edeabffda10e`. Next serves it as the Open Graph image; `metadataBase` comes from `NEXT_PUBLIC_APP_URL`. Rights/provenance gate not cleared (decision 12).
