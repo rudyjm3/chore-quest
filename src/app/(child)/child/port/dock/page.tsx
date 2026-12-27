@@ -56,7 +56,11 @@ export default async function DockPage() {
         </p>
       ) : (
         <section className="space-y-3" aria-label="Your ship" data-testid="dock-ship">
-          <NamePlate asset={getAsset(THEME_KEY, "ui.nameplate")}>
+          <NamePlate
+            asset={getAsset(THEME_KEY, "ui.nameplate")}
+            panel={ART_FRAMES.pirate.namePlate.panel}
+            textClassName={ART_FRAMES.pirate.namePlate.text}
+          >
             {ctx.childName}&apos;s {shipName}
           </NamePlate>
           <div className="relative mx-auto aspect-4/3 w-full max-w-md overflow-hidden rounded-3xl border-2 border-pirate-wood/40 bg-linear-to-b from-pirate-sea/30 to-pirate-sea-deep/60">
