@@ -1,4 +1,4 @@
-import { npcDialogueSchema, type NpcDialogue } from "@/game/schemas";
+import { npcDialogueSchema, type DialogueSituation, type NpcDialogue } from "@/game/schemas";
 
 /** Pip the Parrot's lines. Static text; chosen by situation in `src/game/engine/dialogue.ts`. */
 export const pipDialogue: NpcDialogue = npcDialogueSchema.parse({
@@ -21,3 +21,14 @@ export const pipDialogue: NpcDialogue = npcDialogueSchema.parse({
   },
   lowSupplies: { itemKey: "supply-crate", below: 1 },
 });
+
+/** Manifest id of the Pip artwork that matches each dialogue situation. */
+const pipExpressionBySituation = {
+  greeting: "character.pip.joyful",
+  "quest-complete": "character.pip.surprised",
+  "low-supplies": "character.pip.thinking",
+} as const satisfies Record<DialogueSituation, string>;
+
+export function pipExpressionAssetId(situation: DialogueSituation): string {
+  return pipExpressionBySituation[situation];
+}

@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 
+import { LocationArt } from "@/components/shared/location-art";
 import { ItemArt } from "@/components/shared/item-art";
 import { RarityBadge } from "@/components/shared/rarity-badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,6 +20,7 @@ export default async function ChildSuppliesPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-black">Supply shop</h1>
+      <LocationArt themeKey="pirate" assetId="location.supply-shop" variant="header" />
       <p className="text-sm text-muted-foreground" aria-live="polite">
         You have 🪙 {coins} coins. Earn more by finishing your adventure quests!
       </p>

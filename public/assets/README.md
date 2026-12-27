@@ -6,7 +6,7 @@
 Every file here is referenced through an **asset manifest** (`src/game/themes/<theme>/manifest.ts`),
 never by a hard-coded path in components.
 
-Production art (`placeholder: false` in the manifest), owner-approved 2026-12-26/27 (ships and characters 2026-12-27):
+Production art (`placeholder: false` in the manifest), owner-approved 2026-12-26/27 (ships, characters, Home Port scene and locations 2026-12-27):
 
 - `adventures/pirate/world-map/map-world.png` — 3200×1800 ocean-only world map (`map.world`).
 - `adventures/pirate/islands/<chapterKey>.png` — six 1024×1024 RGBA island markers
@@ -17,7 +17,15 @@ Production art (`placeholder: false` in the manifest), owner-approved 2026-12-26
 
 - `adventures/pirate/characters/{captain,pip,child-avatar-base}.png` — three full-body 2x RGBA characters
   (`character.captain`, `character.pip`, `character.child-avatar-base`), displayed at 256×384 / 256×256 / 256×384.
-  Neutral pose only; no UI draws them yet.
+  Neutral pose; Pip is shown on the Home Port hub, the Captain and avatar are not placed in any screen yet.
+- `adventures/pirate/characters/{captain,pip}-{joyful,thinking,surprised}.png` — six expression variants (2x RGBA,
+  `character.captain.<expression>`, `character.pip.<expression>`), same display sizes as the neutral poses. Pip's
+  expression follows the dialogue situation (`pipExpressionAssetId` in `src/game/themes/pirate/dialogue.ts`).
+- `adventures/pirate/scenes/home-port.webp` — 3200×1800 Home Port scene (`scene.home-port`, displayed at 1600×900), the hero
+  banner on the Home Port hub. A banner, not a hotspot map.
+- `adventures/pirate/locations/<key>.webp` — six 1760×1176 location illustrations (`location.crew-camp`, `dock`,
+  `hidden-cove`, `lighthouse`, `quest-board`, `supply-shop`; displayed at 880×588). Used as hub card thumbnails and as the
+  header image on each location page. `dock` has no page yet.
 
-Every other pirate asset (scenes, collectibles, cosmetics, UI) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
+Every other pirate asset (the other chapter scenes, collectibles, cosmetics, UI) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
 replaced before launch. See `design/ASSET_DECISIONS.md` and `design/asset-audit/PROVENANCE.md` for provenance.

@@ -3,10 +3,17 @@ import type {
   AssetEntry,
   AssetManifest,
   CrewCampScene,
+  DialogueSituation,
   NpcDialogue,
 } from "@/game/schemas";
 
-import { pirateAdventure, pirateAssetManifest, pirateCrewCampScene, pipDialogue } from "./pirate";
+import {
+  pirateAdventure,
+  pirateAssetManifest,
+  pirateCrewCampScene,
+  pipDialogue,
+  pipExpressionAssetId,
+} from "./pirate";
 
 /** Registry of authored adventure themes. The seed writes these to the database. */
 export const adventureThemes: Record<
@@ -52,4 +59,13 @@ export function getCrewCampScene(themeKey: string): CrewCampScene | null {
 /** A manifest asset by id, or null when the theme has none. */
 export function getAsset(themeKey: string, assetId: string): AssetEntry | null {
   return getAssetManifest(themeKey)?.assets.find((a) => a.id === assetId) ?? null;
+}
+
+/** Portrait asset id for an NPC in a dialogue situation, or null when the NPC has no expressions. */
+export function getNpcPortraitId(
+  themeKey: string,
+  npcKey: string,
+  situation: DialogueSituation,
+): string | null {
+  return themeKey === "pirate" && npcKey === "pip" ? pipExpressionAssetId(situation) : null;
 }

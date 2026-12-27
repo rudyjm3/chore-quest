@@ -83,3 +83,33 @@ The owner approved the three characters on 2026-12-27. Shipped as 2x RGBA PNGs: 
 | `characters/captain.png`           | `07be564ff33a83113754b81517746738ca0c2145e46a4d51e6a88d2b47c87bc9` |
 | `characters/pip.png`               | `5f6b5c3e7e49200c1e932cdb3181e96833dbcde4e5253ecc2155692fa1a036b6` |
 | `characters/child-avatar-base.png` | `af9b0e8ebecbd83b21ad78eaf15e55e2aa182f69fa6a4309737212a20da4f63f` |
+
+## Decision record — 2026-12-27: Home Port scene, six locations and Captain/Pip expressions approved
+
+The owner approved the Home Port scene, the six location illustrations and the six Captain/Pip expressions on 2026-12-27. All are `placeholder: false`; the old `scenes/home-port.svg` is deleted.
+
+- **Home Port scene** (`scene.home-port`): shipped as a 3200×1800 WebP, displayed at 1600×900. It is a 1.9x Lanczos upscale of a 1672×941 model output.
+- **Locations** (`location.crew-camp`, `dock`, `hidden-cove`, `lighthouse`, `quest-board`, `supply-shop`): 1760×1176 WebP, displayed at 880×588 (2x). They are a 1.15x upscale of the model output.
+- **Expressions:** `joyful`, `thinking` and `surprised` for the Captain (512×768 RGBA, displayed 256×384) and Pip (512×512, displayed 256×256): `character.captain.<expression>`, `character.pip.<expression>`.
+- **Dock:** `location.dock` ships in the manifest but has no destination page yet; none was invented.
+- **Hotspots not retuned:** the scene is used as a hero banner on the Home Port hub, not a clickable hotspot map, so no hotspot coordinates were changed.
+- **UI use:** the hub shows the scene as a banner, a location thumbnail per place card, and Pip's expression matching his dialogue situation; each location page (crew camp, lighthouse, hidden cove, quest board, supply shop) shows its illustration as a header.
+- This records the owner's approval only; the rights/provenance gate (decision 12) is not cleared by it.
+
+Shipped file hashes (verified with `sha256sum`, 2026-12-27):
+
+| File                               | SHA-256                                                            |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| `scenes/home-port.webp`            | `0a4904815c7c47295073c79f5dc01d7ae9b979bd66b28cc47522f526d0d41d89` |
+| `locations/crew-camp.webp`         | `9d47653a426e030fd5044ab9d99e50ee12f17695db59f07f15017ba5b36a05c1` |
+| `locations/dock.webp`              | `a395ca84af7961def31d29211187436b422f616d02a9a6197ff89e3914a75502` |
+| `locations/hidden-cove.webp`       | `f219056c543f2a228855874386d62b8fff62e116a5b5c1984342155424ce163b` |
+| `locations/lighthouse.webp`        | `d7cc594f5056a5620b523c99031dd9ee0b54ced83220a6f5081645895797b6ab` |
+| `locations/quest-board.webp`       | `a04700c233bd7e5098fb4f1f88ba109fd9986fd4f952b27ed2e5f58f78f9ad0e` |
+| `locations/supply-shop.webp`       | `8de1dcfb3ebd78a353aa932c409e9e5397775c792ea01324ee9df382709cf356` |
+| `characters/captain-joyful.png`    | `8302db3a556add8d2631d574fd0f9657924e9743e8bb016ac8f853d31b5d841e` |
+| `characters/captain-thinking.png`  | `9640d66bc974770dabb7b7c9523eaa358f5efadeaf1c68987eaac5a819e4b411` |
+| `characters/captain-surprised.png` | `fa38a8b700cc775bc408e227b0df926ae61ad218fc7992602dba3c4e2215c3b1` |
+| `characters/pip-joyful.png`        | `fd1ac0b5872b0c870ac12d01ec38c1c8d62da1b34f3245310d95bfe8cd51d332` |
+| `characters/pip-thinking.png`      | `fd737d24aaab412bb234c88128ae5115f23a061d0c4b6c6b0ab1df1db9265f81` |
+| `characters/pip-surprised.png`     | `99715a8c021bc7029c3e06fe6776ab17317e0d25627ea96c6e5b13844144eac1` |

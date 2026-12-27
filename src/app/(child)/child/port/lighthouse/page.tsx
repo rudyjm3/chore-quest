@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { LocationArt } from "@/components/shared/location-art";
 import { Button } from "@/components/ui/button";
 import { lighthouseHint } from "@/game/engine";
 import { prisma } from "@/lib/db/prisma";
@@ -24,6 +25,7 @@ export default async function LighthousePage() {
         <Link href="/child/port">← Home Port</Link>
       </Button>
       <h1 className="text-2xl font-black">Lighthouse</h1>
+      <LocationArt themeKey="pirate" assetId="location.lighthouse" variant="header" />
       <div
         className="space-y-3 rounded-3xl border-4 border-pirate-wood bg-pirate-parchment p-6 text-center"
         data-testid="lighthouse-hint"

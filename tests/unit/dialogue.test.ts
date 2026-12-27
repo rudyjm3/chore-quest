@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { lighthouseHint, selectLine, selectSituation } from "@/game/engine";
-import { npcDialogueSchema } from "@/game/schemas";
-import { pipDialogue } from "@/game/themes/pirate";
+import { dialogueSituationSchema, npcDialogueSchema } from "@/game/schemas";
+import { pipDialogue, pipExpressionAssetId, pirateAssetManifest } from "@/game/themes/pirate";
 
 const base = { started: true, hasUnclaimedChapterReward: false, inventory: { "supply-crate": 2 } };
 
@@ -65,5 +65,16 @@ describe("lighthouseHint", () => {
     expect(lighthouseHint([ch(1, "COMPLETED", "a"), ch(2, "LOCKED", "c")])).toBe("c");
     expect(lighthouseHint([ch(1, "COMPLETED", null)])).toBeNull();
     expect(lighthouseHint([])).toBeNull();
+  });
+});
+
+describe("Pip expressions", () => {
+  it("maps every dialogue situation to a production Pip expression in the manifest", () => {
+    for (const situation of dialogueSituationSchema.options) {
+      const id = pipExpressionAssetId(situation);
+      const asset = pirateAssetManifest.assets.find((a) => a.id === id);
+      expect(asset, situation).toBeDefined();
+      expect(asset?.placeholder, situation).toBe(false);
+    }
   });
 });

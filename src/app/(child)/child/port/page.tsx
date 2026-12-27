@@ -1,8 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 
+import { LocationArt } from "@/components/shared/location-art";
+import { SceneBanner } from "@/components/shared/scene-banner";
 import { Card, CardContent } from "@/components/ui/card";
 import { selectLine } from "@/game/engine";
-import { getNpcDialogue } from "@/game/themes";
+import { getAsset, getNpcDialogue, getNpcPortraitId } from "@/game/themes";
 import { prisma } from "@/lib/db/prisma";
 import { todayIn } from "@/lib/utils/dates";
 import { requireChildContext } from "@/server/policies/context";
@@ -13,35 +16,37 @@ export const metadata = { title: "Home Port" };
 const PLACES = [
   {
     href: "/child/port/quest-board",
-    icon: "📜",
+    art: "location.quest-board",
     title: "Quest board",
     text: "See the quests you are working on.",
   },
   {
     href: "/child/port/crew-camp",
-    icon: "⛺",
+    art: "location.crew-camp",
     title: "Crew camp",
     text: "Dress up your ship and crew.",
   },
   {
     href: "/child/port/lighthouse",
-    icon: "🔭",
+    art: "location.lighthouse",
     title: "Lighthouse",
     text: "Look out to sea for a hint.",
   },
   {
     href: "/child/port/hidden-cove",
-    icon: "🌊",
+    art: "location.hidden-cove",
     title: "Hidden cove",
     text: "Something glints behind the rocks.",
   },
   {
     href: "/child/supplies",
-    icon: "⚓",
+    art: "location.supply-shop",
     title: "Supply shop",
     text: "Spend your coins on new gear.",
   },
 ] as const;
+
+const THEME_KEY = "pirate";
 
 export default async function HomePortPage() {
   const ctx = await requireChildContext();
@@ -63,18 +68,29 @@ export default async function HomePortPage() {
         todayIn(family?.timezone ?? "UTC"),
       )
     : null;
+  const portraitId =
+    pip && talk ? getNpcPortraitId(state.adventure.themeKey, "pip", talk.situation) : null;
+  const portrait = portraitId ? getAsset(state.adventure.themeKey, portraitId) : null;
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-black">Home Port</h1>
+      <SceneBanner themeKey={THEME_KEY} assetId="scene.home-port" />
       {pip && talk ? (
         <figure
           className="flex items-start gap-3 rounded-3xl border-4 border-pirate-wood bg-pirate-parchment p-4"
           data-testid="npc-dialogue"
           data-situation={talk.situation}
         >
-          <span className="text-4xl" aria-hidden="true">
-            🦜
-          </span>
+          {portrait ? (
+            <Image
+              src={portrait.path}
+              alt=""
+              width={portrait.width}
+              height={portrait.height}
+              sizes="80px"
+              className="size-20 shrink-0 object-contain"
+            />
+          ) : null}
           <figcaption className="space-y-1">
             <span className="block text-sm font-bold text-pirate-wood">{pip.name}</span>
             <span className="block text-lg">{talk.line}</span>
@@ -90,9 +106,7 @@ export default async function HomePortPage() {
             >
               <Card className="h-full border-2 border-pirate-wood/30 bg-pirate-parchment">
                 <CardContent className="space-y-1">
-                  <p className="text-3xl" aria-hidden="true">
-                    {place.icon}
-                  </p>
+                  <LocationArt themeKey={THEME_KEY} assetId={place.art} variant="thumb" />
                   <p className="text-lg font-black">{place.title}</p>
                   <p className="text-sm text-muted-foreground">{place.text}</p>
                 </CardContent>

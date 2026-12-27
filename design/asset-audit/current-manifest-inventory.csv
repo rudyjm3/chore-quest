@@ -1,6 +1,6 @@
 manifest_id,in_manifest,type,declared_size,current_path,placeholder,referenced_by,incoming_candidate (status),gap
 map.world,yes,background,1600x900,/assets/adventures/pirate/world-map/world-map.svg,yes,,assets/ocean_background.svg (USABLE_TEMP),candidate = clean ocean SVG only; islands and labels must be separate layers
-scene.home-port,yes,scene,1600x900,/assets/adventures/pirate/scenes/home-port.svg,yes,chapter:home-port,assets/home_port_scene.jpg (USABLE_TEMP),candidate available (needs approval)
+scene.home-port,yes,scene,1600x900,/assets/adventures/pirate/scenes/home-port.webp,no,chapter:home-port,assets/home_port_scene.jpg (USABLE_TEMP),production art approved 2026-12-27 (3200x1800 WebP)
 scene.parrot-island,yes,scene,1600x900,/assets/adventures/pirate/scenes/parrot-island.svg,yes,chapter:parrot-island,,no art candidate
 scene.skull-reef,yes,scene,1600x900,/assets/adventures/pirate/scenes/skull-reef.svg,yes,chapter:skull-reef,,no art candidate
 scene.whispering-jungle,yes,scene,1600x900,/assets/adventures/pirate/scenes/whispering-jungle.svg,yes,chapter:whispering-jungle,,no art candidate
