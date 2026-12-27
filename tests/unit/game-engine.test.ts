@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import {
@@ -132,7 +135,70 @@ describe("pirate theme data", () => {
 
   it("asset manifest validates and flags placeholders", () => {
     expect(() => assetManifestSchema.parse(pirateAssetManifest)).not.toThrow();
-    expect(pirateAssetManifest.assets.every((a) => a.placeholder)).toBe(true);
+    const productionIds = new Set([
+      "map.world",
+      ...pirateAdventure.chapters.map((c) => `island.${c.key}`),
+    ]);
+    for (const asset of pirateAssetManifest.assets) {
+      expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
+    }
+    expect(productionIds.size).toBe(7);
+  });
+
+  describe("production world-map art", () => {
+    const PNG_SIGNATURE = "89504e470d0a1a0a";
+    const COLOR_TYPE_RGBA = 6;
+
+    function readPngHeader(publicPath: string) {
+      const file = readFileSync(path.join(process.cwd(), "public", publicPath));
+      expect(file.subarray(0, 8).toString("hex"), publicPath).toBe(PNG_SIGNATURE);
+      expect(file.subarray(12, 16).toString("ascii"), publicPath).toBe("IHDR");
+      return {
+        width: file.readUInt32BE(16),
+        height: file.readUInt32BE(20),
+        colorType: file.readUInt8(25),
+      };
+    }
+
+    it("has a transparent 1024x1024 island for every chapter", () => {
+      for (const chapter of pirateAdventure.chapters) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === `island.${chapter.key}`);
+        expect(asset, chapter.key).toBeDefined();
+        expect(asset?.type).toBe("marker");
+        expect(asset?.chapterKey).toBe(chapter.key);
+        const header = readPngHeader(asset?.path ?? "");
+        expect(header, chapter.key).toEqual({
+          width: 1024,
+          height: 1024,
+          colorType: COLOR_TYPE_RGBA,
+        });
+        expect([asset?.width, asset?.height]).toEqual([1024, 1024]);
+      }
+    });
+
+    it("has a 3200x1800 world map matching the manifest", () => {
+      const asset = pirateAssetManifest.assets.find((a) => a.id === "map.world");
+      const header = readPngHeader(asset?.path ?? "");
+      expect([header.width, header.height]).toEqual([3200, 1800]);
+      expect([asset?.width, asset?.height]).toEqual([3200, 1800]);
+    });
+
+    it("keeps every island fully inside the map frame with a 3% margin (opaque pixels)", () => {
+      const islandWidth = 15; // percent of map width (see adventure-map.tsx)
+      const heightPercent = (islandWidth * 16) / 9; // art is square on a 16:9 map
+      const baseline = 950 / 1024;
+      const tallestContentTop = 143 / 1024; // treasure-island: highest opaque row in the 1024px art
+      for (const chapter of pirateAdventure.chapters) {
+        const { x, y } = chapter.config.mapMarker;
+        expect(x - islandWidth / 2, chapter.key).toBeGreaterThanOrEqual(3);
+        expect(x + islandWidth / 2, chapter.key).toBeLessThanOrEqual(97);
+        expect(
+          y - heightPercent * (baseline - tallestContentTop),
+          chapter.key,
+        ).toBeGreaterThanOrEqual(3);
+        expect(y + heightPercent * (1 - baseline), chapter.key).toBeLessThanOrEqual(97);
+      }
+    });
   });
 });
 

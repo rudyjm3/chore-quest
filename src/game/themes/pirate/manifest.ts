@@ -1,8 +1,9 @@
 import { assetManifestSchema, type AssetManifest } from "@/game/schemas";
 
 /**
- * Pirate asset manifest. Every entry is prototype/reference artwork
- * (`placeholder: true`) until replaced by production assets. Paths point into
+ * Pirate asset manifest. The world map and the six island markers are
+ * owner-approved production art (`placeholder: false`); every other entry is
+ * prototype/reference artwork (`placeholder: true`) until replaced. Paths point into
  * public/assets/adventures/pirate; the renderer never hardcodes a path.
  */
 export const pirateAssetManifest: AssetManifest = assetManifestSchema.parse({
@@ -11,13 +12,79 @@ export const pirateAssetManifest: AssetManifest = assetManifestSchema.parse({
   assets: [
     {
       id: "map.world",
-      path: "/assets/adventures/pirate/world-map/world-map.svg",
+      path: "/assets/adventures/pirate/world-map/map-world.png",
       type: "background",
       theme: "pirate",
-      width: 1600,
-      height: 900,
+      width: 3200,
+      height: 1800,
       alt: "Blackbeard Bay world map",
-      placeholder: true,
+      placeholder: false,
+    },
+    {
+      id: "island.home-port",
+      path: "/assets/adventures/pirate/islands/home-port.png",
+      type: "marker",
+      theme: "pirate",
+      chapterKey: "home-port",
+      width: 1024,
+      height: 1024,
+      alt: "Home Port island",
+      placeholder: false,
+    },
+    {
+      id: "island.parrot-island",
+      path: "/assets/adventures/pirate/islands/parrot-island.png",
+      type: "marker",
+      theme: "pirate",
+      chapterKey: "parrot-island",
+      width: 1024,
+      height: 1024,
+      alt: "Parrot Island",
+      placeholder: false,
+    },
+    {
+      id: "island.shipwreck-cove",
+      path: "/assets/adventures/pirate/islands/shipwreck-cove.png",
+      type: "marker",
+      theme: "pirate",
+      chapterKey: "shipwreck-cove",
+      width: 1024,
+      height: 1024,
+      alt: "Shipwreck Cove island",
+      placeholder: false,
+    },
+    {
+      id: "island.skull-reef",
+      path: "/assets/adventures/pirate/islands/skull-reef.png",
+      type: "marker",
+      theme: "pirate",
+      chapterKey: "skull-reef",
+      width: 1024,
+      height: 1024,
+      alt: "Skull Reef island",
+      placeholder: false,
+    },
+    {
+      id: "island.whispering-jungle",
+      path: "/assets/adventures/pirate/islands/whispering-jungle.png",
+      type: "marker",
+      theme: "pirate",
+      chapterKey: "whispering-jungle",
+      width: 1024,
+      height: 1024,
+      alt: "Whispering Jungle island",
+      placeholder: false,
+    },
+    {
+      id: "island.treasure-island",
+      path: "/assets/adventures/pirate/islands/treasure-island.png",
+      type: "marker",
+      theme: "pirate",
+      chapterKey: "treasure-island",
+      width: 1024,
+      height: 1024,
+      alt: "Treasure Island",
+      placeholder: false,
     },
     {
       id: "scene.home-port",
