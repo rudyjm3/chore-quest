@@ -111,3 +111,11 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 - **Approval:** approved by the assistant under the owner's delegation on 2026-12-27, not by the owner directly (see `design/ASSET_DECISIONS.md`).
 - **Not asserted:** the legal and commercial review (generation service terms, output ownership, trademark) remains open; this entry does not claim it is complete or cleared.
 - **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.
+
+## 2026-12-27 — Production item and cosmetic icons (19)
+
+- **Generation:** generated with OpenAI `gpt-image-2-high` on 2026-12-27, one pass per icon, from text prompts plus the Parrot Island reference for style. Candidates are in `design/incoming/production-candidates/2026-12-27/items/`.
+- **Processing:** background removed deterministically, fit to a 1024×1024 master, shipped at 192×192 RGBA. No hand-painted additions are recorded here.
+- **Approval:** approved by the assistant under the owner's delegation on 2026-12-27, not by the owner directly (see `design/ASSET_DECISIONS.md`).
+- **Not asserted:** the legal and commercial review (generation service terms, output ownership, trademark) remains open; this entry does not claim it is complete or cleared.
+- **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.

@@ -131,3 +131,33 @@ The owner delegated approval of the remaining production art to the assistant on
 | `scenes/skull-reef.webp`        | `c20a76859b56212b5ce1f29449d82569f17085abcad54a33441c63dc125c0819` |
 | `scenes/whispering-jungle.webp` | `e46d68be598b7fcf9c838976a0f8add29e9292fe442202b383c68439af0aa619` |
 | `scenes/treasure-island.webp`   | `c5868baf941076c10b3b8d5550318154c1045d0f3480551b035ae19d2e2fa4f2` |
+
+## Decision record — 2026-12-27: 19 item and cosmetic icons shipped under delegated approval
+
+Delegated approval, as in the chapter-scene record above: the 14 collectible icons (including the previously missing `item.magic-compass`) and the 5 cosmetic/upgrade icons were not individually reviewed by the owner before merge. They passed a vision audit on dark and light backgrounds and a 48 px readability check. The owner can reject any of them after merge.
+
+- Shipped as 192×192 RGBA PNG (2x of the 96×96 manifest size), `placeholder: false`; the 18 placeholder SVGs are deleted.
+- Four icons (kraken tooth, cove pearl, doubloon, magic compass) were re-cut after the first pass removed highlights; pocket removal is now only applied where an item has real holes.
+- No letters or numbers appear on any icon (charts and maps are pictures only). Source candidates: `design/incoming/production-candidates/2026-12-27/items/`. This does not clear the rights/provenance gate (decision 12).
+
+| File                                    | SHA-256                                                            |
+| --------------------------------------- | ------------------------------------------------------------------ |
+| `collectibles/supply-crate.png`         | `f345716d44ed8a6c5a2dbd07dbc97c0ff79a50feb255401baeef604b3d89f3f3` |
+| `collectibles/compass-feather.png`      | `89537a797ae5fcdbc987a582339919b566ba261c69ee652693c4a0d8066231ab` |
+| `collectibles/salvage-plank.png`        | `31bf965361baa9e85be336d46828633e5dc874b26a0af78d96a659966c19afed` |
+| `collectibles/rope-coil.png`            | `8ead2efc972320429bd2d6f669f2b251b5282c7def777f9708b90fb1ba81e233` |
+| `collectibles/chart-piece.png`          | `17973e825cd600347bbb3925f0e03f5ef37381edd01a4acb018604a572729ab6` |
+| `collectibles/kraken-tooth.png`         | `3e1c7988181f26192f235f968980d32f0bbbe9d74ade9eac73b7dc170b0d1d2c` |
+| `collectibles/jade-idol.png`            | `6d8cef2812f245ac387f721baf280eb95542c81f27480aa174d45c514a760f8b` |
+| `collectibles/stone-mask.png`           | `38d1a9f2af384a986d0b77e8321c395a02d6adc22e4bb6fcf78baeb7344d9237` |
+| `collectibles/sun-key.png`              | `f1d0902c87e20536d6c856f0a138346558b8933772f4478a9068126c2932257a` |
+| `collectibles/blackbeards-treasure.png` | `a206e879e1973160f4a8ca8853a50cbb8da2ee05cfd734c50aa3b07a3f4be123` |
+| `collectibles/map-fragment.png`         | `b968be679a9042b5ff4c6dd64394deffb6cb889bc50231d0160db3966a320e9b` |
+| `collectibles/cove-pearl.png`           | `a0956d06930ddb21129696830918fbf03831704b12bceda89660618dfb012c30` |
+| `collectibles/gold-doubloon.png`        | `4ad6654df3b1df32ae1fcf7d74f71c0eb4f3b4f225f6b1f288a1c3fa360c1570` |
+| `collectibles/magic-compass.png`        | `52ecbe1697b0ce2f4b69fc3c21930b343709194220f17863b87ab3778221c967` |
+| `cosmetics/blackbeards-flag.png`        | `2d46e822340a2525ebf156b37c51227340e57171f8c5cb2fd4802d56b26cc652` |
+| `cosmetics/patched-sail.png`            | `9ed21317d5fe86a016580877a8cfb555e980e299f996d72bdc704ad86287f357` |
+| `cosmetics/parrot-perch.png`            | `937e4a13efb6f43d16e020dd981c226f630130bf2a7e66621bdc4b78c18aa092` |
+| `cosmetics/brass-cannon.png`            | `0fa75405d8fc744c2815b7cf3e0be7f3904c19d8d2728139b0c8ee1528cbb7e8` |
+| `cosmetics/captain-hat.png`             | `9e718430da3ca01fe748aaef8ea0622b32c713b32595ca6e5b189b9b7de853f2` |
