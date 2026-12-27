@@ -188,6 +188,8 @@ describe("pirate theme data", () => {
       "scene.home-port",
       ...ITEM_ICON_IDS,
       "ui.reward-chest-closed",
+      "ui.nameplate",
+      "ui.fog",
       ...SHIP_TIERS.map((t) => `ship.${t}.sailing`),
       "worn.cosmetic.blackbeards-flag",
       "ui.reward-chest-open",
@@ -201,7 +203,7 @@ describe("pirate theme data", () => {
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(71);
+    expect(productionIds.size).toBe(73);
   });
 
   describe("production art", () => {
@@ -315,6 +317,19 @@ describe("pirate theme data", () => {
         height: 400,
         colorType: COLOR_TYPE_RGBA,
       });
+    });
+
+    it("has a transparent nameplate with a blank panel and a soft-edged fog overlay", () => {
+      const plate = pirateAssetManifest.assets.find((a) => a.id === "ui.nameplate");
+      expect(plate?.placeholder).toBe(false);
+      expect(readPngHeader(plate?.path ?? "")).toEqual({
+        width: 998,
+        height: 300,
+        colorType: COLOR_TYPE_RGBA,
+      });
+      const fog = pirateAssetManifest.assets.find((a) => a.id === "ui.fog");
+      expect(fog?.placeholder).toBe(false);
+      expect(readWebpSize(fog?.path ?? "")).toEqual({ width: 1200, height: 800 });
     });
 
     it("has a 3200x1800 WebP scene for each of the five other chapters", () => {

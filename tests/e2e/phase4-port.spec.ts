@@ -69,6 +69,14 @@ test.describe("phase 4: Home Port quest board and crew camp", () => {
     expect((await back.boundingBox())!.height).toBeGreaterThanOrEqual(44);
     await back.click();
 
+    // The dock shows the child's own ship on a nameplate with the app-drawn name, and a way to set sail.
+    await child.goto("/child/port/dock");
+    const dock = child.getByTestId("dock-ship");
+    await expect(dock).toBeVisible();
+    await expect(dock).toContainText("Ava's");
+    await expect(child.getByTestId("set-sail")).toBeVisible();
+    await child.goto("/child/port");
+
     // Pip's line and the lighthouse hint are static, theme-authored text.
     await expect(child.getByTestId("npc-dialogue")).toContainText("Pip the Parrot");
     await child.getByRole("link", { name: /Lighthouse/ }).click();
@@ -138,6 +146,7 @@ test.describe("phase 4: Home Port quest board and crew camp", () => {
       "/child/port/crew-camp",
       "/child/port/lighthouse",
       "/child/port/hidden-cove",
+      "/child/port/dock",
     ]) {
       await anon.goto(path);
       await expect(anon).toHaveURL(/child\/sign-in/);

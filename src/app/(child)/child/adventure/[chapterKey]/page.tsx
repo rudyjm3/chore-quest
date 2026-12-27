@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { FogBank } from "@/components/shared/fog-bank";
 import { QuestCard } from "@/components/shared/quest-card";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
@@ -49,9 +50,18 @@ export default async function ChapterPage({ params }: PageProps<"/child/adventur
       </header>
 
       {chapter.status === "LOCKED" ? (
-        <p className="rounded-3xl border-4 border-pirate-wood bg-pirate-parchment p-6 text-center text-lg">
-          🔒 This island is still hidden in the mist. Finish earlier chapters first!
-        </p>
+        <div
+          className="relative overflow-hidden rounded-3xl border-4 border-pirate-wood bg-pirate-sea px-6 py-10"
+          data-testid="chapter-locked"
+        >
+          <FogBank
+            asset={getItemAsset(state.adventure.themeKey, "ui.fog")}
+            className="inset-0 size-full max-w-none object-cover"
+          />
+          <p className="relative mx-auto max-w-md rounded-2xl border-2 border-pirate-wood bg-pirate-parchment/90 p-4 text-center text-lg">
+            🔒 This island is still hidden in the mist. Finish earlier chapters first!
+          </p>
+        </div>
       ) : null}
 
       {chapter.status !== "LOCKED" ? (

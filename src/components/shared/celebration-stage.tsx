@@ -31,7 +31,7 @@ export function CelebrationStage({
 }: {
   children: ReactNode;
   className?: string;
-  /** Colour for the rays, e.g. `text-pirate-gold`. Rays use `currentColor`. */
+  /** Colour for the rays, supplied by the caller. Rays use `currentColor`. */
   raysClassName?: string;
   confetti?: boolean;
 }) {

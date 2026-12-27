@@ -40,6 +40,8 @@ Production art (`placeholder: false` in the manifest), owner-approved 2026-12-26
 - `adventures/pirate/ships/ship-<tier>-sailing.webp` (5) — 12-frame sailing strips, 5760×360 (480×360 per frame), declared 3840×240 with `animation: sprite`, played by `SpriteStrip`.
 - `adventures/pirate/overlays/worn-blackbeards-flag.png` — 600×400 RGBA, declared 150×100; id convention `worn.<iconKey>` overrides an item icon when it is drawn on the ship.
 
+- `adventures/pirate/ui/nameplate.png` (998×300 RGBA, declared 499×150) — blank hanging sign, text drawn by `NamePlate`; `adventures/pirate/ui/fog.webp` (1200×800 WebP with alpha, declared 600×400) — mist drawn by `FogBank` over locked islands and locked chapters.
+
 Every other pirate asset (the map marker) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
 replaced before launch. See `design/ASSET_DECISIONS.md` and `design/asset-audit/PROVENANCE.md` for provenance.
 

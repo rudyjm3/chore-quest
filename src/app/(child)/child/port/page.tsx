@@ -22,6 +22,12 @@ const PLACES = [
     text: "See the quests you are working on.",
   },
   {
+    href: "/child/port/dock",
+    art: "location.dock",
+    title: "Dock",
+    text: "Visit your ship and set sail.",
+  },
+  {
     href: "/child/port/crew-camp",
     art: "location.crew-camp",
     title: "Crew camp",
