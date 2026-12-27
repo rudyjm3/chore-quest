@@ -42,6 +42,8 @@ Production art (`placeholder: false` in the manifest), owner-approved 2026-12-26
 
 - `adventures/pirate/ui/nameplate.png` (998×300 RGBA, declared 499×150) — blank hanging sign, text drawn by `NamePlate`; `adventures/pirate/ui/fog.webp` (1200×800 WebP with alpha, declared 600×400) — mist drawn by `FogBank` over locked islands and locked chapters.
 
+- `adventures/pirate/characters/child-avatar-{side,back}.png` (512×768 RGBA, the base's canvas and baseline) and `pip-flying.png` (512×512 RGBA) — used on the dock and lighthouse pages.
+
 Every other pirate asset (the map marker) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
 replaced before launch. See `design/ASSET_DECISIONS.md` and `design/asset-audit/PROVENANCE.md` for provenance.
 

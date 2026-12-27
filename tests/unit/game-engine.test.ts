@@ -188,6 +188,9 @@ describe("pirate theme data", () => {
       "scene.home-port",
       ...ITEM_ICON_IDS,
       "ui.reward-chest-closed",
+      "character.child-avatar-side",
+      "character.child-avatar-back",
+      "character.pip.flying",
       "ui.nameplate",
       "ui.fog",
       ...SHIP_TIERS.map((t) => `ship.${t}.sailing`),
@@ -203,7 +206,7 @@ describe("pirate theme data", () => {
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(73);
+    expect(productionIds.size).toBe(76);
   });
 
   describe("production art", () => {
@@ -330,6 +333,21 @@ describe("pirate theme data", () => {
       const fog = pirateAssetManifest.assets.find((a) => a.id === "ui.fog");
       expect(fog?.placeholder).toBe(false);
       expect(readWebpSize(fog?.path ?? "")).toEqual({ width: 1200, height: 800 });
+    });
+
+    it("has transparent child side/back views on the base's canvas and a flying Pip", () => {
+      for (const [id, size] of [
+        ["character.child-avatar-side", { width: 512, height: 768 }],
+        ["character.child-avatar-back", { width: 512, height: 768 }],
+        ["character.pip.flying", { width: 512, height: 512 }],
+      ] as const) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === id);
+        expect(asset?.placeholder, id).toBe(false);
+        expect(readPngHeader(asset?.path ?? ""), id).toEqual({
+          ...size,
+          colorType: COLOR_TYPE_RGBA,
+        });
+      }
     });
 
     it("has a 3200x1800 WebP scene for each of the five other chapters", () => {

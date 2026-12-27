@@ -1,9 +1,11 @@
 import Link from "next/link";
 
+import { ThemeArt } from "@/components/shared/theme-art";
 import { LocationArt } from "@/components/shared/location-art";
 import { ART_FRAMES } from "@/features/adventures/art-frames";
 import { Button } from "@/components/ui/button";
 import { lighthouseHint } from "@/game/engine";
+import { getItemAsset } from "@/game/themes";
 import { prisma } from "@/lib/db/prisma";
 import { requireChildContext } from "@/server/policies/context";
 import { LookOutButton } from "@/features/adventures/components/look-out-button";
@@ -37,9 +39,13 @@ export default async function LighthousePage() {
         data-testid="lighthouse-hint"
         data-looked={status.lookedToday}
       >
-        <p className="text-4xl" aria-hidden="true">
-          🔭
-        </p>
+        <div className="flex items-end justify-center gap-3" aria-hidden="true">
+          <ThemeArt
+            asset={getItemAsset("pirate", "character.child-avatar-back")}
+            className="h-28 w-auto"
+          />
+          <span className="text-4xl">🔭</span>
+        </div>
         {!state.started ? (
           <p className="text-lg">
             The sea is quiet. Join the crew and come back to look out over the water!

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ItemArt } from "@/components/shared/item-art";
 import { LocationArt } from "@/components/shared/location-art";
 import { NamePlate } from "@/components/shared/name-plate";
+import { ThemeArt } from "@/components/shared/theme-art";
 import { RarityBadge } from "@/components/shared/rarity-badge";
 import { SpriteStrip } from "@/components/shared/sprite-strip";
 import { Button } from "@/components/ui/button";
@@ -78,6 +79,17 @@ export default async function DockPage() {
               )}
             </span>
             <span className="sr-only">{ship.alt}</span>
+            {/* The child walks the dock toward the ship while Pip circles overhead (decorative). */}
+            <ThemeArt
+              asset={getItemAsset(THEME_KEY, "character.child-avatar-side")}
+              className="absolute bottom-0 left-[2%] h-[52%] w-auto"
+            />
+            <span className="animate-sway absolute top-[4%] right-[5%] block w-[22%] origin-center">
+              <ThemeArt
+                asset={getItemAsset(THEME_KEY, "character.pip.flying")}
+                className="size-full"
+              />
+            </span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Button asChild size="lg" className="h-14 rounded-2xl px-8 text-lg font-black">
