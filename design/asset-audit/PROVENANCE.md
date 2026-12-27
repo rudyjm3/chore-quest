@@ -71,3 +71,11 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 
 - Archive paths contained no absolute or parent-directory entries.
 - The six HTML files and one SVG were **read as text, never executed or rendered in a browser**. None references an external URL or makes network calls (no `fetch`, `XMLHttpRequest`, `eval` or `document.write`); each contains a single `<script>` tag (counted by line). The SVG has no scripts or external references.
+
+## 2026-12-27 — Production world map and island markers
+
+- **Generation:** the world map (v3) and six island markers were generated with OpenAI `gpt-image-2-high`, from owner-selected sources taken from the incoming ZIP packages and the approved Parrot Island reference image. Candidates are kept in `design/incoming/production-candidates/2026-12-26/`; the normalized masters were then placed in `public/assets/adventures/pirate/`.
+- **Processing:** normalization only (size, alpha cleanup, shared island baseline); no hand-painted additions are recorded here.
+- **Owner statement:** on 2026-12-27 the owner stated they are authorized to use these assets in the product.
+- **Not asserted:** the generation service's terms/plan, commercial-use and output-ownership questions, and trademark status remain the owner's responsibility. This entry records the owner's statement; it does **not** claim legal or commercial terms review is complete or cleared.
+- **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.

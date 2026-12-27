@@ -27,3 +27,24 @@ Authority: the approved Parrot Island reference defines the visual direction for
 3. Approve the map layering and one-time hotspot-retune policy.
 4. Commission the ship rig, world map/islands, Home Port and Parrot Island scenes, then Captain and Pip.
 5. Complete the provenance gate before any production asset is promoted into `public/`.
+
+## Decision record — 2026-12-26/27: world map and island markers approved
+
+The owner approved **world map v3** and **all six island markers** (Home Port, Parrot Island, Shipwreck Cove, Skull Reef, Whispering Jungle, Treasure Island) on 2026-12-26/27. This implements decision 6 (clean 16:9 ocean base plus six separate transparent islands; state drawn in code).
+
+- Source candidates: `design/incoming/production-candidates/2026-12-26/` (normalized masters in `approved-normalized-masters/`).
+- Shipped under `public/assets/adventures/pirate/` (manifest ids `map.world`, `island.<chapterKey>`, `placeholder: false`). Islands share a baseline at y=950 of 1024 (content x 87–937).
+- Everything else in the pirate manifest remains a placeholder.
+- This records the owner's approval only. It does not assert that the rights/provenance gate (decision 12) is cleared; see `asset-audit/PROVENANCE.md`.
+
+Shipped file hashes (verified with `sha256sum`, 2026-12-27):
+
+| File                                      | SHA-256                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------ |
+| `world-map/map-world.png` (3200×1800 RGB) | `a9c006c93c63924fa860eaf4de591135a4b18cd9b95aa035c8b7760a7dfc8aac` |
+| `islands/home-port.png`                   | `b98c1134a04c032eacfa50dd66d85bed60afc812431f24a98201ad80b8c9284c` |
+| `islands/parrot-island.png`               | `27b1723cc965cadfb868fee02dde5c7ea0784dc399895a2395ff99373d6efbff` |
+| `islands/shipwreck-cove.png`              | `e0e8e6c8964d5266b5d0fc22d62e55340013c50bfc7683c94fee574b2d6e74b7` |
+| `islands/skull-reef.png`                  | `023597b39770f6d54cdecf59c68b7392acccb1a52983bab2021e38fec4d82ce6` |
+| `islands/treasure-island.png`             | `cb5ba8cfb2ea01a392aa0289b6dff48d02bcaedfb7fdf4ea6f3e380639d1ce62` |
+| `islands/whispering-jungle.png`           | `5f9b7dbbe07a7745a1915e51e74c266b90b4e755c6fa3cafb9846a360ed173cd` |

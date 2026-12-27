@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { MapMarker, type MarkerState } from "@/components/shared/map-marker";
 import { getAssetManifest } from "@/game/themes";
+import { cn } from "@/lib/utils";
 
 export interface MapChapter {
   key: string;
@@ -18,9 +19,16 @@ function markerState(chapter: MapChapter): MarkerState {
   return chapter.isCurrent ? "current" : "unlocked";
 }
 
+/** Island art width as a share of the map width (art is square, baseline at 950/1024). */
+const ISLAND_WIDTH = "clamp(64px, 15%, 160px)";
+const ISLAND_BASELINE_PERCENT = (950 / 1024) * 100;
+/** Marker offset (percent of map height) so the dot and label sit just below the island baseline. */
+const MARKER_OFFSET_Y = 4;
+
 /**
- * World map: a background image from the asset manifest plus positioned
- * markers. Marker state is data-driven and independent of the artwork.
+ * World map: a background image and one decorative island per chapter, all from the
+ * asset manifest, plus positioned markers. Marker state is data-driven and
+ * independent of the artwork; locked islands are dimmed with CSS only.
  */
 export function AdventureMap({ themeKey, chapters }: { themeKey: string; chapters: MapChapter[] }) {
   const manifest = getAssetManifest(themeKey);
@@ -40,11 +48,40 @@ export function AdventureMap({ themeKey, chapters }: { themeKey: string; chapter
           className="object-cover"
         />
       ) : null}
+      {chapters.map((chapter) => {
+        const island = manifest?.assets.find((a) => a.id === `island.${chapter.key}`);
+        if (!island) return null;
+        return (
+          <div
+            key={`island-${chapter.key}`}
+            aria-hidden
+            data-testid="map-island"
+            className="pointer-events-none absolute aspect-square"
+            style={{
+              left: `${chapter.mapMarker.x}%`,
+              top: `${chapter.mapMarker.y}%`,
+              width: ISLAND_WIDTH,
+              transform: `translate(-50%, -${ISLAND_BASELINE_PERCENT}%)`,
+            }}
+          >
+            <Image
+              src={island.path}
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 15vw, 160px"
+              className={cn(
+                "object-contain drop-shadow-md",
+                chapter.status === "LOCKED" && "opacity-80 brightness-75 grayscale",
+              )}
+            />
+          </div>
+        );
+      })}
       {chapters.map((chapter) => (
         <MapMarker
           key={chapter.key}
           x={chapter.mapMarker.x}
-          y={chapter.mapMarker.y}
+          y={chapter.mapMarker.y + MARKER_OFFSET_Y}
           label={chapter.title}
           state={markerState(chapter)}
           href={chapter.status === "LOCKED" ? undefined : `/child/adventure/${chapter.key}`}

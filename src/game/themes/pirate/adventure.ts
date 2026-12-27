@@ -948,7 +948,7 @@ const definition: AdventureDefinitionInput = {
             { itemKey: "cosmetic-blackbeards-flag", quantity: 1 },
           ],
         },
-        mapMarker: { x: 90, y: 24 },
+        mapMarker: { x: 86, y: 26 },
         hint: "All the map pieces point to the treasure. Claim every reward so far, then buy the Legendary Ship from the supply shop.",
         sceneAssetKey: "scene.treasure-island",
         locations: [

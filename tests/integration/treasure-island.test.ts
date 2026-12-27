@@ -375,7 +375,7 @@ describe("ensure step: children who unlocked Treasure Island when it was a place
           },
           completion: { requiresQuestKeys: [] },
           rewards: { coins: 500, xp: 1000, items: [{ itemKey: "map-fragment", quantity: 1 }] },
-          mapMarker: { x: 90, y: 24 },
+          mapMarker: { x: 86, y: 26 },
           locations: [],
         },
       },

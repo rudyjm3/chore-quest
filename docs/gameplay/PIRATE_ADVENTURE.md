@@ -2,6 +2,13 @@
 
 Theme key: `pirate`. Source of truth: `src/game/themes/pirate/`. All numbers below are configuration.
 
+## World map
+
+The map (`/child/adventure`) draws the `map.world` ocean image, one decorative island per chapter (`island.<chapterKey>` in the asset
+manifest, baseline anchored on the chapter's `mapMarker`), then the interactive markers. Islands are about 15% of the map width,
+dimmed with CSS when the chapter is locked, and never carry state or labels in the art. `mapMarker` positions keep every island inside
+the frame with a 3% margin (Treasure Island is at 86, 26).
+
 ## Chapters
 
 | #   | Key                 | Location          | Status   | Unlock                                                                    | Completion                                      | Reward                                          |

@@ -57,7 +57,7 @@ Depends on: Phase 2 (history pages and scheduled job are done). Delivered on the
 
 Depends on: Phase 3 pipeline stability, production artwork.
 
-- 🟡 World map (functional with placeholder art) → production illustrations via manifest
+- ✅ World map: production ocean + six island markers integrated via manifest (owner-approved 2026-12-26/27); scenes, characters, ships and items remain placeholders
 - ✅ Home Port scene (functional, placeholder art): supply shop (ADR 0012), quest board (read-only), crew camp (equip/unequip, ADR 0013), lighthouse hints, hidden cove (one-time reward, ADR 0014); hub at `/child/port`
 - ✅ Parrot Island (functional, placeholder art): Pip dialogue (static lines on the Home Port hub), feather grove and compass shrine location pages (`/child/adventure/[chapterKey]/[locationKey]`, ADR 0015), richer sequence-match puzzle screen (undo/clear, vague server feedback, `aria-live`)
 - 🟡 Interactive quests + side missions (engine done; dialog/animation layer pending)
