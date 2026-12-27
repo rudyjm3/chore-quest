@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { ItemArt } from "@/components/shared/item-art";
-import { LocationArt } from "@/components/shared/location-art";
 import { NamePlate } from "@/components/shared/name-plate";
 import { ThemeArt } from "@/components/shared/theme-art";
 import { RarityBadge } from "@/components/shared/rarity-badge";
@@ -31,6 +30,7 @@ export default async function DockPage() {
   const shipKey = camp.ship?.key ?? null;
   const shipName = shipKey ? (state.itemNames[shipKey] ?? "Ship") : null;
   const ship = getItemAsset(THEME_KEY, camp.ship?.iconKey);
+  const backdrop = getAsset(THEME_KEY, "location.dock");
   const sailing = getItemAsset(THEME_KEY, `${camp.ship?.iconKey ?? ""}.sailing`);
   // The next ship up: the cheapest one the child does not own yet.
   const nextShip = shop.listings.filter((l) => l.type === "SHIP" && l.owned === 0)[0] ?? null;
@@ -41,31 +41,36 @@ export default async function DockPage() {
         <Link href="/child/port">← Home Port</Link>
       </Button>
       <h1 className="text-2xl font-black">Dock</h1>
-      <LocationArt
-        themeKey={THEME_KEY}
-        assetId="location.dock"
-        variant="header"
-        className={ART_FRAMES.pirate.header}
-      />
-
-      {!camp.started || !ship ? (
-        <p className="rounded-2xl border-2 border-dashed border-pirate-wood/40 p-6 text-center">
-          No ship is tied up here yet.{" "}
-          <Link href="/child/adventure" className="font-bold underline">
-            Start your adventure
-          </Link>
-        </p>
-      ) : (
-        <section className="space-y-3" aria-label="Your ship" data-testid="dock-ship">
-          <NamePlate
-            asset={getAsset(THEME_KEY, "ui.nameplate")}
-            panel={ART_FRAMES.pirate.namePlate.panel}
-            textClassName={ART_FRAMES.pirate.namePlate.text}
-          >
-            {ctx.childName}&apos;s {shipName}
-          </NamePlate>
-          <div className="relative mx-auto aspect-4/3 w-full max-w-md overflow-hidden rounded-3xl border-2 border-pirate-wood/40 bg-linear-to-b from-pirate-sea/30 to-pirate-sea-deep/60">
-            <span className="animate-sway absolute inset-0 block origin-bottom">
+      {/* One scene: the dock illustration is the stage; the child, ship, Pip and nameplate sit in it. */}
+      <section
+        className="relative mx-auto aspect-880/588 w-full max-w-3xl overflow-hidden rounded-3xl border-4 border-pirate-wood bg-pirate-sea"
+        aria-label="Your ship at the dock"
+        data-testid="dock-ship"
+      >
+        {backdrop ? (
+          <Image
+            src={backdrop.path}
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="object-cover"
+            aria-hidden
+          />
+        ) : null}
+        {camp.started && ship ? (
+          <>
+            <div className="absolute top-[3%] left-[3%] w-[44%]">
+              <NamePlate
+                asset={getAsset(THEME_KEY, "ui.nameplate")}
+                panel={ART_FRAMES.pirate.namePlate.panel}
+                textClassName={ART_FRAMES.pirate.namePlate.text}
+              >
+                {ctx.childName}&apos;s {shipName}
+              </NamePlate>
+            </div>
+            {/* The ship floats on open water and sways at its mooring. */}
+            <span className="animate-sway absolute top-[30%] left-[43%] block aspect-4/3 w-[52%] origin-bottom">
               {sailing?.animation?.kind === "sprite" ? (
                 <SpriteStrip asset={sailing} className="size-full" />
               ) : (
@@ -79,18 +84,30 @@ export default async function DockPage() {
               )}
             </span>
             <span className="sr-only">{ship.alt}</span>
-            {/* The child walks the dock toward the ship while Pip circles overhead (decorative). */}
+            {/* The child stands on the planks, facing the ship. */}
             <ThemeArt
               asset={getItemAsset(THEME_KEY, "character.child-avatar-side")}
-              className="absolute bottom-0 left-[2%] h-[52%] w-auto"
+              className="absolute bottom-[3%] left-[14%] h-[46%] w-auto"
             />
-            <span className="animate-sway absolute top-[4%] right-[5%] block w-[22%] origin-center">
+            <span className="animate-sway absolute top-[6%] right-[6%] block w-[17%] origin-center">
               <ThemeArt
                 asset={getItemAsset(THEME_KEY, "character.pip.flying")}
                 className="size-full"
               />
             </span>
-          </div>
+          </>
+        ) : null}
+      </section>
+
+      {!camp.started || !ship ? (
+        <p className="rounded-2xl border-2 border-dashed border-pirate-wood/40 p-6 text-center">
+          No ship is tied up here yet.{" "}
+          <Link href="/child/adventure" className="font-bold underline">
+            Start your adventure
+          </Link>
+        </p>
+      ) : (
+        <section className="space-y-3" aria-label="Ship actions">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Button asChild size="lg" className="h-14 rounded-2xl px-8 text-lg font-black">
               <Link href="/child/adventure" data-testid="set-sail">
