@@ -105,7 +105,7 @@ Answer inline (edit this file or reply in the chat). The ones marked **first** b
 **Assets** (needed for slice E)
 
 1. **First:** approve the pilot art strategy and the production visual style guide in `../design/ASSET_DECISIONS.md`.
-2. Choose and clear the single Chore Quests logo direction.
+2. Choose and clear the single Chore Quest logo direction. (Art shipped 2026-12-27; name/trademark clearance still open.)
 3. Approve the one-time hotspot-retune policy and the five-ship production rig.
 4. Complete the open provenance and commercial-rights fields in `../design/asset-audit/PROVENANCE.md` before any art ships.
 

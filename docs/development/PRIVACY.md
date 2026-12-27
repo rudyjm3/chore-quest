@@ -1,6 +1,6 @@
 # Privacy and children's data
 
-Chore Quests expects children under 13 to use the child interface. This document separates the
+Chore Quest expects children under 13 to use the child interface. This document separates the
 technical controls already built from the legal/privacy work that still requires review. **Nothing here
 is a claim of legal compliance.**
 

@@ -1,6 +1,6 @@
-# Chore Quests
+# Chore Quest
 
-Chore Quests is a gamified chore, routine and goal manager for families. Parents assign real-world
+Chore Quest is a gamified chore, routine and goal manager for families. Parents assign real-world
 responsibilities; children complete them to earn points, achievements and progress through adventure
 worlds. The first theme is **Pirate Adventure — The Lost Treasure of Blackbeard Bay**.
 

@@ -1,12 +1,13 @@
 import Link from "next/link";
 
+import { BrandWordmark } from "@/components/shared/brand-wordmark";
 import { Button } from "@/components/ui/button";
 
 export default function LandingPage() {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-8 px-4 py-16 text-center">
       <div className="space-y-3">
-        <p className="text-sm font-semibold tracking-widest text-brand uppercase">Chore Quests</p>
+        <BrandWordmark width={320} priority className="mx-auto h-auto" />
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
           Everyday chores, epic adventures.
         </h1>

@@ -7,9 +7,9 @@ import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Chore Quests", template: "%s · Chore Quests" },
+  title: { default: "Chore Quest", template: "%s · Chore Quest" },
   description: "Turn everyday chores into adventures.",
-  applicationName: "Chore Quests",
+  applicationName: "Chore Quest",
 };
 
 export const viewport: Viewport = {

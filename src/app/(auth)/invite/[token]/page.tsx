@@ -32,7 +32,7 @@ export default async function InvitePage({ params }: PageProps<"/invite/[token]"
     <div className="space-y-4" data-testid="invite-page">
       <h1 className="text-xl font-bold">Join {preview.familyName}</h1>
       <p className="text-sm text-muted-foreground">
-        You&apos;ve been invited to help manage this household on Chore Quests.
+        You&apos;ve been invited to help manage this household on Chore Quest.
       </p>
       {session ? (
         <div className="space-y-2">

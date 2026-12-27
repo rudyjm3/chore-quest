@@ -19,7 +19,7 @@ export function ParentShell({
     <div className="flex min-h-full flex-1 flex-col md:flex-row" data-testid="parent-shell">
       <aside className="hidden w-60 shrink-0 flex-col border-r bg-card p-4 md:flex">
         <div className="mb-6">
-          <p className="text-xs font-semibold tracking-widest text-brand uppercase">Chore Quests</p>
+          <p className="text-xs font-semibold tracking-widest text-brand uppercase">Chore Quest</p>
           <p className="truncate font-semibold" data-testid="family-name">
             {familyName}
           </p>
@@ -32,7 +32,7 @@ export function ParentShell({
         <header className="flex items-center justify-between border-b bg-card px-4 py-3 md:hidden">
           <div>
             <p className="text-xs font-semibold tracking-widest text-brand uppercase">
-              Chore Quests
+              Chore Quest
             </p>
             <p className="text-sm font-semibold" data-testid="family-name">
               {familyName}

@@ -133,7 +133,7 @@
   }
 }
 /* ---------------------------------------------------------------------------
-   Chore Quests design tokens
+   Chore Quest design tokens
    - Parent surfaces use the neutral shadcn palette above (clean, functional).
    - Child/game surfaces opt in with `.theme-child` (warm, playful, high contrast).
    --------------------------------------------------------------------------- */

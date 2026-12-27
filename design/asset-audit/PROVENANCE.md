@@ -119,3 +119,11 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 - **Approval:** approved by the assistant under the owner's delegation on 2026-12-27, not by the owner directly (see `design/ASSET_DECISIONS.md`).
 - **Not asserted:** the legal and commercial review (generation service terms, output ownership, trademark) remains open; this entry does not claim it is complete or cleared.
 - **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.
+
+## 2026-12-27 — Brand: wordmark, emblem and app icons
+
+- **Generation:** `gpt-image-2-high` on 2026-12-27. The emblem was generated from a text prompt plus the Parrot Island reference for style; the wordmark from a text-only prompt and checked to read exactly "Chore Quest". Candidates are in `design/incoming/production-candidates/2026-12-27/brand/`.
+- **Processing:** background and enclosed counters removed deterministically, fitted to 1600×400 and 1024×1024, icon sizes derived by resizing. The maskable icon is the emblem on a flat navy field.
+- **Approval:** the assistant, under the owner's delegation; not individually reviewed by the owner.
+- **Not asserted:** trademark/name clearance and the legal/commercial review of generated output are open.
+- **Shipped files:** SHA-256 values are in `design/ASSET_DECISIONS.md`.

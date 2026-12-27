@@ -6,9 +6,9 @@ export function verifyEmailMessage(to: string, url: string): EmailMessage {
   return {
     kind: "verify-email",
     to,
-    subject: "Confirm your email for Chore Quests",
+    subject: "Confirm your email for Chore Quest",
     text: [
-      "Welcome to Chore Quests!",
+      "Welcome to Chore Quest!",
       "",
       "Confirm your email address to finish creating your account:",
       url,
@@ -22,9 +22,9 @@ export function resetPasswordMessage(to: string, url: string): EmailMessage {
   return {
     kind: "reset-password",
     to,
-    subject: "Reset your Chore Quests password",
+    subject: "Reset your Chore Quest password",
     text: [
-      "We received a request to reset your Chore Quests password.",
+      "We received a request to reset your Chore Quest password.",
       "",
       "Choose a new password here (the link expires in one hour):",
       url,
@@ -44,9 +44,9 @@ export function guardianInviteMessage(params: {
   return {
     kind: "guardian-invite",
     to: params.to,
-    subject: `${params.inviterName} invited you to join ${params.familyName} on Chore Quests`,
+    subject: `${params.inviterName} invited you to join ${params.familyName} on Chore Quest`,
     text: [
-      `${params.inviterName} invited you to help manage the ${params.familyName} household on Chore Quests.`,
+      `${params.inviterName} invited you to help manage the ${params.familyName} household on Chore Quest.`,
       "",
       "Accept the invitation (sign in or create an account with this email address):",
       params.url,
