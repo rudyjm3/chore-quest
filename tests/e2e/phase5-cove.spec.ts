@@ -204,7 +204,7 @@ test.describe("phase 5: Shipwreck Cove", () => {
       await approve(hygiene, 3);
       await page.goto("/child/adventure/shipwreck-cove");
       await expect(page.getByText("Chapter complete!")).toBeVisible();
-      await page.getByRole("button", { name: "Claim chapter reward" }).click();
+      await page.getByRole("button", { name: "Open the chest" }).click();
       await expect(page.getByText("Chapter reward claimed")).toBeVisible();
 
       // Skull Reef needs the voyager ship as well (ADR 0020): finishing the cove alone leaves it locked.

@@ -240,7 +240,7 @@ test.describe("phase 5: Whispering Jungle", () => {
       // --- Chapter reward, and Treasure Island now waits for the legendary ship --------------------------------
       await page.goto("/child/adventure/whispering-jungle");
       await expect(page.getByText("Chapter complete!")).toBeVisible();
-      await page.getByRole("button", { name: "Claim chapter reward" }).click();
+      await page.getByRole("button", { name: "Open the chest" }).click();
       await expect(page.getByText("Chapter reward claimed")).toBeVisible();
       const fragments = await db.childInventoryItem.findFirstOrThrow({
         where: { childId: child.id, item: { key: "map-fragment" } },

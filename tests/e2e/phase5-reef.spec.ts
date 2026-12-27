@@ -237,7 +237,7 @@ test.describe("phase 5: Skull Reef", () => {
       // --- The chapter completes, the reward is claimed, and Whispering Jungle opens as a placeholder --
       await page.goto("/child/adventure/skull-reef");
       await expect(page.getByText("Chapter complete!")).toBeVisible();
-      await page.getByRole("button", { name: "Claim chapter reward" }).click();
+      await page.getByRole("button", { name: "Open the chest" }).click();
       await expect(page.getByText("Chapter reward claimed")).toBeVisible();
       expect(
         await db.inventoryGrant.count({

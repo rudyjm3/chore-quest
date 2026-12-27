@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 import { QuestCard } from "@/components/shared/quest-card";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
-import { ClaimChapterRewardButton } from "@/features/adventures/components/adventure-actions";
+import { RewardChest } from "@/features/adventures/components/reward-chest";
 import { PuzzlePanel } from "@/features/adventures/components/puzzle-panel";
 import { locationHasPage, puzzleWaitingFor } from "@/features/adventures/location-view";
-import { getAssetManifest } from "@/game/themes";
+import { ART_FRAMES } from "@/features/adventures/art-frames";
+import { getAssetManifest, getItemAsset } from "@/game/themes";
 import { prisma } from "@/lib/db/prisma";
 import { requireChildContext } from "@/server/policies/context";
 import { getAdventureState } from "@/server/services/adventure.service";
@@ -117,17 +118,25 @@ export default async function ChapterPage({ params }: PageProps<"/child/adventur
         </p>
       ) : null}
 
-      {chapter.status === "COMPLETED" && !chapter.rewardClaimed ? (
-        <div className="flex flex-col items-center gap-2 rounded-3xl border-4 border-pirate-gold bg-pirate-gold/30 p-6 text-center">
-          <p className="text-lg font-black">Chapter complete! 🏴‍☠️</p>
-          <p className="text-sm">
-            Reward: 🪙 {chapter.rewards.coins} · ✨ {chapter.rewards.xp} XP
-            {chapter.rewards.items
-              .map((i) => ` · ${i.quantity}× ${i.itemKey.replaceAll("-", " ")}`)
-              .join("")}
-          </p>
-          <ClaimChapterRewardButton chapterId={chapter.id} />
-        </div>
+      {chapter.status === "COMPLETED" ? (
+        <RewardChest
+          chapterId={chapter.id}
+          claimed={chapter.rewardClaimed}
+          chapterTitle={chapter.title}
+          coins={chapter.rewards.coins}
+          xp={chapter.rewards.xp}
+          items={chapter.rewards.items.map((i) => ({
+            key: i.itemKey,
+            name: state.itemNames[i.itemKey] ?? i.itemKey.replaceAll("-", " "),
+            quantity: i.quantity,
+            asset: getItemAsset(state.adventure.themeKey, `item.${i.itemKey}`),
+          }))}
+          closedChest={getItemAsset(state.adventure.themeKey, "ui.reward-chest-closed")}
+          openChest={getItemAsset(state.adventure.themeKey, "ui.reward-chest-open")}
+          helper={getItemAsset(state.adventure.themeKey, "character.captain.joyful")}
+          stageClassName={ART_FRAMES.pirate.celebration}
+          raysClassName={ART_FRAMES.pirate.rays}
+        />
       ) : null}
       {chapter.rewardClaimed ? (
         <p className="text-center text-sm text-muted-foreground">Chapter reward claimed ✅</p>

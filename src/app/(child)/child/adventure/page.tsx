@@ -1,6 +1,10 @@
+import { CelebrationStage } from "@/components/shared/celebration-stage";
+import { ThemeArt } from "@/components/shared/theme-art";
 import { ResourceCounter } from "@/components/shared/resource-counter";
 import { StartAdventureButton } from "@/features/adventures/components/adventure-actions";
+import { ART_FRAMES } from "@/features/adventures/art-frames";
 import { AdventureMap } from "@/features/adventures/components/adventure-map";
+import { getItemAsset } from "@/game/themes";
 import { prisma } from "@/lib/db/prisma";
 import { requireChildContext } from "@/server/policies/context";
 import { getAdventureState } from "@/server/services/adventure.service";
@@ -44,16 +48,25 @@ export default async function AdventurePage() {
         </div>
       </div>
       {state.campaignComplete ? (
-        <div
-          className="cq-pop rounded-3xl border-4 border-pirate-gold bg-pirate-gold/30 p-5 text-center"
-          data-testid="campaign-complete"
+        <CelebrationStage
+          className={ART_FRAMES.pirate.celebration}
+          raysClassName={ART_FRAMES.pirate.rays}
         >
-          <p className="text-xl font-black">🏴‍☠️ Adventure complete!</p>
-          <p className="text-sm">
-            You found Blackbeard&apos;s treasure and finished every chapter. Legend of Blackbeard
-            Bay!
-          </p>
-        </div>
+          <div
+            className="flex flex-col items-center gap-2 p-5 text-center"
+            data-testid="campaign-complete"
+          >
+            <ThemeArt
+              asset={getItemAsset(state.adventure.themeKey, "ui.reward-chest-open")}
+              className="cq-pop size-40 object-contain"
+            />
+            <p className="text-xl font-black">🏴‍☠️ Adventure complete!</p>
+            <p className="text-sm">
+              You found Blackbeard&apos;s treasure and finished every chapter. Legend of Blackbeard
+              Bay!
+            </p>
+          </div>
+        </CelebrationStage>
       ) : null}
       {!state.started ? (
         <div className="flex flex-col items-center gap-4 rounded-3xl border-4 border-pirate-wood bg-pirate-parchment p-8 text-center">

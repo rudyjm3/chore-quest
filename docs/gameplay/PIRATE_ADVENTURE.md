@@ -184,3 +184,8 @@ the cove requires a `map-fragment` and rewards the `cove-pearl` collectible; Pip
 - **Pip dialogue.** Static, theme-authored lines keyed by situation (`greeting`, `quest-complete`, `low-supplies`), selected by pure functions over engine state.
   No free text, no external services, no child data.
 - All artwork continues to go through the asset manifest with placeholders.
+
+## Reward moments
+
+- **Chapter reward:** a completed, unclaimed chapter shows `RewardChest` (tap "Open the chest"). It calls `claimChapterRewardAction`, which is idempotent per chapter, then shows the open chest, confetti and the reward chips. The screen is presentation only; amounts come from the chapter config and are granted by the service.
+- **Campaign complete:** `/child/adventure` shows an open-chest celebration. Both use the theme-neutral `CelebrationStage`; the pirate colours come from `ART_FRAMES.pirate` in `src/features/adventures/art-frames.ts`.

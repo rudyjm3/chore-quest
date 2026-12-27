@@ -187,6 +187,8 @@ describe("pirate theme data", () => {
       "character.child-avatar-base",
       "scene.home-port",
       ...ITEM_ICON_IDS,
+      "ui.reward-chest-closed",
+      "ui.reward-chest-open",
       ...pirateAchievements.map((a) => a.iconKey ?? ""),
       ...CHAPTER_SCENE_KEYS.map((k) => `scene.${k}`),
       ...LOCATION_KEYS.map((k) => `location.${k}`),
@@ -197,7 +199,7 @@ describe("pirate theme data", () => {
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(63);
+    expect(productionIds.size).toBe(65);
   });
 
   describe("production art", () => {
@@ -271,6 +273,19 @@ describe("pirate theme data", () => {
         expect(readPngHeader(asset?.path ?? ""), achievement.key).toEqual({
           width: 192,
           height: 192,
+          colorType: COLOR_TYPE_RGBA,
+        });
+      }
+    });
+
+    it("has transparent 512x512 closed and open reward chests that share a baseline", () => {
+      for (const id of ["ui.reward-chest-closed", "ui.reward-chest-open"]) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === id);
+        expect(asset?.placeholder, id).toBe(false);
+        expect([asset?.width, asset?.height], id).toEqual([256, 256]);
+        expect(readPngHeader(asset?.path ?? ""), id).toEqual({
+          width: 512,
+          height: 512,
           colorType: COLOR_TYPE_RGBA,
         });
       }
