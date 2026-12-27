@@ -1,3 +1,5 @@
+import { parseShopConfig } from "@/features/shop/shop-state";
+
 /** Pure crew-camp helpers (no I/O). */
 
 /** The slot an item can be worn in (generic item `config.slot`), or null when it is not wearable. */
@@ -7,6 +9,28 @@ export function itemSlot(config: unknown): string | null {
     if (typeof slot === "string" && slot.length > 0) return slot;
   }
   return null;
+}
+
+export interface OwnedShip {
+  key: string;
+  iconKey: string | null;
+  tier: number;
+}
+
+/**
+ * The highest-tier ship among owned SHIP items (generic `config.tier`), or null when none is owned.
+ * Ties resolve to the first one listed so the result is stable.
+ */
+export function pickHighestShip(
+  items: ReadonlyArray<{ key: string; type: string; iconKey: string | null; config: unknown }>,
+): OwnedShip | null {
+  let best: OwnedShip | null = null;
+  for (const item of items) {
+    if (item.type !== "SHIP") continue;
+    const tier = parseShopConfig(item.config).tier ?? 0;
+    if (!best || tier > best.tier) best = { key: item.key, iconKey: item.iconKey, tier };
+  }
+  return best;
 }
 
 /** Child-friendly label for a slot key: "head" → "Head". */

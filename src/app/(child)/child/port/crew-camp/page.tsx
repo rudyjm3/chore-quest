@@ -41,7 +41,10 @@ export default async function CrewCampPage() {
       {camp.started && camp.themeKey && sceneConfig ? (
         <CrewCampScene
           themeKey={camp.themeKey}
-          ship={getAsset(camp.themeKey, sceneConfig.shipAssetId)}
+          ship={
+            getItemAsset(camp.themeKey, camp.ship?.iconKey) ??
+            getAsset(camp.themeKey, sceneConfig.shipAssetId)
+          }
           slots={buildSceneSlots(sceneConfig.slots, camp.slots)}
         />
       ) : null}

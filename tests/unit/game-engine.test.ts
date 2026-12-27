@@ -14,7 +14,7 @@ import {
 } from "@/game/engine";
 import { getPuzzleVerifier } from "@/game/puzzles";
 import { adventureDefinitionSchema, assetManifestSchema } from "@/game/schemas";
-import { pirateAdventure, pirateAssetManifest } from "@/game/themes/pirate";
+import { pirateAdventure, pirateAssetManifest, pirateItems } from "@/game/themes/pirate";
 
 describe("chapter unlock conditions", () => {
   const parrotIsland = pirateAdventure.chapters.find((c) => c.key === "parrot-island")!;
@@ -133,16 +133,19 @@ describe("pirate theme data", () => {
     }
   });
 
+  const SHIP_TIERS = ["starter", "explorer", "voyager", "captain", "legendary"] as const;
+
   it("asset manifest validates and flags placeholders", () => {
     expect(() => assetManifestSchema.parse(pirateAssetManifest)).not.toThrow();
     const productionIds = new Set([
       "map.world",
+      ...SHIP_TIERS.map((t) => `ship.${t}`),
       ...pirateAdventure.chapters.map((c) => `island.${c.key}`),
     ]);
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(7);
+    expect(productionIds.size).toBe(12);
   });
 
   describe("production world-map art", () => {
@@ -173,6 +176,32 @@ describe("pirate theme data", () => {
           colorType: COLOR_TYPE_RGBA,
         });
         expect([asset?.width, asset?.height]).toEqual([1024, 1024]);
+      }
+    });
+
+    it("has a transparent 640x480 PNG for each of the five ship tiers", () => {
+      for (const tier of SHIP_TIERS) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === `ship.${tier}`);
+        expect(asset, tier).toBeDefined();
+        expect(asset?.type).toBe("ship");
+        expect(asset?.path).toBe(`/assets/adventures/pirate/ships/ship-${tier}.png`);
+        expect(asset?.animation?.kind).toBe("sway");
+        expect([asset?.width, asset?.height]).toEqual([320, 240]);
+        expect(readPngHeader(asset?.path ?? ""), tier).toEqual({
+          width: 640,
+          height: 480,
+          colorType: COLOR_TYPE_RGBA,
+        });
+      }
+    });
+
+    it("resolves the icon of every ship item to a production manifest asset", () => {
+      const ships = pirateItems.filter((i) => i.type === "SHIP");
+      expect(ships.map((i) => i.iconKey)).toEqual(SHIP_TIERS.map((t) => `ship.${t}`));
+      for (const ship of ships) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === ship.iconKey);
+        expect(asset, ship.key).toBeDefined();
+        expect(asset?.placeholder, ship.key).toBe(false);
       }
     });
 

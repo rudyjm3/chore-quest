@@ -1,4 +1,4 @@
-import { itemSlot } from "@/features/adventures/crew-camp";
+import { itemSlot, pickHighestShip } from "@/features/adventures/crew-camp";
 import { parseAdventureState } from "@/game/schemas";
 import { lockChildRow, type DbClient } from "@/lib/db/prisma";
 import { AppError } from "@/lib/errors";
@@ -49,7 +49,9 @@ export async function getCrewCamp(db: DbClient, ctx: ChildContext, adventureKey:
       equipped: equipped[slot] === row.item.key,
     });
   }
-  return { started: Boolean(progress), themeKey: adventure.themeKey, slots };
+  // Rows are already limited to this child and family; inactive definitions never count.
+  const ship = pickHighestShip(rows.filter((r) => r.item.isActive).map((r) => r.item));
+  return { started: Boolean(progress), themeKey: adventure.themeKey, slots, ship };
 }
 
 /**

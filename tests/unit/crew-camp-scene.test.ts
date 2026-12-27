@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { buildSceneSlots, type SceneSlotItem } from "@/features/adventures/crew-camp";
+import {
+  buildSceneSlots,
+  pickHighestShip,
+  type SceneSlotItem,
+} from "@/features/adventures/crew-camp";
 import { getAsset, getCrewCampScene, getItemAsset } from "@/game/themes";
 import { pirateItems } from "@/game/themes/pirate";
 
@@ -50,5 +54,28 @@ describe("pirate crew-camp scene data", () => {
   });
   it("returns null for an unknown theme", () => {
     expect(getCrewCampScene("nope")).toBeNull();
+  });
+});
+
+describe("pickHighestShip", () => {
+  const ship = (key: string, tier: number | null) => ({
+    key,
+    type: "SHIP",
+    iconKey: `icon.${key}`,
+    config: tier === null ? {} : { tier },
+  });
+  it("returns null when no ship is owned", () => {
+    expect(pickHighestShip([])).toBeNull();
+    expect(
+      pickHighestShip([{ key: "hat", type: "COSMETIC", iconKey: null, config: {} }]),
+    ).toBeNull();
+  });
+  it("picks the highest tier regardless of order and ignores non-ships", () => {
+    const picked = pickHighestShip([
+      ship("legendary", 5),
+      { key: "hat", type: "COSMETIC", iconKey: null, config: { tier: 9 } },
+      ship("starter", 1),
+    ]);
+    expect(picked).toEqual({ key: "legendary", iconKey: "icon.legendary", tier: 5 });
   });
 });

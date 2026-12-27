@@ -48,3 +48,23 @@ Shipped file hashes (verified with `sha256sum`, 2026-12-27):
 | `islands/skull-reef.png`                  | `023597b39770f6d54cdecf59c68b7392acccb1a52983bab2021e38fec4d82ce6` |
 | `islands/treasure-island.png`             | `cb5ba8cfb2ea01a392aa0289b6dff48d02bcaedfb7fdf4ea6f3e380639d1ce62` |
 | `islands/whispering-jungle.png`           | `5f9b7dbbe07a7745a1915e51e74c266b90b4e755c6fa3cafb9846a360ed173cd` |
+
+## Decision record — 2026-12-27: five-tier ship art approved
+
+The owner approved the five Pirate ships on 2026-12-27 (640×480 RGBA PNG, displayed at 320×240 at 2x). They replace the prototype ships and the `ship-starter.svg` placeholder (deleted).
+
+- **Tier order (manifest, `items.ts`, shop):** `starter`, `explorer` (red), `voyager` (blue), `captain` (black/skull), `legendary` (gold). Manifest ids `ship.<tier>`, `placeholder: false`.
+- **Order note:** `design/incoming/uploaded-zip-assets/review-decisions/PRODUCTION_WORK_PLAN.md` lists the gold/blue/black ships in a different order. The owner chose the manifest order above; it follows the item tiers (1–5) and is the one the app uses.
+- **Shared rig:** all five share one rig (1280×960 masters: bbox x293–986, y100–920, mast top x577 y100, waterline y919, bow tip x985). The crew camp therefore uses one set of slot anchors for every tier (`src/game/themes/pirate/camp.ts`); measurements are in `asset-audit/ship-anchor-assessment.md`.
+- **Source candidates:** `design/incoming/production-candidates/2026-12-27/` (normalized masters in `approved-normalized-masters/`, rig data in `ship-rig-measurements.json`).
+- This records the owner's approval only; the rights/provenance gate (decision 12) is not cleared by it.
+
+Shipped file hashes (verified with `sha256sum`, 2026-12-27):
+
+| File                       | SHA-256                                                            |
+| -------------------------- | ------------------------------------------------------------------ |
+| `ships/ship-starter.png`   | `452ef6e6018b242f3b7d7c7d9ff41cbb7cda3ef15c2993624d7aae3bac5f16e4` |
+| `ships/ship-explorer.png`  | `a1288277984af4568a9e69b17cc2a61a96a618728564f74c20dee063f5acd6b5` |
+| `ships/ship-voyager.png`   | `52f0370ad7facde7dd1aaaeff9358e587f4468844cdff69a2cf5d4957734cfff` |
+| `ships/ship-captain.png`   | `c5c39affcd2dfdd0b79ac77d36061926e1792d89a0df89bf24821ee61440fde9` |
+| `ships/ship-legendary.png` | `f4fbdab9a6f5baf24fad9c2111fb81a7162dc884fb504e68997bb31e823973cf` |

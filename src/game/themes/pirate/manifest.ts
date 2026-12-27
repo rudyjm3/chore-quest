@@ -1,7 +1,7 @@
 import { assetManifestSchema, type AssetManifest } from "@/game/schemas";
 
 /**
- * Pirate asset manifest. The world map and the six island markers are
+ * Pirate asset manifest. The world map, the six island markers and the five ship tiers are
  * owner-approved production art (`placeholder: false`); every other entry is
  * prototype/reference artwork (`placeholder: true`) until replaced. Paths point into
  * public/assets/adventures/pirate; the renderer never hardcodes a path.
@@ -165,14 +165,58 @@ export const pirateAssetManifest: AssetManifest = assetManifestSchema.parse({
     },
     {
       id: "ship.starter",
-      path: "/assets/adventures/pirate/ships/ship-starter.svg",
+      path: "/assets/adventures/pirate/ships/ship-starter.png",
       type: "ship",
       theme: "pirate",
       width: 320,
       height: 240,
       alt: "Starter ship",
       animation: { kind: "sway", durationMs: 4000 },
-      placeholder: true,
+      placeholder: false,
+    },
+    {
+      id: "ship.explorer",
+      path: "/assets/adventures/pirate/ships/ship-explorer.png",
+      type: "ship",
+      theme: "pirate",
+      width: 320,
+      height: 240,
+      alt: "Explorer ship",
+      animation: { kind: "sway", durationMs: 4000 },
+      placeholder: false,
+    },
+    {
+      id: "ship.voyager",
+      path: "/assets/adventures/pirate/ships/ship-voyager.png",
+      type: "ship",
+      theme: "pirate",
+      width: 320,
+      height: 240,
+      alt: "Voyager ship",
+      animation: { kind: "sway", durationMs: 4000 },
+      placeholder: false,
+    },
+    {
+      id: "ship.captain",
+      path: "/assets/adventures/pirate/ships/ship-captain.png",
+      type: "ship",
+      theme: "pirate",
+      width: 320,
+      height: 240,
+      alt: "Captain ship",
+      animation: { kind: "sway", durationMs: 4000 },
+      placeholder: false,
+    },
+    {
+      id: "ship.legendary",
+      path: "/assets/adventures/pirate/ships/ship-legendary.png",
+      type: "ship",
+      theme: "pirate",
+      width: 320,
+      height: 240,
+      alt: "Legendary ship",
+      animation: { kind: "sway", durationMs: 4000 },
+      placeholder: false,
     },
     {
       id: "item.supply-crate",

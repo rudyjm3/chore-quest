@@ -27,7 +27,8 @@ export function CrewCampScene({
     >
       <div className="relative mx-auto aspect-4/3 w-full max-w-md overflow-hidden rounded-3xl border-2 border-pirate-wood/40 bg-linear-to-b from-pirate-sea/30 to-pirate-sea-deep/60">
         {ship ? (
-          <span className="animate-sway absolute inset-x-[15%] inset-y-[5%] block origin-bottom">
+          // The art box fills the 4:3 frame exactly, so slot anchors are percent of the art itself.
+          <span className="animate-sway absolute inset-0 block origin-bottom">
             <Image
               src={ship.path}
               alt=""
