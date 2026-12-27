@@ -68,3 +68,18 @@ Shipped file hashes (verified with `sha256sum`, 2026-12-27):
 | `ships/ship-voyager.png`   | `52f0370ad7facde7dd1aaaeff9358e587f4468844cdff69a2cf5d4957734cfff` |
 | `ships/ship-captain.png`   | `c5c39affcd2dfdd0b79ac77d36061926e1792d89a0df89bf24821ee61440fde9` |
 | `ships/ship-legendary.png` | `f4fbdab9a6f5baf24fad9c2111fb81a7162dc884fb504e68997bb31e823973cf` |
+
+## Decision record — 2026-12-27: Captain, Pip and child avatar base approved
+
+The owner approved the three characters on 2026-12-27. Shipped as 2x RGBA PNGs: `character.captain` (512×768, displayed 256×384), `character.pip` (512×512, 256×256) and the new `character.child-avatar-base` (512×768, 256×384), all `placeholder: false`. The old `captain.svg` and `pip.svg` are deleted.
+
+- The avatar is a hatless, gender-neutral base so head cosmetics can be layered later. Pip has no hat (the hat belongs to `cosmetic.captain-hat`).
+- Not yet produced: expressions (three each for the captain and Pip), other poses, Pip flying, avatar side/back views, and the logo.
+- Relative character scale is not encoded in the files; it is set where they are placed. No UI draws these three characters yet.
+- Source candidates: `design/incoming/production-candidates/2026-12-27/characters/`. This records the owner's approval only; the rights/provenance gate (decision 12) is not cleared by it.
+
+| File                               | SHA-256                                                            |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| `characters/captain.png`           | `07be564ff33a83113754b81517746738ca0c2145e46a4d51e6a88d2b47c87bc9` |
+| `characters/pip.png`               | `5f6b5c3e7e49200c1e932cdb3181e96833dbcde4e5253ecc2155692fa1a036b6` |
+| `characters/child-avatar-base.png` | `af9b0e8ebecbd83b21ad78eaf15e55e2aa182f69fa6a4309737212a20da4f63f` |

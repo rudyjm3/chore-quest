@@ -5,8 +5,8 @@ scene.parrot-island,yes,scene,1600x900,/assets/adventures/pirate/scenes/parrot-i
 scene.skull-reef,yes,scene,1600x900,/assets/adventures/pirate/scenes/skull-reef.svg,yes,chapter:skull-reef,,no art candidate
 scene.whispering-jungle,yes,scene,1600x900,/assets/adventures/pirate/scenes/whispering-jungle.svg,yes,chapter:whispering-jungle,,no art candidate
 scene.treasure-island,yes,scene,1600x900,/assets/adventures/pirate/scenes/treasure-island.svg,yes,chapter:treasure-island,,no art candidate
-character.captain,yes,character,256x256,/assets/adventures/pirate/characters/captain.svg,yes,,assets/captain.jpg (USABLE_TEMP),candidate available (needs approval)
-character.pip,yes,character,256x256,/assets/adventures/pirate/characters/pip.svg,yes,,assets/pip_parrot.jpg (USABLE_TEMP_AFTER_CLEANUP),candidate available (needs approval)
+character.captain,yes,character,256x384,/assets/adventures/pirate/characters/captain.png,no,,assets/captain.jpg (USABLE_TEMP),candidate available (needs approval)
+character.pip,yes,character,256x256,/assets/adventures/pirate/characters/pip.png,no,,assets/pip_parrot.jpg (USABLE_TEMP_AFTER_CLEANUP),candidate available (needs approval)
 ship.starter,yes,ship,320x240,/assets/adventures/pirate/ships/ship-starter.svg,yes,item:ship-starter; crew-camp ship scene,assets/ships/starter_ship_256.png (USABLE_TEMP),candidate available (needs approval)
 item.supply-crate,yes,collectible,96x96,/assets/adventures/pirate/collectibles/supply-crate.svg,yes,item:supply-crate,,no art candidate
 item.compass-feather,yes,collectible,96x96,/assets/adventures/pirate/collectibles/compass-feather.svg,yes,item:compass-feather,,no art candidate

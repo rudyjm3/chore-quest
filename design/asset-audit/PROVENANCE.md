@@ -87,3 +87,11 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 - **Owner statement:** the owner approved the five ships on 2026-12-27 (see `design/ASSET_DECISIONS.md`).
 - **Not asserted:** the legal and commercial review (generation service terms, output ownership, trademark) remains open; this entry does not claim it is complete or cleared.
 - **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.
+
+## 2026-12-27 — Production characters (Captain, Pip, child avatar base)
+
+- **Generation:** generated with OpenAI `gpt-image-2-high` on 2026-12-27, one pass each, from the owner-selected Home Port v4 sources (`captain.jpg`, `pip_parrot.jpg`, `child_pirate.jpg`, all "regenerate") plus `design/reference/parrot-island-approved-reference.png` for style. The child avatar is a hatless, gender-neutral base for later cosmetics; Pip has no accessories. Candidates and masters are in `design/incoming/production-candidates/2026-12-27/characters/`.
+- **Processing:** background removed deterministically; enclosed white pockets between limbs and body removed; fit to 1024×1536 (Pip 1024×1024) masters and shipped at 512×768 (Pip 512×512) RGBA. No hand-painted additions are recorded here.
+- **Owner statement:** the owner approved the three characters on 2026-12-27.
+- **Not asserted:** the legal and commercial review (generation service terms, output ownership, trademark, likeness) remains open; this entry does not claim it is complete or cleared.
+- **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.
