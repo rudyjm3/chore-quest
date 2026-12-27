@@ -27,7 +27,7 @@ upgrade.patched-sail,yes,icon,96x96,/assets/adventures/pirate/cosmetics/patched-
 upgrade.parrot-perch,yes,icon,96x96,/assets/adventures/pirate/cosmetics/parrot-perch.png,no,item:upgrade-parrot-perch,,no art candidate
 upgrade.brass-cannon,yes,icon,96x96,/assets/adventures/pirate/cosmetics/brass-cannon.png,no,item:upgrade-brass-cannon,,no art candidate
 cosmetic.captain-hat,yes,icon,96x96,/assets/adventures/pirate/cosmetics/captain-hat.png,no,item:cosmetic-captain-hat,,no art candidate
-ui.marker,yes,marker,64x64,/assets/adventures/pirate/ui/marker.svg,yes,,,no art candidate
+ui.marker,yes,marker,64x64,/assets/adventures/pirate/ui/marker.png,no,,,production art shipped 2026-12-27 (delegated approval)
 achievement.able-seaman,yes,icon,96x96,/assets/adventures/pirate/achievements/able-seaman.png,no,achievement:pirate.ten-chores,,production art shipped 2026-12-27 (delegated approval)
 achievement.anchors-aweigh,yes,icon,96x96,/assets/adventures/pirate/achievements/anchors-aweigh.png,no,achievement:pirate.set-sail,,production art shipped 2026-12-27 (delegated approval)
 achievement.clue-reader,yes,icon,96x96,/assets/adventures/pirate/achievements/clue-reader.png,no,achievement:pirate.clue-reader,,production art shipped 2026-12-27 (delegated approval)

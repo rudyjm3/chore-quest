@@ -13,7 +13,8 @@ import {
   parseObjectiveConfig,
 } from "@/game/engine";
 import { getPuzzleVerifier } from "@/game/puzzles";
-import { adventureDefinitionSchema, assetManifestSchema } from "@/game/schemas";
+import { adventureDefinitionSchema, assetManifestSchema, SOUND_KINDS } from "@/game/schemas";
+import { getSoundSources } from "@/game/themes";
 import {
   pirateAchievements,
   pirateAdventure,
@@ -230,11 +231,12 @@ describe("pirate theme data", () => {
       ...SHIP_TIERS.map((t) => `ship.${t}`),
       ...pirateAdventure.chapters.map((c) => `island.${c.key}`),
       ...PUZZLE_ART_IDS,
+      "ui.marker",
     ]);
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(129);
+    expect(productionIds.size).toBe(130);
   });
 
   describe("production art", () => {
@@ -391,6 +393,50 @@ describe("pirate theme data", () => {
           colorType: COLOR_TYPE_RGBA,
         });
       }
+    });
+
+    it("has a transparent map marker medallion and no placeholder art left", () => {
+      const marker = pirateAssetManifest.assets.find((a) => a.id === "ui.marker");
+      expect(marker?.placeholder).toBe(false);
+      expect(readPngHeader(marker?.path ?? "")).toEqual({
+        width: 192,
+        height: 192,
+        colorType: COLOR_TYPE_RGBA,
+      });
+      expect(pirateAssetManifest.assets.filter((a) => a.placeholder)).toEqual([]);
+    });
+
+    it("ships every sound effect in both formats, with real audio files", () => {
+      expect(pirateAssetManifest.sounds.map((s) => s.id)).toEqual(
+        SOUND_KINDS.map((k) => `sound.${k}`),
+      );
+      for (const sound of pirateAssetManifest.sounds) {
+        expect(sound.placeholder, sound.id).toBe(false);
+        expect(
+          sound.sources.map((s) => s.mime),
+          sound.id,
+        ).toEqual(["audio/ogg", "audio/mpeg"]);
+        for (const source of sound.sources) {
+          const file = readFileSync(path.join(process.cwd(), "public", source.path));
+          // A short effect: not empty, and well under 100 KB so it never slows a page.
+          expect(file.length, source.path).toBeGreaterThan(1000);
+          expect(file.length, source.path).toBeLessThan(100_000);
+          const magic = file.subarray(0, 4).toString("latin1");
+          expect(
+            source.mime === "audio/ogg"
+              ? magic === "OggS"
+              : magic.startsWith("ID3") || file[0] === 0xff,
+            source.path,
+          ).toBe(true);
+        }
+      }
+    });
+
+    it("lists sound sources per kind, best format first", () => {
+      const sources = getSoundSources("pirate");
+      expect(Object.keys(sources).sort()).toEqual([...SOUND_KINDS].sort());
+      expect(sources.claim?.[0]).toMatch(/\.ogg$/);
+      expect(getSoundSources("no-such-theme")).toEqual({});
     });
 
     it("has a 3200x1800 WebP scene for each of the five other chapters", () => {

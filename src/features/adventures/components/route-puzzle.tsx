@@ -89,6 +89,7 @@ export function RoutePuzzle({
       setAnnounce(onBoard ? "A rock is in the way." : "That is the edge of the chart.");
       return;
     }
+    playFeedbackSound("tap", sceneStore.getState().soundOn);
     setMoves([...moves, move]);
     setVerdict({ kind: "none" });
     setAnnounce(

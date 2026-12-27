@@ -53,6 +53,7 @@ export function SequencePuzzle({
 
   function pick(symbol: string) {
     if (locked || picks.length >= MAX_PICKS) return;
+    playFeedbackSound("tap", sceneStore.getState().soundOn);
     const next = [...picks, symbol];
     setPicks(next);
     setVerdict({ kind: "none" });

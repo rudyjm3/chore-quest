@@ -331,3 +331,28 @@ Built under the standing delegation (the owner asked to continue the list in ord
 | `puzzles/ruins-puzzle-key.png`            | `3b1fa192f4991e700b48e36714c583c16e60a48042846cf202016659bb8a68fd` |
 | `puzzles/ruins-puzzle-statue.png`         | `f41ccba1c940b2dc42155f1db50875bc6251ec9a391abad2000f9118039872ab` |
 | `puzzles/ruins-puzzle-bowl.png`           | `37636d37a63d1537aac770dfaf51a2e3bac1733a7ed973d30467fa3456f03ef1` |
+
+## Decision record — 2026-12-27: sound effects and the map marker (delegated approval)
+
+Built at the owner's request (2026-12-27) under the standing delegation; not individually reviewed by the owner, who can reject them after merge. This closes the last placeholder in the pirate manifest.
+
+- **Sound effects:** six sounds (`tap`, `solved`, `oops`, `claim`, `purchase`, `fanfare`), each in `.ogg` and `.mp3`, 0.16–2.6 s, peaks about -6 dB. They are **synthesised from scratch** by `design/audio/generate-sfx.py` (sine/saw partials and filtered noise, fixed seed): no samples, recordings or third-party audio, so there is no third-party licence to track. Regenerate with that script. They are quiet, soft and never harsh (`oops` steps down gently). Nobody has listened to them yet: they were checked by spectrogram (structure, levels, no clipping) only, so the owner should do the first listen. Ambience was left out: nothing plays on its own, and a looping background sound would need its own off switch.
+- **Where they play:** `tap` on puzzle choices, `solved`/`oops` on the server's verdict, `claim` when a chapter chest opens (`fanfare` for the last chapter), `purchase` after a successful buy. Sound stays off until the child turns it on; the preference is device-local. If a file cannot be loaded the player falls back to the old synthesised chime (`solved`/`oops`) or silence.
+- **Marker:** `ui.marker` is a blank brass medallion with an empty parchment centre (192×192 RGBA, declared 64×64). The state (current ring, completed ring and tick, locked greyscale and padlock icon) is drawn by the app, not in the art. The prototype `marker.svg` is deleted.
+- Rights/provenance gate not cleared for the marker image (decision 12). The sounds are original to this repository.
+
+| File                 | SHA-256                                                            |
+| -------------------- | ------------------------------------------------------------------ |
+| `audio/claim.mp3`    | `c2d51aace2295c75170f7f5006f42bfaafe3aacd45029d3b97b79f691a9abcec` |
+| `audio/claim.ogg`    | `d711213822dacf90bff9061d2446548045131fad24885c7f4c4f5ddde876fed0` |
+| `audio/fanfare.mp3`  | `6e50bf51af472582f524835f9ef9b09fd83f59095756e0ec2d843394506f1ae7` |
+| `audio/fanfare.ogg`  | `0bf1bbd3e2be87cc59c602ec60c75826b78d1cebdf9d2af5d65ce6f1724154a8` |
+| `audio/oops.mp3`     | `167eaf3f657091b5d1c4ab03be9c449bf15d2fd1bbe5df89bc85f0bc49bbd640` |
+| `audio/oops.ogg`     | `7d876b6a3ceaa04b9c54ff08ff8b192ce2b59c34212ebb50827063331de1f367` |
+| `audio/purchase.mp3` | `0c1b427cc0ca6f0f40b430cbdb5a09ff48434440dff689588856efded6159a7a` |
+| `audio/purchase.ogg` | `de239eab26a97aec89c97584d414102914382a7b2ed7f6bc252539575d50df2c` |
+| `audio/solved.mp3`   | `d25ffd18b73792a9529484dd6345327cc18e6d9b39f15d92fed0a5693eee93ab` |
+| `audio/solved.ogg`   | `2de194063ec14fc89ddd0a5973b0ccdf299aa971d00873186a2eacee77159984` |
+| `audio/tap.mp3`      | `51f7757448df9504753eb200bde496a752f814922e666dc4bfb87f285969619e` |
+| `audio/tap.ogg`      | `30f24aa3d18c9e4faef683c55661dc04fc59a399e6814d1c0a23b7203d88fd55` |
+| `ui/marker.png`      | `0fa3e4181e8a9d2fe790c1fe477cf71ea8b96a3708ecfeef00c63e7d99af2e08` |

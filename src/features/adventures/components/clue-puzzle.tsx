@@ -63,6 +63,7 @@ export function CluePuzzle({
 
   function place(key: string) {
     if (locked || placed.includes(key)) return;
+    playFeedbackSound("tap", sceneStore.getState().soundOn);
     const at = order.indexOf(null);
     if (at === -1) return;
     const next = [...order];

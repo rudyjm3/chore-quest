@@ -34,6 +34,7 @@ const MARKER_OFFSET_Y = 4;
 export function AdventureMap({ themeKey, chapters }: { themeKey: string; chapters: MapChapter[] }) {
   const manifest = getAssetManifest(themeKey);
   const background = manifest?.assets.find((a) => a.id === "map.world");
+  const markerArt = manifest?.assets.find((a) => a.id === "ui.marker") ?? null;
   const fog = manifest?.assets.find((a) => a.id === "ui.fog") ?? null;
   return (
     <div
@@ -94,6 +95,7 @@ export function AdventureMap({ themeKey, chapters }: { themeKey: string; chapter
           label={chapter.title}
           state={markerState(chapter)}
           href={chapter.status === "LOCKED" ? undefined : `/child/adventure/${chapter.key}`}
+          art={markerArt}
         />
       ))}
     </div>

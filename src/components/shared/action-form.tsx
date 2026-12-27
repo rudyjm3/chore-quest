@@ -22,12 +22,15 @@ export function ActionForm({
   successMessage,
   className,
   resetOnSuccess = true,
+  onSuccess,
 }: {
   action: FormAction;
   children: ReactNode;
   successMessage?: string;
   className?: string;
   resetOnSuccess?: boolean;
+  /** Runs after a successful action, inside the same transition (for example to play a sound). */
+  onSuccess?: () => void;
 }) {
   const [formKey, setFormKey] = useState(0);
   const [state, formAction] = useActionState<ActionResult<unknown> | null, FormData>(
@@ -35,6 +38,7 @@ export function ActionForm({
       const result = await action(prev, formData);
       if (result.ok) {
         if (successMessage) toast.success(successMessage);
+        onSuccess?.();
         if (resetOnSuccess) setFormKey((k) => k + 1);
       } else {
         toast.error(result.error.message);
