@@ -150,6 +150,27 @@ describe("pirate theme data", () => {
     "whispering-jungle",
     "treasure-island",
   ] as const;
+  const ITEM_ICON_IDS = [
+    "item.supply-crate",
+    "item.compass-feather",
+    "item.salvage-plank",
+    "item.rope-coil",
+    "item.chart-piece",
+    "item.kraken-tooth",
+    "item.jade-idol",
+    "item.stone-mask",
+    "item.sun-key",
+    "item.blackbeards-treasure",
+    "item.map-fragment",
+    "item.cove-pearl",
+    "item.gold-doubloon",
+    "cosmetic.blackbeards-flag",
+    "upgrade.patched-sail",
+    "upgrade.parrot-perch",
+    "upgrade.brass-cannon",
+    "cosmetic.captain-hat",
+    "item.magic-compass",
+  ] as const;
   const SHIP_TIERS = ["starter", "explorer", "voyager", "captain", "legendary"] as const;
 
   it("asset manifest validates and flags placeholders", () => {
@@ -160,6 +181,7 @@ describe("pirate theme data", () => {
       "character.pip",
       "character.child-avatar-base",
       "scene.home-port",
+      ...ITEM_ICON_IDS,
       ...CHAPTER_SCENE_KEYS.map((k) => `scene.${k}`),
       ...LOCATION_KEYS.map((k) => `location.${k}`),
       ...EXPRESSIONS.flatMap((e) => [`character.captain.${e}`, `character.pip.${e}`]),
@@ -169,7 +191,7 @@ describe("pirate theme data", () => {
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(33);
+    expect(productionIds.size).toBe(52);
   });
 
   describe("production art", () => {
@@ -205,6 +227,31 @@ describe("pirate theme data", () => {
       expect(file.subarray(23, 26).toString("hex"), publicPath).toBe("9d012a");
       return { width: file.readUInt16LE(26) & 0x3fff, height: file.readUInt16LE(28) & 0x3fff };
     }
+
+    it("has a transparent 192x192 PNG for each of the 19 item and cosmetic icons", () => {
+      for (const id of ITEM_ICON_IDS) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === id);
+        expect(asset, id).toBeDefined();
+        expect(asset?.path, id).toMatch(
+          /^\/assets\/adventures\/pirate\/(collectibles|cosmetics)\/[a-z-]+\.png$/,
+        );
+        expect([asset?.width, asset?.height], id).toEqual([96, 96]);
+        expect(readPngHeader(asset?.path ?? ""), id).toEqual({
+          width: 192,
+          height: 192,
+          colorType: COLOR_TYPE_RGBA,
+        });
+      }
+    });
+
+    it("has a production icon for every item the pirate theme defines", () => {
+      for (const item of pirateItems) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === item.iconKey);
+        expect(asset, item.key).toBeDefined();
+        if (item.type !== "SHIP") continue;
+        expect(asset?.placeholder, item.key).toBe(false);
+      }
+    });
 
     it("has a 3200x1800 WebP scene for each of the five other chapters", () => {
       for (const key of CHAPTER_SCENE_KEYS) {

@@ -8,25 +8,25 @@ scene.treasure-island,yes,scene,1600x900,/assets/adventures/pirate/scenes/treasu
 character.captain,yes,character,256x384,/assets/adventures/pirate/characters/captain.png,no,,assets/captain.jpg (USABLE_TEMP),candidate available (needs approval)
 character.pip,yes,character,256x256,/assets/adventures/pirate/characters/pip.png,no,,assets/pip_parrot.jpg (USABLE_TEMP_AFTER_CLEANUP),candidate available (needs approval)
 ship.starter,yes,ship,320x240,/assets/adventures/pirate/ships/ship-starter.svg,yes,item:ship-starter; crew-camp ship scene,assets/ships/starter_ship_256.png (USABLE_TEMP),candidate available (needs approval)
-item.supply-crate,yes,collectible,96x96,/assets/adventures/pirate/collectibles/supply-crate.svg,yes,item:supply-crate,,no art candidate
-item.compass-feather,yes,collectible,96x96,/assets/adventures/pirate/collectibles/compass-feather.svg,yes,item:compass-feather,,no art candidate
+item.supply-crate,yes,collectible,96x96,/assets/adventures/pirate/collectibles/supply-crate.png,no,item:supply-crate,,no art candidate
+item.compass-feather,yes,collectible,96x96,/assets/adventures/pirate/collectibles/compass-feather.png,no,item:compass-feather,,no art candidate
 scene.shipwreck-cove,yes,scene,1600x900,/assets/adventures/pirate/scenes/shipwreck-cove.webp,no,chapter:shipwreck-cove,,production art shipped 2026-12-27 (3200x1800 WebP; delegated approval)
-item.salvage-plank,yes,collectible,96x96,/assets/adventures/pirate/collectibles/salvage-plank.svg,yes,item:salvage-plank,,no art candidate
-item.rope-coil,yes,collectible,96x96,/assets/adventures/pirate/collectibles/rope-coil.svg,yes,item:rope-coil,,no art candidate
-item.chart-piece,yes,collectible,96x96,/assets/adventures/pirate/collectibles/chart-piece.svg,yes,item:chart-piece,,no art candidate
-item.kraken-tooth,yes,collectible,96x96,/assets/adventures/pirate/collectibles/kraken-tooth.svg,yes,item:kraken-tooth,,no art candidate
-item.jade-idol,yes,collectible,96x96,/assets/adventures/pirate/collectibles/jade-idol.svg,yes,item:jade-idol,,no art candidate
-item.stone-mask,yes,collectible,96x96,/assets/adventures/pirate/collectibles/stone-mask.svg,yes,item:stone-mask,,no art candidate
-item.sun-key,yes,collectible,96x96,/assets/adventures/pirate/collectibles/sun-key.svg,yes,item:sun-key,,no art candidate
-item.blackbeards-treasure,yes,collectible,96x96,/assets/adventures/pirate/collectibles/blackbeards-treasure.svg,yes,item:blackbeards-treasure,,no art candidate
-cosmetic.blackbeards-flag,yes,icon,96x96,/assets/adventures/pirate/cosmetics/blackbeards-flag.svg,yes,item:cosmetic-blackbeards-flag,,no art candidate
-item.map-fragment,yes,collectible,96x96,/assets/adventures/pirate/collectibles/map-fragment.svg,yes,item:map-fragment,,no art candidate
-item.cove-pearl,yes,collectible,96x96,/assets/adventures/pirate/collectibles/cove-pearl.svg,yes,item:cove-pearl,,no art candidate
-item.gold-doubloon,yes,collectible,96x96,/assets/adventures/pirate/collectibles/gold-doubloon.svg,yes,item:gold-doubloon,,no art candidate
-upgrade.patched-sail,yes,icon,96x96,/assets/adventures/pirate/cosmetics/patched-sail.svg,yes,item:upgrade-patched-sail,,no art candidate
-upgrade.parrot-perch,yes,icon,96x96,/assets/adventures/pirate/cosmetics/parrot-perch.svg,yes,item:upgrade-parrot-perch,,no art candidate
-upgrade.brass-cannon,yes,icon,96x96,/assets/adventures/pirate/cosmetics/brass-cannon.svg,yes,item:upgrade-brass-cannon,,no art candidate
-cosmetic.captain-hat,yes,icon,96x96,/assets/adventures/pirate/cosmetics/captain-hat.svg,yes,item:cosmetic-captain-hat,,no art candidate
+item.salvage-plank,yes,collectible,96x96,/assets/adventures/pirate/collectibles/salvage-plank.png,no,item:salvage-plank,,no art candidate
+item.rope-coil,yes,collectible,96x96,/assets/adventures/pirate/collectibles/rope-coil.png,no,item:rope-coil,,no art candidate
+item.chart-piece,yes,collectible,96x96,/assets/adventures/pirate/collectibles/chart-piece.png,no,item:chart-piece,,no art candidate
+item.kraken-tooth,yes,collectible,96x96,/assets/adventures/pirate/collectibles/kraken-tooth.png,no,item:kraken-tooth,,no art candidate
+item.jade-idol,yes,collectible,96x96,/assets/adventures/pirate/collectibles/jade-idol.png,no,item:jade-idol,,no art candidate
+item.stone-mask,yes,collectible,96x96,/assets/adventures/pirate/collectibles/stone-mask.png,no,item:stone-mask,,no art candidate
+item.sun-key,yes,collectible,96x96,/assets/adventures/pirate/collectibles/sun-key.png,no,item:sun-key,,no art candidate
+item.blackbeards-treasure,yes,collectible,96x96,/assets/adventures/pirate/collectibles/blackbeards-treasure.png,no,item:blackbeards-treasure,,no art candidate
+cosmetic.blackbeards-flag,yes,icon,96x96,/assets/adventures/pirate/cosmetics/blackbeards-flag.png,no,item:cosmetic-blackbeards-flag,,no art candidate
+item.map-fragment,yes,collectible,96x96,/assets/adventures/pirate/collectibles/map-fragment.png,no,item:map-fragment,,no art candidate
+item.cove-pearl,yes,collectible,96x96,/assets/adventures/pirate/collectibles/cove-pearl.png,no,item:cove-pearl,,no art candidate
+item.gold-doubloon,yes,collectible,96x96,/assets/adventures/pirate/collectibles/gold-doubloon.png,no,item:gold-doubloon,,no art candidate
+upgrade.patched-sail,yes,icon,96x96,/assets/adventures/pirate/cosmetics/patched-sail.png,no,item:upgrade-patched-sail,,no art candidate
+upgrade.parrot-perch,yes,icon,96x96,/assets/adventures/pirate/cosmetics/parrot-perch.png,no,item:upgrade-parrot-perch,,no art candidate
+upgrade.brass-cannon,yes,icon,96x96,/assets/adventures/pirate/cosmetics/brass-cannon.png,no,item:upgrade-brass-cannon,,no art candidate
+cosmetic.captain-hat,yes,icon,96x96,/assets/adventures/pirate/cosmetics/captain-hat.png,no,item:cosmetic-captain-hat,,no art candidate
 ui.marker,yes,marker,64x64,/assets/adventures/pirate/ui/marker.svg,yes,,,no art candidate
 achievement.able-seaman,"NO (referenced in code, no entry)",,,,,achievement:pirate.ten-chores,,no art candidate
 achievement.anchors-aweigh,"NO (referenced in code, no entry)",,,,,achievement:pirate.set-sail,,no art candidate
