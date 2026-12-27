@@ -133,6 +133,16 @@ describe("pirate theme data", () => {
     }
   });
 
+  const LOCATION_KEYS = [
+    "crew-camp",
+    "dock",
+    "hidden-cove",
+    "lighthouse",
+    "quest-board",
+    "supply-shop",
+  ] as const;
+  const EXPRESSIONS = ["joyful", "thinking", "surprised"] as const;
+
   const SHIP_TIERS = ["starter", "explorer", "voyager", "captain", "legendary"] as const;
 
   it("asset manifest validates and flags placeholders", () => {
@@ -142,13 +152,16 @@ describe("pirate theme data", () => {
       "character.captain",
       "character.pip",
       "character.child-avatar-base",
+      "scene.home-port",
+      ...LOCATION_KEYS.map((k) => `location.${k}`),
+      ...EXPRESSIONS.flatMap((e) => [`character.captain.${e}`, `character.pip.${e}`]),
       ...SHIP_TIERS.map((t) => `ship.${t}`),
       ...pirateAdventure.chapters.map((c) => `island.${c.key}`),
     ]);
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(15);
+    expect(productionIds.size).toBe(28);
   });
 
   describe("production art", () => {
@@ -165,6 +178,64 @@ describe("pirate theme data", () => {
         colorType: file.readUInt8(25),
       };
     }
+
+    /** Pixel size from a WebP header (VP8, VP8L or VP8X); node:fs only. */
+    function readWebpSize(publicPath: string) {
+      const file = readFileSync(path.join(process.cwd(), "public", publicPath));
+      expect(file.subarray(0, 4).toString("ascii"), publicPath).toBe("RIFF");
+      expect(file.subarray(8, 12).toString("ascii"), publicPath).toBe("WEBP");
+      const chunk = file.subarray(12, 16).toString("ascii");
+      if (chunk === "VP8X") {
+        return { width: file.readUIntLE(24, 3) + 1, height: file.readUIntLE(27, 3) + 1 };
+      }
+      if (chunk === "VP8L") {
+        expect(file.readUInt8(20), publicPath).toBe(0x2f);
+        const bits = file.readUInt32LE(21);
+        return { width: (bits & 0x3fff) + 1, height: ((bits >>> 14) & 0x3fff) + 1 };
+      }
+      expect(chunk, publicPath).toBe("VP8 ");
+      expect(file.subarray(23, 26).toString("hex"), publicPath).toBe("9d012a");
+      return { width: file.readUInt16LE(26) & 0x3fff, height: file.readUInt16LE(28) & 0x3fff };
+    }
+
+    it("has a 3200x1800 WebP Home Port scene displayed at 1600x900", () => {
+      const asset = pirateAssetManifest.assets.find((a) => a.id === "scene.home-port");
+      expect(asset?.type).toBe("scene");
+      expect(asset?.path).toBe("/assets/adventures/pirate/scenes/home-port.webp");
+      expect([asset?.width, asset?.height]).toEqual([1600, 900]);
+      expect(readWebpSize(asset?.path ?? "")).toEqual({ width: 3200, height: 1800 });
+    });
+
+    it("has a 1760x1176 WebP illustration for each of the six locations", () => {
+      for (const key of LOCATION_KEYS) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === `location.${key}`);
+        expect(asset, key).toBeDefined();
+        expect(asset?.type, key).toBe("scene");
+        expect(asset?.path, key).toBe(`/assets/adventures/pirate/locations/${key}.webp`);
+        expect([asset?.width, asset?.height], key).toEqual([880, 588]);
+        expect(readWebpSize(asset?.path ?? ""), key).toEqual({ width: 1760, height: 1176 });
+      }
+    });
+
+    it("has transparent 2x PNG expressions for the captain and Pip", () => {
+      const sizes = { captain: [512, 768], pip: [512, 512] } as const;
+      for (const who of ["captain", "pip"] as const) {
+        for (const expression of EXPRESSIONS) {
+          const id = `character.${who}.${expression}`;
+          const asset = pirateAssetManifest.assets.find((a) => a.id === id);
+          expect(asset?.type, id).toBe("character");
+          expect(asset?.path, id).toBe(
+            `/assets/adventures/pirate/characters/${who}-${expression}.png`,
+          );
+          expect([asset?.width, asset?.height], id).toEqual([sizes[who][0] / 2, sizes[who][1] / 2]);
+          expect(readPngHeader(asset?.path ?? ""), id).toEqual({
+            width: sizes[who][0],
+            height: sizes[who][1],
+            colorType: COLOR_TYPE_RGBA,
+          });
+        }
+      }
+    });
 
     it("has a transparent 1024x1024 island for every chapter", () => {
       for (const chapter of pirateAdventure.chapters) {

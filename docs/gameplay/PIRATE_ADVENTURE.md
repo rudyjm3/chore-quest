@@ -162,12 +162,12 @@ Locations: Quest Board, Dig Site (stage 1, needs 5 map fragments held), Chest Ca
 ## Art direction (reference)
 
 Polished colourful 2.5D/3D-cartoon illustration, tropical pirate environments, wooden/parchment UI, big
-readable markers, friendly characters, clear distinction between playable locations and decoration. The approved direction, production palette, camera and export rules are in [`../../design/PRODUCTION_VISUAL_STYLE_GUIDE.md`](../../design/PRODUCTION_VISUAL_STYLE_GUIDE.md). All current manifest assets remain flat-colour placeholders flagged `placeholder: true`.
+readable markers, friendly characters, clear distinction between playable locations and decoration. The approved direction, production palette, camera and export rules are in [`../../design/PRODUCTION_VISUAL_STYLE_GUIDE.md`](../../design/PRODUCTION_VISUAL_STYLE_GUIDE.md). The world map, island markers, ships, characters (with Captain/Pip expressions), the Home Port scene and the six location illustrations are production art; the remaining scenes and items are flat-colour placeholders flagged `placeholder: true`.
 
 ## Home Port scene: design note and status
 
 Phase 4 delivered the supply shop and the treasure chest, and the Home Port slice built the rest (all at `/child/port`, reachable from "More"):
-quest board ✅, crew camp ✅ (ADR 0013), lighthouse ✅, Pip dialogue ✅ and hidden cove ✅ (ADR 0014), with placeholder art through the manifest.
+quest board ✅, crew camp ✅ (ADR 0013), lighthouse ✅, Pip dialogue ✅ and hidden cove ✅ (ADR 0014), with production art for the Home Port scene (hub banner) and each location (card thumbnail and page header) through the manifest; Pip's portrait on the hub follows the dialogue situation (greeting joyful, quest-complete surprised, low-supplies thinking). The `dock` illustration has no page yet.
 Differences from the original note: the lighthouse allows one look per household-local day (`state.lighthouse.lastLookDate`, ADR 0017: the hint appears after the look); the quest board opens a detail dialog per quest (ADR 0018) and the crew camp shows a ship scene that draws the child's highest owned ship tier (production art for all five tiers, one shared set of slot anchors);
 the cove requires a `map-fragment` and rewards the `cove-pearl` collectible; Pip's line rotates by household-local date and appears on the hub.
 

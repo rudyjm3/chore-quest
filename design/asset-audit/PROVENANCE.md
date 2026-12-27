@@ -95,3 +95,11 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 - **Owner statement:** the owner approved the three characters on 2026-12-27.
 - **Not asserted:** the legal and commercial review (generation service terms, output ownership, trademark, likeness) remains open; this entry does not claim it is complete or cleared.
 - **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.
+
+## 2026-12-27 — Production Home Port scene, locations and Captain/Pip expressions
+
+- **Generation:** generated with OpenAI `gpt-image-2-high` on 2026-12-27 from owner-selected Home Port v4 sources plus `design/reference/parrot-island-approved-reference.png` for style. This covers the Home Port scene, the six location illustrations (crew camp, dock, hidden cove, lighthouse, quest board, supply shop) and the joyful/thinking/surprised expressions of the Captain and Pip.
+- **Processing:** the scene is a 1.9x Lanczos upscale of a 1672×941 model output, shipped as a 3200×1800 WebP; the locations are a 1.15x upscale, shipped as 1760×1176 WebP; the expressions are shipped as RGBA PNGs. No hand-painted additions are recorded here.
+- **Owner statement:** the owner approved these assets on 2026-12-27 (see `design/ASSET_DECISIONS.md`).
+- **Not asserted:** the legal and commercial review (generation service terms, output ownership, trademark, likeness) remains open; this entry does not claim it is complete or cleared.
+- **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.
