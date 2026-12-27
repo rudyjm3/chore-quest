@@ -116,6 +116,9 @@ test.describe("phase 5: Shipwreck Cove", () => {
         await expect(link).toBeVisible();
         expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
       }
+      // The player's ship rests in the cove, and the island's progress is shown beside the scene.
+      await expect(page.getByTestId("docked-ship")).toBeVisible();
+      await expect(page.getByTestId("island-progress")).toContainText("Main quests");
       await page.getByRole("link", { name: /The Wreck/ }).click();
       await expect(page.getByRole("heading", { name: "The Wreck", exact: true })).toBeVisible();
       await expect(page.getByTestId("puzzle-gated")).toContainText("4 × Salvage Plank");
