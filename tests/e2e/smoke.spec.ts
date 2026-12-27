@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { DEMO_PARENT, PARENT_STORAGE_STATE, signInAsParent } from "./fixtures";
 import { clearChildSignInRateLimits } from "./rate-limits";
+import { clickChildNav } from "./nav";
 
 /** Child devices start with no cookies, even inside describes that reuse the parent session. */
 const ANONYMOUS = { storageState: { cookies: [], origins: [] } };
@@ -287,13 +288,12 @@ test.describe("child flow", () => {
     await expect(child.getByTestId("child-nav")).toBeVisible();
     await expect(child.getByTestId("today-chores")).toBeVisible();
 
-    await child.getByRole("button", { name: "More" }).click();
-    await child.getByRole("link", { name: /History/ }).click();
+    await clickChildNav(child, "History");
     await expect(child).toHaveURL(/\/child\/history$/);
     await expect(child.getByRole("heading", { name: "My history" })).toBeVisible();
-    await child.getByRole("link", { name: /Today/ }).click();
+    await clickChildNav(child, "Quests");
 
-    await child.getByRole("link", { name: /Adventure/ }).click();
+    await clickChildNav(child, "Map");
     await expect(child).toHaveURL(/\/child\/adventure$/);
     await expect(child.getByTestId("adventure-map")).toBeVisible();
     const markers = child.getByTestId("map-marker");

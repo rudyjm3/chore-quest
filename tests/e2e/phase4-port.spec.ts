@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { PARENT_STORAGE_STATE, signInAsChild } from "./fixtures";
+import { openChildMore } from "./nav";
 
 const ANONYMOUS = { storageState: { cookies: [], origins: [] } };
 
@@ -42,8 +43,8 @@ test.describe("phase 4: Home Port quest board and crew camp", () => {
     if ((await start.count()) > 0) await start.first().click();
 
     // Quest board
-    await child.getByRole("button", { name: "More" }).click();
-    await child.locator('a[href="/child/port"]').click();
+    await openChildMore(child);
+    await child.locator('a[href="/child/port"]:visible').click();
     await child.getByRole("link", { name: /Quest board/ }).click();
     await expect(child.getByRole("heading", { name: "Quest board", exact: true })).toBeVisible();
     const cards = child.getByTestId("quest-card");

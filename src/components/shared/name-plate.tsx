@@ -13,6 +13,8 @@ export function NamePlate({
   asset,
   panel,
   textClassName,
+  fontCqw = 9,
+  priority = false,
   children,
   className,
 }: {
@@ -21,6 +23,10 @@ export function NamePlate({
   panel: { left: string; right: string; top: string; bottom: string };
   /** Text colour and any other type styling for the panel (supplied by the theme). */
   textClassName?: string;
+  /** Text size as a percentage of the plate width (container-query units). */
+  fontCqw?: number;
+  /** Load the art eagerly (above-the-fold plates such as the logo). */
+  priority?: boolean;
   children: ReactNode;
   className?: string;
 }) {
@@ -45,6 +51,7 @@ export function NamePlate({
         src={asset.path}
         alt=""
         fill
+        priority={priority}
         sizes="(max-width: 448px) 100vw, 448px"
         className="object-contain"
         aria-hidden
@@ -54,7 +61,7 @@ export function NamePlate({
           "absolute flex items-center justify-center overflow-hidden px-[2%] text-center leading-none font-black",
           textClassName,
         )}
-        style={{ ...panel, fontSize: "9cqw" }}
+        style={{ ...panel, fontSize: `${fontCqw}cqw` }}
       >
         <span className="truncate">{children}</span>
       </p>

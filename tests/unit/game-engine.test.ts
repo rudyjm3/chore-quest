@@ -14,7 +14,8 @@ import {
 } from "@/game/engine";
 import { getPuzzleVerifier } from "@/game/puzzles";
 import { adventureDefinitionSchema, assetManifestSchema, SOUND_KINDS } from "@/game/schemas";
-import { getSoundSources } from "@/game/themes";
+import { CHILD_LINKS } from "@/components/layout/child-links";
+import { getSoundSources, getThemeBranding } from "@/game/themes";
 import {
   pirateAchievements,
   pirateAdventure,
@@ -156,6 +157,15 @@ describe("pirate theme data", () => {
     "whispering-jungle",
     "treasure-island",
   ] as const;
+  /** Logo sign, one menu icon per child-area link, state badges and stars (the map HUD). */
+  const HUD_ART_IDS: string[] = [
+    "ui.logo",
+    ...CHILD_LINKS.map((l) => `ui.menu.${l.key}`),
+    ...["completed", "current", "locked", "side-mission"].map((s) => `ui.status.${s}`),
+    "ui.star.full",
+    "ui.star.empty",
+  ];
+
   const PUZZLE_ART_IDS: string[] = (() => {
     const ids: string[] = [];
     for (const chapter of pirateAdventure.chapters) {
@@ -232,11 +242,12 @@ describe("pirate theme data", () => {
       ...pirateAdventure.chapters.map((c) => `island.${c.key}`),
       ...PUZZLE_ART_IDS,
       "ui.marker",
+      ...HUD_ART_IDS,
     ]);
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(130);
+    expect(productionIds.size).toBe(130 + HUD_ART_IDS.length);
   });
 
   describe("production art", () => {
@@ -393,6 +404,31 @@ describe("pirate theme data", () => {
           colorType: COLOR_TYPE_RGBA,
         });
       }
+    });
+
+    it("has 128x128 RGBA art for every menu link, status badge and star, and the logo sign", () => {
+      for (const id of HUD_ART_IDS.filter((i) => i !== "ui.logo")) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === id);
+        expect(asset, id).toBeDefined();
+        expect(readPngHeader(asset?.path ?? ""), id).toEqual({
+          width: 128,
+          height: 128,
+          colorType: COLOR_TYPE_RGBA,
+        });
+      }
+      const logo = pirateAssetManifest.assets.find((a) => a.id === "ui.logo");
+      expect(readPngHeader(logo?.path ?? "")).toEqual({
+        width: 880,
+        height: 750,
+        colorType: COLOR_TYPE_RGBA,
+      });
+    });
+
+    it("names the quest pack under the logo and finds its logo art", () => {
+      const branding = getThemeBranding("pirate");
+      expect(branding?.packName).toBe("Pirate Crew");
+      expect(branding?.logo?.id).toBe("ui.logo");
+      expect(getThemeBranding("no-such-theme")).toBeNull();
     });
 
     it("has a transparent map marker medallion and no placeholder art left", () => {

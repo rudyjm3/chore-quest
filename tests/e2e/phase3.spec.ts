@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { PARENT_STORAGE_STATE, signInAsChild } from "./fixtures";
+import { clickChildNav } from "./nav";
 
 const ANONYMOUS = { storageState: { cookies: [], origins: [] } };
 
@@ -67,8 +68,7 @@ test.describe("phase 3: goals, rewards, notifications, audit", () => {
     const ctx = await browser.newContext(ANONYMOUS);
     const child = await ctx.newPage();
     await signInAsChild(page, child, "Ava", "1234");
-    await child.getByRole("button", { name: "More" }).click();
-    await child.getByRole("link", { name: "Reward shop" }).click();
+    await clickChildNav(child, "Rewards");
     const item = child.getByTestId("reward-shop").locator("> div", { hasText: name });
     await expect(item).toContainText("1 left");
     await item.getByRole("button", { name: "I want this!" }).click();
@@ -157,8 +157,7 @@ test.describe("phase 3: child pages", () => {
     const child = await ctx.newPage();
     await signInAsChild(page, child, "Max", "5678");
 
-    await child.getByRole("button", { name: "More" }).click();
-    await child.getByRole("link", { name: /Badges/ }).click();
+    await clickChildNav(child, "Badges");
     await expect(child).toHaveURL(/\/child\/achievements$/);
     const gallery = child.getByTestId("achievement-gallery");
     await expect(gallery).toBeVisible();

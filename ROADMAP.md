@@ -91,3 +91,5 @@ Depends on: Phases 2–5.
 - ⬜ Mobile performance budget; PWA manifest + offline shell
 - ⬜ Privacy/COPPA legal review, data retention + deletion flows, parental consent copy
 - ⬜ Pilot with a small group of families; bug fixes; Vercel + Supabase production setup
+
+- 2026-12-27: map HUD pass from the concept boards: logo sign with the quest pack's name, side menu on large screens (bottom bar on small ones), island name plates with stars and small state badges, and an island-progress card. Next: the island page (location markers, the docked ship, island progress).

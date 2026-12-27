@@ -4,7 +4,9 @@ import { ResourceCounter } from "@/components/shared/resource-counter";
 import { StartAdventureButton } from "@/features/adventures/components/adventure-actions";
 import { ART_FRAMES } from "@/features/adventures/art-frames";
 import { AdventureMap } from "@/features/adventures/components/adventure-map";
-import { getItemAsset } from "@/game/themes";
+import { IslandProgressCard } from "@/features/adventures/components/island-progress-card";
+import { islandProgress, islandStars } from "@/features/adventures/progress";
+import { adventureThemes, getAsset, getItemAsset } from "@/game/themes";
 import { prisma } from "@/lib/db/prisma";
 import { requireChildContext } from "@/server/policies/context";
 import { getAdventureState } from "@/server/services/adventure.service";
@@ -18,6 +20,19 @@ export default async function AdventurePage() {
   const currentKey = state.chapters
     .filter((c) => c.status === "UNLOCKED" || c.status === "IN_PROGRESS")
     .at(-1)?.key;
+
+  const focus = state.chapters.find((c) => c.key === currentKey) ?? state.chapters.at(-1);
+  const focusProgress = focus ? islandProgress(focus.quests) : { done: 0, total: 0 };
+  // The most map pieces any island's unlock asks for, read from the theme's own definition.
+  const piecesNeeded =
+    Math.max(
+      0,
+      ...(adventureThemes[state.adventure.themeKey]?.definition.chapters.flatMap((c) =>
+        c.config.unlock.requires.flatMap((r) =>
+          r.type === "ITEM" && r.itemKey === "map-fragment" ? [r.quantity] : [],
+        ),
+      ) ?? []),
+    ) || null;
 
   return (
     <div className="space-y-4">
@@ -74,17 +89,32 @@ export default async function AdventurePage() {
           <StartAdventureButton adventureKey={ADVENTURE_KEY} />
         </div>
       ) : null}
-      <AdventureMap
-        themeKey={state.adventure.themeKey}
-        chapters={state.chapters.map((c) => ({
-          key: c.key,
-          title: c.title,
-          status: c.status,
-          definitionStatus: c.definitionStatus,
-          mapMarker: c.mapMarker,
-          isCurrent: c.key === currentKey,
-        }))}
-      />
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <AdventureMap
+          themeKey={state.adventure.themeKey}
+          chapters={state.chapters.map((c) => ({
+            key: c.key,
+            title: c.title,
+            status: c.status,
+            definitionStatus: c.definitionStatus,
+            mapMarker: c.mapMarker,
+            isCurrent: c.key === currentKey,
+            stars: islandStars(islandProgress(c.quests), c.status),
+          }))}
+        />
+        {focus ? (
+          <IslandProgressCard
+            islandName={focus.title}
+            done={focusProgress.done}
+            total={focusProgress.total}
+            coins={focus.rewards.coins}
+            xp={focus.rewards.xp}
+            pieces={state.inventory["map-fragment"] ?? 0}
+            piecesNeeded={piecesNeeded}
+            icon={getAsset(state.adventure.themeKey, "ui.menu.map")}
+          />
+        ) : null}
+      </div>
       <ol className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" data-testid="chapter-list">
         {state.chapters.map((c) => (
           <li

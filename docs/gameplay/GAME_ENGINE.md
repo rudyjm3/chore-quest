@@ -160,3 +160,7 @@ Optional, theme-owned art for puzzle choices is resolved from the manifest by id
 ### Sound ids
 
 A theme manifest may list `sounds`: `{ id: "sound.<kind>", sources: [{ path, mime }], ... }` with kind one of `tap`, `solved`, `oops`, `claim`, `purchase`, `fanfare` (`SOUND_KINDS`). Sources are listed best format first (`audio/ogg`, then `audio/mpeg`). The UI registers them with `SoundBank` and plays them only when the child's sound toggle is on; a kind with no entry stays silent (or uses the built-in chime for `solved`/`oops`). `sounds` defaults to an empty list, so themes without audio need no change.
+
+### Pack branding
+
+The product is "Chore Quests"; each theme (quest pack) names itself under the logo. A theme supplies `branding` (`src/game/themes/<theme>/branding.ts`): `packName` (drawn on the blank ribbon of the logo sign) and `logoAssetId` (a manifest id, `ui.logo` for the pirate pack). `getThemeBranding(themeKey)` returns the name and the resolved logo asset, or null. The ribbon's position in the art is a theme frame (`ART_FRAMES.<theme>.logo`), not a shared-component constant. Menu icons are manifest ids `ui.menu.<link key>` (one per child-area link), badges are `ui.status.<state>`, and stars are `ui.star.full` / `ui.star.empty`.

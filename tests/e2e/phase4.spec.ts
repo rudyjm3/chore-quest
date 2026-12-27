@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { PARENT_STORAGE_STATE, signInAsChild } from "./fixtures";
+import { clickChildNav } from "./nav";
 
 const ANONYMOUS = { storageState: { cookies: [], origins: [] } };
 
@@ -30,7 +31,7 @@ test.describe("phase 4: supply shop and treasure chest", () => {
     const child = await ctx.newPage();
     await signInAsChild(page, child, "Max", "5678");
 
-    await child.getByRole("link", { name: "Supplies" }).click();
+    await clickChildNav(child, "Ship");
     await expect(child.getByRole("heading", { name: "Supply shop" })).toBeVisible();
     const shop = child.getByTestId("supply-shop");
     // Locked and unaffordable states are explained in words.
@@ -48,8 +49,7 @@ test.describe("phase 4: supply shop and treasure chest", () => {
       );
       await expect(shop.locator("li", { hasText: name })).toContainText("You already have this!");
 
-      await child.getByRole("button", { name: "More" }).click();
-      await child.getByRole("link", { name: "Treasure chest" }).click();
+      await clickChildNav(child, "Inventory");
       await expect(child.getByRole("heading", { name: "Treasure chest" })).toBeVisible();
       await expect(child.locator("main")).toContainText(name);
     }
