@@ -356,3 +356,33 @@ Built at the owner's request (2026-12-27) under the standing delegation; not ind
 | `audio/tap.mp3`      | `51f7757448df9504753eb200bde496a752f814922e666dc4bfb87f285969619e` |
 | `audio/tap.ogg`      | `30f24aa3d18c9e4faef683c55661dc04fc59a399e6814d1c0a23b7203d88fd55` |
 | `ui/marker.png`      | `0fa3e4181e8a9d2fe790c1fe477cf71ea8b96a3708ecfeef00c63e7d99af2e08` |
+
+## Decision record — 2026-12-27: map HUD art from the owner's concept boards (delegated approval)
+
+Built from the owner's two gameplay/island concept boards and the Pirate Crew screens (provided in chat, 2026-12-27). Approved by the assistant under the standing delegation; not individually reviewed by the owner, who can reject it after merge. Commercial-terms review is NOT cleared.
+
+- **Logo sign (`ui.logo`):** the "CHORE QUESTS" wooden sign with the pirate hat, redrawn in the concept's style, with a **blank ribbon**. The app draws the quest pack's name on the ribbon (`Pirate Crew` for this pack), so a future pack (for example Space) supplies its own sign and name. Text baked into the art is the product name only (brand art); spelling was checked by eye.
+- **Name:** the concept boards and the owner's message say "Chore Quests" (plural); the in-app logo, header and menu use it. Page titles, the web manifest and the brand wordmark in `public/brand` still say "Chore Quest" until the owner confirms the plural everywhere.
+- **Menu icons (`ui.menu.*`, 10):** round wood-and-gold medallions: home port, map, quests, goals, crew, ship, inventory, rewards, badges, history. One per child-area link; a unit test derives the list from the nav links, so a new link needs art.
+- **Status badges (`ui.status.*`) and stars (`ui.star.full|empty`):** completed check, current pin, locked padlock, side-mission scroll, gold and empty stars. The app picks the badge from data; the stars are counted by `islandStars` (a third of the main quests per star, the third only when the island is completed).
+- Cut out from white-background sheets (PIL + scipy), 128x128 RGBA, shown at 64x64 or less. The logo is 880x750.
+
+| File                         | SHA-256                                                            |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `ui/logo.png`                | `56c0fdd9ff0fff3e4f34e14b1e10271b6d413974f4f34880bff5f507fd396872` |
+| `ui/menu-badges.png`         | `50cc05766f388baee2339c727ca8024539728a5b0c2e08a5f663484ccfea5f98` |
+| `ui/menu-crew.png`           | `db893df4d81d97bf5d8fbab6e03a17004b1dcbefe5c5f2617f9d88037e6fe712` |
+| `ui/menu-goals.png`          | `8d925f65e86293cc2615a7b923a985576b728a696b378763203bd75752f1a582` |
+| `ui/menu-history.png`        | `078cd396e7e831b7af2f1d4cbf0160884ac9b2a3ea0b2eca2ae4cf4aa000bff4` |
+| `ui/menu-home-port.png`      | `6b9014432bf56a3535c36a45a0fd765daeef4e01ffb34693aba80e32bfe967b0` |
+| `ui/menu-inventory.png`      | `68852b0b2775786719f0d9123a8effbbd099b87dfeec47650373b957a26f5403` |
+| `ui/menu-map.png`            | `c1282ac7265d500ee48d66f52ecd430255dadaf3d460d9648f722096ff30240e` |
+| `ui/menu-quests.png`         | `9def3c8512bb501173d08c01614431968ff06b8e9efbab87dd83505da482eac8` |
+| `ui/menu-rewards.png`        | `63b33fc587bfb934dcff46901fbec0347cb1d1e2e9f5d79f86d997b826d8a4c9` |
+| `ui/menu-ship.png`           | `7af86a27b586e0febfebbdfabe3c04c252bb8113b5406ed96555656f2da0d6d6` |
+| `ui/status-completed.png`    | `87076fc403bd6ed56680d374e9245e6fe7571cb935d40c7fb31009b9d5148d6a` |
+| `ui/status-current.png`      | `2f58d2de7e9ae0e97f440aefd1d842b4b1adf9770c41fa1602998ba48b2fa2f4` |
+| `ui/status-locked.png`       | `d8fa08f38648f29a18cacd8b8642c49b72b92bdd5afaa57dbc2154cc824d54cb` |
+| `ui/status-side-mission.png` | `7458aea16ca9131305a52ec52ab82a32a39187d5f88791e56f906f8dc3211cde` |
+| `ui/star-full.png`           | `d2bc12a83dac316a941346be19007a0aa66a9b85328d206e34b6ce13b52e7143` |
+| `ui/star-empty.png`          | `d6a16558f68b763dfeb81332d11da23dc5790be87dc442f9669f129aaf0ab355` |

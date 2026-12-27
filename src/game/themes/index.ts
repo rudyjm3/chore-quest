@@ -12,6 +12,7 @@ import type {
 import {
   pirateAdventure,
   pirateAssetManifest,
+  pirateBranding,
   pirateCrewCampScene,
   pipDialogue,
   pipExpressionAssetId,
@@ -40,6 +41,19 @@ export function getItemAsset(
 ): AssetEntry | null {
   if (!themeKey || !iconKey) return null;
   return getAssetManifest(themeKey)?.assets.find((a) => a.id === iconKey) ?? null;
+}
+
+/** Pack name (the logo subtitle) and logo art per theme; null when the theme has neither. */
+const branding: Record<string, { packName: string; logoAssetId: string }> = {
+  pirate: pirateBranding,
+};
+
+export function getThemeBranding(
+  themeKey: string,
+): { packName: string; logo: AssetEntry | null } | null {
+  const entry = branding[themeKey];
+  if (!entry) return null;
+  return { packName: entry.packName, logo: getAsset(themeKey, entry.logoAssetId) };
 }
 
 /** Authored NPC dialogue per theme, keyed by `npcKey`. */

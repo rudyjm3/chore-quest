@@ -4,7 +4,10 @@ import { ChildShell } from "@/components/layout/child-shell";
 import { Button } from "@/components/ui/button";
 import { childSignOutAction } from "@/features/adventures/actions";
 import { SoundBank } from "@/features/adventures/components/sound-bank";
-import { getSoundSources } from "@/game/themes";
+import { ART_FRAMES } from "@/features/adventures/art-frames";
+import { getAsset, getSoundSources, getThemeBranding } from "@/game/themes";
+import { CHILD_LINKS } from "@/components/layout/child-links";
+import { BrandLockup } from "@/components/shared/brand-lockup";
 import { prisma } from "@/lib/db/prisma";
 import { getChildContext } from "@/server/policies/context";
 import { countUnread } from "@/server/services/notification.service";
@@ -18,8 +21,28 @@ export default async function ChildLayout({ children }: LayoutProps<"/child">) {
     getWallets(prisma, ctx.childId),
     countUnread(prisma, ctx),
   ]);
+  // The only theme today is the pirate one; the child area will read the active quest pack here.
+  const themeKey = "pirate";
+  const branding = getThemeBranding(themeKey);
+  const productName = "Chore Quests";
+  const packName = branding?.packName ?? "";
+  const menuIcons = Object.fromEntries(
+    CHILD_LINKS.map((l) => [l.key, getAsset(themeKey, `ui.menu.${l.key}`)]),
+  );
   return (
     <ChildShell
+      productName={productName}
+      packName={packName}
+      menuIcons={menuIcons}
+      brand={
+        <BrandLockup
+          productName={productName}
+          packName={packName}
+          logo={branding?.logo ?? null}
+          panel={ART_FRAMES.pirate.logo.panel}
+          textClassName={ART_FRAMES.pirate.logo.text}
+        />
+      }
       childName={ctx.childName}
       wallets={wallets}
       unreadCount={unreadCount}

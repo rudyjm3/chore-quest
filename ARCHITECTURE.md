@@ -260,3 +260,5 @@ More: [docs/gameplay/GAME_ENGINE.md](docs/gameplay/GAME_ENGINE.md),
 
 See `docs/architecture/adr/`. Phase 3 added 0009 (in-app notifications) and 0010 (reward reservation on request).
 Phase 6 added 0023 (production email delivery) and 0024 (database-backed rate limits and puzzle backoff).
+
+The child shell is one layout: a bottom bar with a "More" menu on small screens, and the same links (`CHILD_LINKS`) as a left-hand menu with the logo on large ones. The logo, pack name and menu icons come from the theme (`getThemeBranding`, `ui.menu.*`) and are passed in by the child layout; shared components (`BrandLockup`, `NamePlate`, `MapMarker`) stay theme-neutral.
