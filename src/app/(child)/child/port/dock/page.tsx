@@ -5,7 +5,7 @@ import { ItemArt } from "@/components/shared/item-art";
 import { NamePlate } from "@/components/shared/name-plate";
 import { ThemeArt } from "@/components/shared/theme-art";
 import { RarityBadge } from "@/components/shared/rarity-badge";
-import { SpriteStrip } from "@/components/shared/sprite-strip";
+import { ShipSprite } from "@/components/shared/ship-sprite";
 import { Button } from "@/components/ui/button";
 import { ART_FRAMES } from "@/features/adventures/art-frames";
 import { getAsset, getItemAsset } from "@/game/themes";
@@ -71,17 +71,7 @@ export default async function DockPage() {
             </div>
             {/* The ship floats on open water and sways at its mooring. */}
             <span className="animate-sway absolute top-[30%] left-[43%] block aspect-4/3 w-[52%] origin-bottom">
-              {sailing?.animation?.kind === "sprite" ? (
-                <SpriteStrip asset={sailing} className="size-full" />
-              ) : (
-                <Image
-                  src={ship.path}
-                  alt=""
-                  width={ship.width}
-                  height={ship.height}
-                  className="size-full object-contain"
-                />
-              )}
+              <ShipSprite ship={ship} sailing={sailing} />
             </span>
             <span className="sr-only">{ship.alt}</span>
             {/* The child stands on the planks, facing the ship. */}

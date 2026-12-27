@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { activeChildLink } from "@/components/layout/child-links";
-import { islandProgress, islandStars } from "@/features/adventures/progress";
+import { islandProgress, islandStars, locationMarkerState } from "@/features/adventures/progress";
 
 const main = (status: string) => ({ kind: "MAIN" as const, status });
 
@@ -47,5 +47,36 @@ describe("activeChildLink", () => {
     expect(activeChildLink("/child/port/dock")?.key).toBe("home-port");
     expect(activeChildLink("/child/port/crew-camp")?.key).toBe("crew");
     expect(activeChildLink("/child/notifications")).toBeUndefined();
+  });
+});
+
+describe("locationMarkerState", () => {
+  const quests = [
+    {
+      key: "main-a",
+      kind: "MAIN" as const,
+      status: "ACTIVE",
+      objectives: [{ type: "COMPLETE_PUZZLE", puzzleKey: "shrine" }],
+    },
+    { key: "main-b", kind: "MAIN" as const, status: "LOCKED", objectives: [] },
+    { key: "main-c", kind: "MAIN" as const, status: "CLAIMED", objectives: [] },
+    { key: "side-d", kind: "SIDE" as const, status: "ACTIVE", objectives: [] },
+  ];
+
+  it("shows the state of the quest at a place", () => {
+    expect(locationMarkerState({ questKey: "main-a" }, quests)).toBe("current");
+    expect(locationMarkerState({ questKey: "main-b" }, quests)).toBe("locked");
+    expect(locationMarkerState({ questKey: "main-c" }, quests)).toBe("completed");
+    expect(locationMarkerState({ questKey: "side-d" }, quests)).toBe("side");
+  });
+
+  it("finds the quest through the puzzle a place hosts", () => {
+    expect(locationMarkerState({ puzzleKey: "shrine" }, quests)).toBe("current");
+    expect(locationMarkerState({ puzzleKey: "unknown" }, quests)).toBe("none");
+  });
+
+  it("has no state for places without a quest", () => {
+    expect(locationMarkerState({}, quests)).toBe("none");
+    expect(locationMarkerState({ questKey: "gone" }, quests)).toBe("none");
   });
 });

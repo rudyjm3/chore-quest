@@ -6,11 +6,16 @@ import { FogBank } from "@/components/shared/fog-bank";
 import { QuestCard } from "@/components/shared/quest-card";
 import { StatusBadge } from "@/components/shared/status-badge";
 import { Button } from "@/components/ui/button";
+import { ShipSprite } from "@/components/shared/ship-sprite";
 import { RewardChest } from "@/features/adventures/components/reward-chest";
+import { IslandProgressCard } from "@/features/adventures/components/island-progress-card";
+import { LocationMarker } from "@/features/adventures/components/location-marker";
+import { islandProgress, locationMarkerState } from "@/features/adventures/progress";
+import { getCrewCamp } from "@/server/services/crew-camp.service";
 import { PuzzlePanel } from "@/features/adventures/components/puzzle-panel";
 import { locationHasPage, puzzleWaitingFor } from "@/features/adventures/location-view";
 import { ART_FRAMES } from "@/features/adventures/art-frames";
-import { getAssetManifest, getItemAsset } from "@/game/themes";
+import { adventureThemes, getAsset, getAssetManifest, getItemAsset } from "@/game/themes";
 import { prisma } from "@/lib/db/prisma";
 import { requireChildContext } from "@/server/policies/context";
 import { getAdventureState } from "@/server/services/adventure.service";
@@ -21,7 +26,10 @@ export default async function ChapterPage({ params }: PageProps<"/child/adventur
   const ctx = await requireChildContext();
   // Quests added to a chapter after this child unlocked it get their progress rows here (ADR 0019).
   await ensureAdventureProgressForChild(prisma, ctx, "pirate");
-  const state = await getAdventureState(prisma, ctx, "pirate");
+  const [state, camp] = await Promise.all([
+    getAdventureState(prisma, ctx, "pirate"),
+    getCrewCamp(prisma, ctx, "pirate"),
+  ]);
   const chapter = state.chapters.find((c) => c.key === chapterKey);
   if (!chapter) notFound();
 
@@ -32,6 +40,31 @@ export default async function ChapterPage({ params }: PageProps<"/child/adventur
   // Each puzzle is paired with the quest objective that uses it (display gate only; the server re-checks).
   const puzzleObjectives =
     chapter.status === "LOCKED" ? [] : chapter.quests.flatMap((q) => q.objectives);
+
+  const themeKey = state.adventure.themeKey;
+  const progress = islandProgress(chapter.quests);
+  const piecesNeeded =
+    Math.max(
+      0,
+      ...(adventureThemes[themeKey]?.definition.chapters.flatMap((c) =>
+        c.config.unlock.requires.flatMap((r) =>
+          r.type === "ITEM" && r.itemKey === "map-fragment" ? [r.quantity] : [],
+        ),
+      ) ?? []),
+    ) || null;
+  const markerArt = {
+    blank: getAsset(themeKey, "ui.marker"),
+    status: {
+      current: getAsset(themeKey, "ui.status.current"),
+      completed: getAsset(themeKey, "ui.status.completed"),
+      locked: getAsset(themeKey, "ui.status.locked"),
+      side: getAsset(themeKey, "ui.status.side-mission"),
+    },
+  };
+  // The player's ship rests in the water of islands that have open water for it.
+  const mooring = ART_FRAMES.pirate.dockedShip[chapter.key];
+  const ship = camp.started ? getItemAsset(themeKey, camp.ship?.iconKey) : null;
+  const sailing = getItemAsset(themeKey, `${camp.ship?.iconKey ?? ""}.sailing`);
 
   return (
     <div className="space-y-5">
@@ -65,60 +98,69 @@ export default async function ChapterPage({ params }: PageProps<"/child/adventur
       ) : null}
 
       {chapter.status !== "LOCKED" ? (
-        <div
-          className="relative aspect-video w-full overflow-hidden rounded-3xl border-4 border-pirate-wood bg-pirate-sea"
-          data-testid="chapter-scene"
-        >
-          {scene ? (
-            <Image
-              src={scene.path}
-              alt={scene.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              className="object-cover"
-            />
-          ) : null}
-          {chapter.locations.map((location) => {
-            const label = (
-              <>
-                {location.kind === "npc"
-                  ? "🧑‍✈️ "
-                  : location.kind === "shop"
-                    ? "🏪 "
-                    : location.kind === "puzzle"
-                      ? "🧩 "
-                      : "📍 "}
-                {location.name}
-              </>
-            );
-            const position = { left: `${location.position.x}%`, top: `${location.position.y}%` };
-            const base =
-              "absolute -translate-x-1/2 -translate-y-1/2 rounded-xl bg-pirate-ink/80 px-2 py-1 text-xs font-bold text-white";
-            return locationHasPage(location) ? (
-              <Link
-                key={location.key}
-                href={`/child/adventure/${chapter.key}/${location.key}`}
-                className={`${base} flex min-h-11 min-w-11 items-center justify-center bg-pirate-gold! text-pirate-ink! ring-2 ring-white focus-visible:ring-4`}
-                style={position}
-                title={location.description}
-                data-testid="scene-location-link"
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
+          <div
+            className="relative aspect-video w-full overflow-hidden rounded-3xl border-4 border-pirate-wood bg-pirate-sea"
+            data-testid="chapter-scene"
+          >
+            {scene ? (
+              <Image
+                src={scene.path}
+                alt={scene.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                className="object-cover"
+              />
+            ) : null}
+            {ship && mooring ? (
+              // Moored at the island: sways on the water, sails flap in the strip.
+              <span
+                className="animate-sway pointer-events-none absolute block aspect-4/3 origin-bottom"
+                style={{
+                  left: `${mooring.x}%`,
+                  top: `${mooring.y}%`,
+                  width: `${mooring.width}%`,
+                  translate: "-50% -96%",
+                }}
+                data-testid="docked-ship"
               >
-                <span className="animate-bob inline-block" aria-hidden="true">
-                  ✨
-                </span>
-                {label}
-              </Link>
-            ) : (
-              <div
+                <ShipSprite ship={ship} sailing={sailing} />
+              </span>
+            ) : null}
+            {chapter.locations.map((location) => (
+              <LocationMarker
                 key={location.key}
-                className={base}
-                style={position}
-                title={location.description}
-              >
-                {label}
-              </div>
-            );
-          })}
+                name={location.name}
+                description={location.description}
+                emoji={
+                  location.kind === "npc"
+                    ? "🧑‍✈️"
+                    : location.kind === "shop"
+                      ? "🏪"
+                      : location.kind === "puzzle"
+                        ? "🧩"
+                        : "📍"
+                }
+                x={location.position.x}
+                y={location.position.y}
+                state={locationMarkerState(location, chapter.quests)}
+                {...(locationHasPage(location)
+                  ? { href: `/child/adventure/${chapter.key}/${location.key}` }
+                  : {})}
+                art={markerArt}
+              />
+            ))}
+          </div>
+          <IslandProgressCard
+            islandName={chapter.title}
+            done={progress.done}
+            total={progress.total}
+            coins={chapter.rewards.coins}
+            xp={chapter.rewards.xp}
+            pieces={state.inventory["map-fragment"] ?? 0}
+            piecesNeeded={piecesNeeded}
+            icon={getAsset(themeKey, "ui.menu.map")}
+          />
         </div>
       ) : null}
 

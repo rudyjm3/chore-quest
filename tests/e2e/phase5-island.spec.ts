@@ -213,7 +213,7 @@ test.describe("phase 5: Treasure Island", () => {
       // --- Reward, and the end of the campaign -------------------------------------------------------------
       await page.goto("/child/adventure/treasure-island");
       await expect(page.getByText("Chapter complete!")).toBeVisible();
-      await expect(page.getByText(/1000/)).toBeVisible();
+      await expect(page.getByTestId("reward-chest").getByText(/1000/)).toBeVisible();
       await page.getByRole("button", { name: "Open the chest" }).click();
       await expect(page.getByText("Chapter reward claimed")).toBeVisible();
       const items = await db.childInventoryItem.findMany({
