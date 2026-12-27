@@ -251,3 +251,18 @@ Built at the owner's request (2026-12-27) under the standing delegation; not ind
 | ------------------ | ------------------------------------------------------------------ |
 | `ui/nameplate.png` | `f7d5d04a1abb6549e749807efce860c6de6e9e58e277f57f429d16e746697349` |
 | `ui/fog.webp`      | `7861e8a1c61be593ee5ccba39dc904146b08aff6df8dafb791e25e5666b772b1` |
+
+## Decision record — 2026-12-27: child side and back views, flying Pip (delegated approval)
+
+Built under the standing delegation (the owner asked to continue the remaining list in order); not individually reviewed by the owner, who can reject them after merge.
+
+- **Child views:** the side (facing right) and back views were edited from the approved `child-avatar-base.png` with an "everything else identical" prompt, then normalised to the base's 512×768 canvas, scale and feet baseline so swapping views does not shift the figure. A vision audit confirmed the same hat, hair, outfit and colours.
+- **Pip flying:** edited from the approved `pip.png`, fitted into 512×512 with a margin so the wing tips are not clipped. Declared 256×256.
+- **Where they appear:** the dock stage (side view walking toward the ship, flying Pip overhead) and the lighthouse panel (back view, looking out to sea). Children still choose an emoji avatar (`src/lib/avatars.ts`); these are the story character, not a selectable profile picture.
+- Rights/provenance gate not cleared (decision 12).
+
+| File                               | SHA-256                                                            |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| `characters/child-avatar-side.png` | `e54cc1b650a15a0048b6a4ac5f169bdff754c222787a788ab651e6d417b766e7` |
+| `characters/child-avatar-back.png` | `9e29f52b2db5b85219d0f7146b6fac82294aed3ac27364f31b4819eedcabafe8` |
+| `characters/pip-flying.png`        | `409f6e2268d7ed7e30fdc5234541cee7d08088e9a556f01853ad825ff8372435` |

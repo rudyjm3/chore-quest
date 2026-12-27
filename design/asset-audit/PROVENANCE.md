@@ -157,3 +157,8 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 - **Generation:** `gpt-image-2-high`. Nameplate: edited from the prototype `blank_nameplate.png` with the Parrot Island reference for style. Fog: text prompt only (white fog on pure black). Candidates: `design/incoming/production-candidates/2026-12-27/ui/`.
 - **Processing:** nameplate background removed deterministically; fog converted from luminance to alpha with a smooth edge falloff.
 - **Approval:** the assistant, under the owner's delegation; not individually reviewed. The legal and commercial review is open and not asserted.
+
+## 2026-12-27 — Child side/back views and flying Pip
+
+- **Generation:** `gpt-image-2-high` edits of the shipped `child-avatar-base.png` and `pip.png`; background removed deterministically; candidates in `design/incoming/production-candidates/2026-12-27/characters-extra/`.
+- **Approval:** the assistant, under the owner's delegation; not individually reviewed. The legal and commercial review is open and not asserted.
