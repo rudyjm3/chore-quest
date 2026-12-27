@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { LocationArt } from "@/components/shared/location-art";
 import { SceneBanner } from "@/components/shared/scene-banner";
+import { ART_FRAMES } from "@/features/adventures/art-frames";
 import { Card, CardContent } from "@/components/ui/card";
 import { selectLine } from "@/game/engine";
 import { getAsset, getNpcDialogue, getNpcPortraitId } from "@/game/themes";
@@ -74,7 +75,11 @@ export default async function HomePortPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-black">Home Port</h1>
-      <SceneBanner themeKey={THEME_KEY} assetId="scene.home-port" />
+      <SceneBanner
+        themeKey={THEME_KEY}
+        assetId="scene.home-port"
+        className={ART_FRAMES.pirate.banner}
+      />
       {pip && talk ? (
         <figure
           className="flex items-start gap-3 rounded-3xl border-4 border-pirate-wood bg-pirate-parchment p-4"
@@ -106,7 +111,12 @@ export default async function HomePortPage() {
             >
               <Card className="h-full border-2 border-pirate-wood/30 bg-pirate-parchment">
                 <CardContent className="space-y-1">
-                  <LocationArt themeKey={THEME_KEY} assetId={place.art} variant="thumb" />
+                  <LocationArt
+                    themeKey={THEME_KEY}
+                    assetId={place.art}
+                    variant="thumb"
+                    className={ART_FRAMES.pirate.thumb}
+                  />
                   <p className="text-lg font-black">{place.title}</p>
                   <p className="text-sm text-muted-foreground">{place.text}</p>
                 </CardContent>

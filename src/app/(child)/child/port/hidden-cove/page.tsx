@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { LocationArt } from "@/components/shared/location-art";
+import { ART_FRAMES } from "@/features/adventures/art-frames";
 import { Button } from "@/components/ui/button";
 import { VisitLocationButton } from "@/features/adventures/components/visit-location-button";
 import { prisma } from "@/lib/db/prisma";
@@ -21,7 +22,12 @@ export default async function HiddenCovePage() {
         <Link href="/child/port">← Home Port</Link>
       </Button>
       <h1 className="text-2xl font-black">Hidden cove</h1>
-      <LocationArt themeKey="pirate" assetId="location.hidden-cove" variant="header" />
+      <LocationArt
+        themeKey="pirate"
+        assetId="location.hidden-cove"
+        variant="header"
+        className={ART_FRAMES.pirate.header}
+      />
       <div
         className="space-y-3 rounded-3xl border-4 border-pirate-wood bg-pirate-parchment p-6 text-center"
         data-testid="cove-state"

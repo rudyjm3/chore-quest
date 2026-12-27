@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { LocationArt } from "@/components/shared/location-art";
+import { ART_FRAMES } from "@/features/adventures/art-frames";
 import { QuestCard } from "@/components/shared/quest-card";
 import { QuestDetailDialog } from "@/features/adventures/components/quest-detail-dialog";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,12 @@ export default async function QuestBoardPage() {
         </Button>
       </div>
       <h1 className="text-2xl font-black">Quest board</h1>
-      <LocationArt themeKey="pirate" assetId="location.quest-board" variant="header" />
+      <LocationArt
+        themeKey="pirate"
+        assetId="location.quest-board"
+        variant="header"
+        className={ART_FRAMES.pirate.header}
+      />
       {!state.started ? (
         <p className="rounded-2xl border-2 border-dashed border-pirate-wood/40 p-6 text-center">
           The board is empty until you join the crew.{" "}

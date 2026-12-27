@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { LocationArt } from "@/components/shared/location-art";
+import { ART_FRAMES } from "@/features/adventures/art-frames";
 import { ItemArt } from "@/components/shared/item-art";
 import { RarityBadge } from "@/components/shared/rarity-badge";
 import { Button } from "@/components/ui/button";
@@ -28,7 +29,12 @@ export default async function CrewCampPage() {
         <Link href="/child/port">← Home Port</Link>
       </Button>
       <h1 className="text-2xl font-black">Crew camp</h1>
-      <LocationArt themeKey="pirate" assetId="location.crew-camp" variant="header" />
+      <LocationArt
+        themeKey="pirate"
+        assetId="location.crew-camp"
+        variant="header"
+        className={ART_FRAMES.pirate.header}
+      />
       <p className="text-sm text-muted-foreground" aria-live="polite">
         Pick what your ship and crew wear. It is only for fun!
       </p>
