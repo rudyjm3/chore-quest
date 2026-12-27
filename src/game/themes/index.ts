@@ -1,3 +1,4 @@
+import { SOUND_KINDS } from "@/game/schemas";
 import type {
   AdventureDefinition,
   AssetEntry,
@@ -5,6 +6,7 @@ import type {
   CrewCampScene,
   DialogueSituation,
   NpcDialogue,
+  SoundKind,
 } from "@/game/schemas";
 
 import {
@@ -68,4 +70,17 @@ export function getNpcPortraitId(
   situation: DialogueSituation,
 ): string | null {
   return themeKey === "pirate" && npcKey === "pip" ? pipExpressionAssetId(situation) : null;
+}
+
+/**
+ * Sound effect sources for a theme, best format first, keyed by kind. Kinds the theme has no sound
+ * for are simply absent: the player then stays silent (or uses its built-in chime).
+ */
+export function getSoundSources(themeKey: string): Partial<Record<SoundKind, string[]>> {
+  const sources: Partial<Record<SoundKind, string[]>> = {};
+  for (const kind of SOUND_KINDS) {
+    const entry = getAssetManifest(themeKey)?.sounds.find((s) => s.id === `sound.${kind}`);
+    if (entry) sources[kind] = entry.sources.map((s) => s.path);
+  }
+  return sources;
 }

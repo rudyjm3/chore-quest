@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { ChildShell } from "@/components/layout/child-shell";
 import { Button } from "@/components/ui/button";
 import { childSignOutAction } from "@/features/adventures/actions";
+import { SoundBank } from "@/features/adventures/components/sound-bank";
+import { getSoundSources } from "@/game/themes";
 import { prisma } from "@/lib/db/prisma";
 import { getChildContext } from "@/server/policies/context";
 import { countUnread } from "@/server/services/notification.service";
@@ -34,6 +36,8 @@ export default async function ChildLayout({ children }: LayoutProps<"/child">) {
         </form>
       }
     >
+      {/* Sound files come from the theme manifest; the only theme today is the pirate one. */}
+      <SoundBank sources={getSoundSources("pirate")} />
       {children}
     </ChildShell>
   );

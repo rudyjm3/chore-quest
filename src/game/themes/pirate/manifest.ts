@@ -1327,13 +1327,69 @@ export const pirateAssetManifest: AssetManifest = assetManifestSchema.parse({
     },
     {
       id: "ui.marker",
-      path: "/assets/adventures/pirate/ui/marker.svg",
+      path: "/assets/adventures/pirate/ui/marker.png",
       type: "marker",
       theme: "pirate",
       width: 64,
       height: 64,
-      alt: "",
-      placeholder: true,
+      alt: "Brass map marker",
+      placeholder: false,
+    },
+  ],
+  sounds: [
+    {
+      id: "sound.tap",
+      theme: "pirate",
+      sources: [
+        { path: "/assets/adventures/pirate/audio/tap.ogg", mime: "audio/ogg" },
+        { path: "/assets/adventures/pirate/audio/tap.mp3", mime: "audio/mpeg" },
+      ],
+      alt: "A soft wooden tap",
+    },
+    {
+      id: "sound.solved",
+      theme: "pirate",
+      sources: [
+        { path: "/assets/adventures/pirate/audio/solved.ogg", mime: "audio/ogg" },
+        { path: "/assets/adventures/pirate/audio/solved.mp3", mime: "audio/mpeg" },
+      ],
+      alt: "Four rising bell notes",
+    },
+    {
+      id: "sound.oops",
+      theme: "pirate",
+      sources: [
+        { path: "/assets/adventures/pirate/audio/oops.ogg", mime: "audio/ogg" },
+        { path: "/assets/adventures/pirate/audio/oops.mp3", mime: "audio/mpeg" },
+      ],
+      alt: "Two gentle falling notes",
+    },
+    {
+      id: "sound.claim",
+      theme: "pirate",
+      sources: [
+        { path: "/assets/adventures/pirate/audio/claim.ogg", mime: "audio/ogg" },
+        { path: "/assets/adventures/pirate/audio/claim.mp3", mime: "audio/mpeg" },
+      ],
+      alt: "A chest thump and glittering coins",
+    },
+    {
+      id: "sound.purchase",
+      theme: "pirate",
+      sources: [
+        { path: "/assets/adventures/pirate/audio/purchase.ogg", mime: "audio/ogg" },
+        { path: "/assets/adventures/pirate/audio/purchase.mp3", mime: "audio/mpeg" },
+      ],
+      alt: "Two coin pings",
+    },
+    {
+      id: "sound.fanfare",
+      theme: "pirate",
+      sources: [
+        { path: "/assets/adventures/pirate/audio/fanfare.ogg", mime: "audio/ogg" },
+        { path: "/assets/adventures/pirate/audio/fanfare.mp3", mime: "audio/mpeg" },
+      ],
+      alt: "A short brass fanfare",
     },
   ],
 });

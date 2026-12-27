@@ -60,11 +60,13 @@ export function PairPuzzle({
 
   function choosePart(partKey: string) {
     if (locked) return;
+    playFeedbackSound("tap", sceneStore.getState().soundOn);
     setSelected(partKey);
     setAnnounce(`Choose a tool for ${parts.find((p) => p.key === partKey)?.label}.`);
   }
   function chooseTool(toolKey: string) {
     if (locked || !selected) return;
+    playFeedbackSound("tap", sceneStore.getState().soundOn);
     const next = { ...pairs };
     // A tool fixes one part: moving it takes it off whichever part had it.
     for (const [part, tool] of Object.entries(next)) if (tool === toolKey) delete next[part];

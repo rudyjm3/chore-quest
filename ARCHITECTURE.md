@@ -220,7 +220,7 @@ More: [docs/gameplay/GAME_ENGINE.md](docs/gameplay/GAME_ENGINE.md),
 - Mutations go through server actions returning `ActionResult<T>`; `ActionForm` shows errors/toasts
   and `revalidatePath` refreshes the view.
 - Ephemeral client state (puzzle taps, dialog open/closed) stays in component state. Zustand is used
-  for richer game-scene animation/UI state and the device-local sound preference only; rewards and progress remain server-owned.
+  for richer game-scene animation/UI state and the device-local sound preference only (theme sound files are registered by `SoundBank` from the manifest, `src/features/adventures/sound.ts`); rewards and progress remain server-owned.
 
 ## Error handling
 

@@ -144,6 +144,7 @@ export default async function ChapterPage({ params }: PageProps<"/child/adventur
           closedChest={getItemAsset(state.adventure.themeKey, "ui.reward-chest-closed")}
           openChest={getItemAsset(state.adventure.themeKey, "ui.reward-chest-open")}
           helper={getItemAsset(state.adventure.themeKey, "character.captain.joyful")}
+          finale={state.chapters.at(-1)?.key === chapter.key}
           stageClassName={ART_FRAMES.pirate.celebration}
           raysClassName={ART_FRAMES.pirate.rays}
         />

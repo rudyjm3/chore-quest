@@ -156,3 +156,7 @@ deduplicated by `adventure-complete:{childId}:{adventureId}`, text limited to th
 ### Puzzle art ids
 
 Optional, theme-owned art for puzzle choices is resolved from the manifest by id: `puzzle.<puzzleKey>.<choiceKey lowercased>` (a sequence-match symbol, a pair-match part or tool key, a clue-order item key) and `route.<water|trail|rocks|start|goal|ship>` for route-plan boards. A choice without an entry renders as text only; the answer sent to the server is unchanged.
+
+### Sound ids
+
+A theme manifest may list `sounds`: `{ id: "sound.<kind>", sources: [{ path, mime }], ... }` with kind one of `tap`, `solved`, `oops`, `claim`, `purchase`, `fanfare` (`SOUND_KINDS`). Sources are listed best format first (`audio/ogg`, then `audio/mpeg`). The UI registers them with `SoundBank` and plays them only when the child's sound toggle is on; a kind with no entry stays silent (or uses the built-in chime for `solved`/`oops`). `sounds` defaults to an empty list, so themes without audio need no change.

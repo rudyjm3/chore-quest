@@ -39,9 +39,31 @@ export const assetEntrySchema = z.object({
 });
 export type AssetEntry = z.infer<typeof assetEntrySchema>;
 
+/** Short sound effects the UI may play. `sources` lists the same sound in each format, best first. */
+export const SOUND_KINDS = ["tap", "solved", "oops", "claim", "purchase", "fanfare"] as const;
+export type SoundKind = (typeof SOUND_KINDS)[number];
+
+export const soundEntrySchema = z.object({
+  /** `sound.<kind>`. */
+  id: z.string().regex(/^sound\.[a-z-]+$/),
+  theme: z.string(),
+  sources: z
+    .array(
+      z.object({
+        path: z.string().startsWith("/assets/"),
+        mime: z.enum(["audio/ogg", "audio/mpeg"]),
+      }),
+    )
+    .min(1),
+  alt: z.string().default(""),
+  placeholder: z.boolean().default(false),
+});
+export type SoundEntry = z.infer<typeof soundEntrySchema>;
+
 export const assetManifestSchema = z.object({
   theme: z.string(),
   version: z.number().int().min(1),
   assets: z.array(assetEntrySchema),
+  sounds: z.array(soundEntrySchema).default([]),
 });
 export type AssetManifest = z.infer<typeof assetManifestSchema>;

@@ -10,6 +10,8 @@ import type { AssetEntry } from "@/game/schemas";
 import type { ActionResult } from "@/lib/errors";
 
 import { claimChapterRewardAction } from "../actions";
+import { sceneStore } from "../scene-store";
+import { playFeedbackSound } from "../sound";
 
 export interface RewardChestItem {
   key: string;
@@ -34,6 +36,7 @@ export function RewardChest({
   closedChest,
   openChest,
   helper,
+  finale = false,
   stageClassName,
   raysClassName,
 }: {
@@ -47,6 +50,8 @@ export function RewardChest({
   openChest: AssetEntry | null;
   /** Optional helper art (for example the captain) shown beside the chest. */
   helper?: AssetEntry | null;
+  /** The last chapter: opening its chest plays the fanfare instead of the coin sound. */
+  finale?: boolean;
   stageClassName?: string;
   raysClassName?: string;
 }) {
@@ -56,6 +61,7 @@ export function RewardChest({
       const result = await claimChapterRewardAction(null, formData);
       if (result.ok) {
         setOpened(true);
+        playFeedbackSound(finale ? "fanfare" : "claim", sceneStore.getState().soundOn);
         toast.success("Treasure claimed!");
       } else {
         toast.error(result.error.message);
