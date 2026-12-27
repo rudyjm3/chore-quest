@@ -48,3 +48,18 @@ The pack's own manifest agrees: "hull details and flag placement are not identic
 2. **Do not** wire cosmetics, worn overlays or flag attachments to these sprites. Wait for the regenerated, rigged set.
 3. Ask the artist for a rigged set: one shared camera angle and scale; identical mast position and height on all five tiers; a flag mount point and flag size that never move; a sail polygon drawn on its own layer per tier; a visible deck line; and the five hull silhouettes differing only in the details that mark the tier. Ship the five anchor positions as data (in `camp.ts`, per ship) measured from the final art.
 4. Until then, keep the existing anchors for the placeholder. A coarse alternative that would be safe if wanted: anchor everything to the artwork box (waterline and centre), accepting about +/-10% error, but only for non-critical decoration.
+
+## Update 2026-12-27 — approved production ships
+
+The "no reliable anchors" verdict above applies to the **prototype** ships only. The owner-approved production ships (`ship-{starter,explorer,voyager,captain,legendary}.png`, 640×480 RGBA) share an **identical rig**: the 1280×960 masters have the same bbox (x293–986, y100–920), mast top (x577, y100; captain x578), waterline (y919) and bow tip (x985) (`ship-rig-measurements.json`). The shipped 640×480 files were re-measured from alpha: all five have bbox x147–492, y50–459, flag cloth bbox x300–407, y54–139 and sail centroid (329,248) (mast top x284–285).
+
+Because the rig is identical, one shared anchor set is correct for all tiers. The crew-camp scene now draws the highest owned ship tier and its art box fills the 4:3 scene frame, so anchors are percent of the art:
+
+| Slot | Art point (640×480 px)                | Anchor (x, y %) |
+| ---- | ------------------------------------- | --------------- |
+| head | mast finial (288, 56)                 | 45, 12          |
+| sail | middle of the sail (326, 248)         | 51, 52          |
+| deck | open deck beside the hatch (280, 356) | 44, 74          |
+| flag | fly end of the pennant (390, 100)     | 61, 21          |
+
+Derived by eyeballing marker overlays on all five ships against the measured bbox/flag/sail numbers, then dividing by 640 and 480. At the scene's max width (448 px) the head and flag tiles (56 px) do not overlap (72 px apart; 56 px at a 350 px-wide frame).

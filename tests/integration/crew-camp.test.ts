@@ -136,6 +136,47 @@ describe("equipCosmetic", () => {
   });
 });
 
+describe("getCrewCamp ship", () => {
+  it("is the starter ship when only the starter is owned", async () => {
+    const s = await setup();
+    const camp = await getCrewCamp(db, s.ctx, "pirate");
+    expect(camp.ship).toEqual({ key: "ship-starter", iconKey: "ship.starter", tier: 1 });
+  });
+
+  it("is the highest tier owned, whatever order they were acquired in", async () => {
+    const s = await setup(["ship-legendary", "ship-explorer"]);
+    const camp = await getCrewCamp(db, s.ctx, "pirate");
+    expect(camp.ship).toEqual({ key: "ship-legendary", iconKey: "ship.legendary", tier: 5 });
+  });
+
+  it("ignores a ship the child no longer holds", async () => {
+    const s = await setup(["ship-explorer"]);
+    await db.childInventoryItem.updateMany({
+      where: { childId: s.child.id, item: { key: "ship-explorer" } },
+      data: { quantity: 0 },
+    });
+    const camp = await getCrewCamp(db, s.ctx, "pirate");
+    expect(camp.ship?.key).toBe("ship-starter");
+  });
+
+  it("is not affected by another family or child owning a better ship", async () => {
+    const a = await setup(["ship-explorer"]);
+    const b = await setup(["ship-legendary"]);
+    const { child: sibling, ctx: siblingCtx } = await createChildFixture(db, a.family.id, "Sib");
+    await startAdventure(db, {
+      familyId: a.family.id,
+      childId: sibling.id,
+      adventureKey: "pirate",
+    });
+    expect((await getCrewCamp(db, a.ctx, "pirate")).ship?.key).toBe("ship-explorer");
+    expect((await getCrewCamp(db, b.ctx, "pirate")).ship?.key).toBe("ship-legendary");
+    expect((await getCrewCamp(db, siblingCtx, "pirate")).ship?.key).toBe("ship-starter");
+    // A context carrying the wrong family sees none of the child's ships.
+    const wrong = { ...a.ctx, familyId: b.family.id };
+    expect((await getCrewCamp(db, wrong, "pirate")).ship).toBeNull();
+  });
+});
+
 describe("equipCosmetic concurrency", () => {
   it("racing equips of different slots all survive (no lost update)", async () => {
     const s = await setup(["cosmetic-captain-hat", "upgrade-patched-sail", "upgrade-parrot-perch"]);

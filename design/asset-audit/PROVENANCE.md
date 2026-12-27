@@ -79,3 +79,11 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 - **Owner statement:** on 2026-12-27 the owner stated they are authorized to use these assets in the product.
 - **Not asserted:** the generation service's terms/plan, commercial-use and output-ownership questions, and trademark status remain the owner's responsibility. This entry records the owner's statement; it does **not** claim legal or commercial terms review is complete or cleared.
 - **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.
+
+## 2026-12-27 — Production ship tiers
+
+- **Generation:** the five ship tiers were generated with OpenAI `gpt-image-2-high` on 2026-12-27 from the owner-selected `starter_ship` source plus the Parrot Island and Home Port references. The explorer, voyager, captain and legendary ships were derived from the generated starter via sail/trim edits, so they share one rig. Candidates and normalized masters are in `design/incoming/production-candidates/2026-12-27/`.
+- **Processing:** background removed deterministically; normalized to 1280×960 masters and shipped at 640×480 RGBA. No hand-painted additions are recorded here.
+- **Owner statement:** the owner approved the five ships on 2026-12-27 (see `design/ASSET_DECISIONS.md`).
+- **Not asserted:** the legal and commercial review (generation service terms, output ownership, trademark) remains open; this entry does not claim it is complete or cleared.
+- **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.
