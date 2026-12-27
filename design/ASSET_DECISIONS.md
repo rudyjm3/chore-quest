@@ -219,3 +219,21 @@ The owner asked for the reward chest and celebration screens on 2026-12-27 and h
 | ---------------------------- | ------------------------------------------------------------------ |
 | `ui/reward-chest-closed.png` | `7787e9a1d7f27fff8097f582ee2f812990f03823b2f0cc08222c55176591d6c8` |
 | `ui/reward-chest-open.png`   | `d39b70682efd181ebc5050b532328e7ea6e764dba241fd63c1087074b4a710ac` |
+
+## Decision record — 2026-12-27: worn ship overlays and sailing animation (delegated approval)
+
+Built on the owner's request (2026-12-27) under the standing delegation; not individually reviewed by the owner, who can reject it after merge.
+
+- **Sailing animation:** 12-frame strips per ship tier, derived from the approved 640×480 ship masters by a smooth displacement field (pennant flutter, sail billow) rather than regenerated, so hull geometry cannot drift (frame 0 vs 6 silhouette IoU 0.984, the difference being the moving flag and sail only). 480×360 frames, 5760×360 lossy WebP with alpha, declared 3840×240, 1800 ms loop. Whole-ship sway and bob stay in CSS (`animate-sway`), so worn items ride with the hull.
+- **Worn overlays:** the hat, sail patch and deck items (perch, cannon) are drawn on the ship from their approved item icons at theme-defined anchors; only the Blackbeard flag got dedicated art (`worn.cosmetic.blackbeards-flag`, a pennant that covers the ship's own and attaches at the mast), found by redrawing the flag icon. Convention: an asset id `worn.<iconKey>` overrides the icon on the ship.
+- Overlay centres and widths are in `src/game/themes/pirate/camp.ts` (`overlay`), tuned by eye against the Voyager ship in the browser; one set covers all tiers because the rig is identical. Sail billow is a few pixels, so a patch can drift slightly against the cloth.
+- Rights/provenance gate not cleared (decision 12).
+
+| File                                 | SHA-256                                                            |
+| ------------------------------------ | ------------------------------------------------------------------ |
+| `ships/ship-starter-sailing.webp`    | `76f42015fd3dc3d4001bc617f880be9a15f4eb8b647e00dc5dc4c1abf922a757` |
+| `ships/ship-explorer-sailing.webp`   | `dd4ae48ca4e4de75f054ca2b570e1b3b58049105d4d346b2c01fe30a1f608a0f` |
+| `ships/ship-voyager-sailing.webp`    | `80c175dec60a22145ed16ee2243149fa6900171764fdd28da4be610923ef0b7d` |
+| `ships/ship-captain-sailing.webp`    | `204f5ef17d088e61399b4d0cddb29b37138758c94643475ae8130a0af934d089` |
+| `ships/ship-legendary-sailing.webp`  | `f0ea88e8a195209ee6c55b2b54cf8bdaba821aa59f123f4006299e9acad18d71` |
+| `overlays/worn-blackbeards-flag.png` | `08715eac25cf85a6d82c4c1789cd890ad0f76da025fac579971d39ba730ec53c` |

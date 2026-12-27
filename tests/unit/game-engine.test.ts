@@ -188,6 +188,8 @@ describe("pirate theme data", () => {
       "scene.home-port",
       ...ITEM_ICON_IDS,
       "ui.reward-chest-closed",
+      ...SHIP_TIERS.map((t) => `ship.${t}.sailing`),
+      "worn.cosmetic.blackbeards-flag",
       "ui.reward-chest-open",
       ...pirateAchievements.map((a) => a.iconKey ?? ""),
       ...CHAPTER_SCENE_KEYS.map((k) => `scene.${k}`),
@@ -199,7 +201,7 @@ describe("pirate theme data", () => {
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(65);
+    expect(productionIds.size).toBe(71);
   });
 
   describe("production art", () => {
@@ -289,6 +291,30 @@ describe("pirate theme data", () => {
           colorType: COLOR_TYPE_RGBA,
         });
       }
+    });
+
+    it("has a 12-frame sailing strip per ship tier, one frame size and a clean loop length", () => {
+      for (const tier of SHIP_TIERS) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === `ship.${tier}.sailing`);
+        expect(asset, tier).toBeDefined();
+        expect(asset?.placeholder, tier).toBe(false);
+        expect(asset?.animation, tier).toMatchObject({ kind: "sprite", frames: 12 });
+        // 12 frames of 480x360 at 1.5x the 320x240 display size.
+        expect(readWebpSize(asset?.path ?? ""), tier).toEqual({ width: 5760, height: 360 });
+        expect([asset?.width, asset?.height], tier).toEqual([3840, 240]);
+      }
+    });
+
+    it("has a transparent worn-flag overlay 4x its 150x100 display size", () => {
+      const asset = pirateAssetManifest.assets.find(
+        (a) => a.id === "worn.cosmetic.blackbeards-flag",
+      );
+      expect([asset?.width, asset?.height]).toEqual([150, 100]);
+      expect(readPngHeader(asset?.path ?? "")).toEqual({
+        width: 600,
+        height: 400,
+        colorType: COLOR_TYPE_RGBA,
+      });
     });
 
     it("has a 3200x1800 WebP scene for each of the five other chapters", () => {

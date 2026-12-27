@@ -37,6 +37,9 @@ Production art (`placeholder: false` in the manifest), owner-approved 2026-12-26
 
 - `adventures/pirate/ui/reward-chest-{closed,open}.png` — 512×512 RGBA chest sprites displayed at 256×256 (`ui.reward-chest-*`), used by the chapter reward and campaign-complete screens.
 
+- `adventures/pirate/ships/ship-<tier>-sailing.webp` (5) — 12-frame sailing strips, 5760×360 (480×360 per frame), declared 3840×240 with `animation: sprite`, played by `SpriteStrip`.
+- `adventures/pirate/overlays/worn-blackbeards-flag.png` — 600×400 RGBA, declared 150×100; id convention `worn.<iconKey>` overrides an item icon when it is drawn on the ship.
+
 Every other pirate asset (the map marker) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
 replaced before launch. See `design/ASSET_DECISIONS.md` and `design/asset-audit/PROVENANCE.md` for provenance.
 
