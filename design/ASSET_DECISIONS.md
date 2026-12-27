@@ -237,3 +237,17 @@ Built on the owner's request (2026-12-27) under the standing delegation; not ind
 | `ships/ship-captain-sailing.webp`    | `204f5ef17d088e61399b4d0cddb29b37138758c94643475ae8130a0af934d089` |
 | `ships/ship-legendary-sailing.webp`  | `f0ea88e8a195209ee6c55b2b54cf8bdaba821aa59f123f4006299e9acad18d71` |
 | `overlays/worn-blackbeards-flag.png` | `08715eac25cf85a6d82c4c1789cd890ad0f76da025fac579971d39ba730ec53c` |
+
+## Decision record — 2026-12-27: dock page, nameplate and fog (delegated approval)
+
+Built at the owner's request (2026-12-27) under the standing delegation; not individually reviewed by the owner, who can reject it after merge.
+
+- **Nameplate:** `ui.nameplate` was redrawn from the retained `blank_nameplate.png` as a hanging wooden sign with a blank parchment panel (no text in the art). 998×300 RGBA, declared 499×150. The app draws the text (`NamePlate`); the panel occupies x 5.6–94.4% and y 38–84% of the art and the text is sized in container units so it fits at any width.
+- **Fog:** `ui.fog` is a soft mist bank painted on black and converted to alpha by luminance, with edges faded to zero so no rectangle shows. 1200×800 lossy WebP with alpha, declared 600×400. It veils locked islands on the world map (85% opacity, still dimmed and greyscale underneath) and fills the locked-chapter page. The prototype `locked_fog_overlay.png` is not used.
+- **Dock page** (`/child/port/dock`): the child's highest ship on a nameplate with its sailing animation, "Set sail" and "Dress the ship" links, and the next ship up with a link to the supply shop. Read-only; it adds no writes and no new service.
+- Rights/provenance gate not cleared (decision 12).
+
+| File               | SHA-256                                                            |
+| ------------------ | ------------------------------------------------------------------ |
+| `ui/nameplate.png` | `f7d5d04a1abb6549e749807efce860c6de6e9e58e277f57f429d16e746697349` |
+| `ui/fog.webp`      | `7861e8a1c61be593ee5ccba39dc904146b08aff6df8dafb791e25e5666b772b1` |

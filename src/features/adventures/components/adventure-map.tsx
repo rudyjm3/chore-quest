@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { FogBank } from "@/components/shared/fog-bank";
 import { MapMarker, type MarkerState } from "@/components/shared/map-marker";
 import { getAssetManifest } from "@/game/themes";
 import { cn } from "@/lib/utils";
@@ -28,11 +29,12 @@ const MARKER_OFFSET_Y = 4;
 /**
  * World map: a background image and one decorative island per chapter, all from the
  * asset manifest, plus positioned markers. Marker state is data-driven and
- * independent of the artwork; locked islands are dimmed with CSS only.
+ * independent of the artwork; locked islands are dimmed with CSS and veiled in mist (`ui.fog`).
  */
 export function AdventureMap({ themeKey, chapters }: { themeKey: string; chapters: MapChapter[] }) {
   const manifest = getAssetManifest(themeKey);
   const background = manifest?.assets.find((a) => a.id === "map.world");
+  const fog = manifest?.assets.find((a) => a.id === "ui.fog") ?? null;
   return (
     <div
       className="relative aspect-video w-full overflow-hidden rounded-3xl border-4 border-pirate-wood bg-pirate-sea shadow-xl"
@@ -74,6 +76,13 @@ export function AdventureMap({ themeKey, chapters }: { themeKey: string; chapter
                 chapter.status === "LOCKED" && "opacity-80 brightness-75 grayscale",
               )}
             />
+            {chapter.status === "LOCKED" ? (
+              // Mist hides the island but not entirely: a child can still see something is out there.
+              <FogBank
+                asset={fog}
+                className="top-[-8%] left-[-30%] w-[160%] max-w-none opacity-85"
+              />
+            ) : null}
           </div>
         );
       })}

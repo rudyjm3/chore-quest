@@ -151,3 +151,9 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 - **Sailing strips (5):** no generation. Computed with numpy from the approved ship masters (see the ship entry above) by smooth warps; frames are in `design/incoming/production-candidates/2026-12-27/ship-overlays/`.
 - **Worn flag:** `gpt-image-2-high`, edited from the shipped Blackbeard's-flag icon to draw the cloth only; background removed deterministically. Other worn items reuse their approved icons.
 - **Approval:** the assistant, under the owner's delegation; not individually reviewed. The legal and commercial review is open and not asserted.
+
+## 2026-12-27 — Nameplate and fog overlay
+
+- **Generation:** `gpt-image-2-high`. Nameplate: edited from the prototype `blank_nameplate.png` with the Parrot Island reference for style. Fog: text prompt only (white fog on pure black). Candidates: `design/incoming/production-candidates/2026-12-27/ui/`.
+- **Processing:** nameplate background removed deterministically; fog converted from luminance to alpha with a smooth edge falloff.
+- **Approval:** the assistant, under the owner's delegation; not individually reviewed. The legal and commercial review is open and not asserted.
