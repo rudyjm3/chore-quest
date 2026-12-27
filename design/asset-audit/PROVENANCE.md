@@ -127,3 +127,11 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 - **Approval:** the assistant, under the owner's delegation; not individually reviewed by the owner.
 - **Not asserted:** trademark/name clearance and the legal/commercial review of generated output are open.
 - **Shipped files:** SHA-256 values are in `design/ASSET_DECISIONS.md`.
+
+## 2026-12-27 — Achievement badges (11)
+
+- **Generation:** `gpt-image-2-high` on 2026-12-27, one pass per badge from a text prompt plus the Parrot Island reference for style. Candidates are in `design/incoming/production-candidates/2026-12-27/badges/`.
+- **Processing:** background removed deterministically, scaled so every medallion has the same diameter, shipped at 192×192 RGBA.
+- **Approval:** the assistant, under the owner's delegation; not individually reviewed by the owner.
+- **Not asserted:** the legal and commercial review of generated output is open; this entry does not claim it is cleared.
+- **Shipped files:** SHA-256 values are in `design/ASSET_DECISIONS.md`.

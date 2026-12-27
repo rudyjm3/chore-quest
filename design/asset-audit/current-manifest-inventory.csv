@@ -28,17 +28,17 @@ upgrade.parrot-perch,yes,icon,96x96,/assets/adventures/pirate/cosmetics/parrot-p
 upgrade.brass-cannon,yes,icon,96x96,/assets/adventures/pirate/cosmetics/brass-cannon.png,no,item:upgrade-brass-cannon,,no art candidate
 cosmetic.captain-hat,yes,icon,96x96,/assets/adventures/pirate/cosmetics/captain-hat.png,no,item:cosmetic-captain-hat,,no art candidate
 ui.marker,yes,marker,64x64,/assets/adventures/pirate/ui/marker.svg,yes,,,no art candidate
-achievement.able-seaman,"NO (referenced in code, no entry)",,,,,achievement:pirate.ten-chores,,no art candidate
-achievement.anchors-aweigh,"NO (referenced in code, no entry)",,,,,achievement:pirate.set-sail,,no art candidate
-achievement.clue-reader,"NO (referenced in code, no entry)",,,,,achievement:pirate.clue-reader,,no art candidate
-achievement.deckhand,"NO (referenced in code, no entry)",,,,,achievement:pirate.first-chore,,no art candidate
-achievement.kraken-slayer,"NO (referenced in code, no entry)",,,,,achievement:pirate.kraken-slayer,,no art candidate
-achievement.legend,"NO (referenced in code, no entry)",,,,,achievement:pirate.legend,,no art candidate
-achievement.master-shipwright,"NO (referenced in code, no entry)",,,,,achievement:pirate.shipwright,,no art candidate
-achievement.reef-navigator,"NO (referenced in code, no entry)",,,,,achievement:pirate.reef-navigator,,no art candidate
-achievement.ship-shape,"NO (referenced in code, no entry)",,,,,achievement:pirate.first-routine,,no art candidate
-achievement.temple-explorer,"NO (referenced in code, no entry)",,,,,achievement:pirate.temple-explorer,,no art candidate
-achievement.true-north,"NO (referenced in code, no entry)",,,,,achievement:pirate.compass-found,,no art candidate
+achievement.able-seaman,yes,icon,96x96,/assets/adventures/pirate/achievements/able-seaman.png,no,achievement:pirate.ten-chores,,production art shipped 2026-12-27 (delegated approval)
+achievement.anchors-aweigh,yes,icon,96x96,/assets/adventures/pirate/achievements/anchors-aweigh.png,no,achievement:pirate.set-sail,,production art shipped 2026-12-27 (delegated approval)
+achievement.clue-reader,yes,icon,96x96,/assets/adventures/pirate/achievements/clue-reader.png,no,achievement:pirate.clue-reader,,production art shipped 2026-12-27 (delegated approval)
+achievement.deckhand,yes,icon,96x96,/assets/adventures/pirate/achievements/deckhand.png,no,achievement:pirate.first-chore,,production art shipped 2026-12-27 (delegated approval)
+achievement.kraken-slayer,yes,icon,96x96,/assets/adventures/pirate/achievements/kraken-slayer.png,no,achievement:pirate.kraken-slayer,,production art shipped 2026-12-27 (delegated approval)
+achievement.legend,yes,icon,96x96,/assets/adventures/pirate/achievements/legend.png,no,achievement:pirate.legend,,production art shipped 2026-12-27 (delegated approval)
+achievement.master-shipwright,yes,icon,96x96,/assets/adventures/pirate/achievements/master-shipwright.png,no,achievement:pirate.shipwright,,production art shipped 2026-12-27 (delegated approval)
+achievement.reef-navigator,yes,icon,96x96,/assets/adventures/pirate/achievements/reef-navigator.png,no,achievement:pirate.reef-navigator,,production art shipped 2026-12-27 (delegated approval)
+achievement.ship-shape,yes,icon,96x96,/assets/adventures/pirate/achievements/ship-shape.png,no,achievement:pirate.first-routine,,production art shipped 2026-12-27 (delegated approval)
+achievement.temple-explorer,yes,icon,96x96,/assets/adventures/pirate/achievements/temple-explorer.png,no,achievement:pirate.temple-explorer,,production art shipped 2026-12-27 (delegated approval)
+achievement.true-north,yes,icon,96x96,/assets/adventures/pirate/achievements/true-north.png,no,achievement:pirate.compass-found,,production art shipped 2026-12-27 (delegated approval)
 item.magic-compass,"NO (referenced in code, no entry)",,,,,item:magic-compass,,no art candidate
 ship.captain,"NO (referenced in code, no entry)",,,,,item:ship-captain,assets/ships/black_ship_256.png (USABLE_TEMP),candidate available (needs approval)
 ship.explorer,"NO (referenced in code, no entry)",,,,,item:ship-explorer,assets/ships/red_ship_256.png (USABLE_TEMP_AFTER_CLEANUP),candidate available (needs approval)

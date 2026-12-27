@@ -1,6 +1,12 @@
+import Image from "next/image";
+
+import { getItemAsset } from "@/game/themes";
 import { prisma } from "@/lib/db/prisma";
 import { requireChildContext } from "@/server/policies/context";
-import { listAchievementGallery } from "@/server/services/achievement.service";
+import {
+  listAchievementGallery,
+  type AchievementGalleryItem,
+} from "@/server/services/achievement.service";
 
 export const metadata = { title: "Badges" };
 
@@ -31,9 +37,7 @@ export default async function ChildAchievementsPage() {
             }
           >
             <p className="flex items-center gap-2 text-lg font-bold">
-              <span aria-hidden className="text-2xl">
-                {item.earned ? "🏅" : "🔒"}
-              </span>
+              <BadgeArt item={item} />
               {item.title}
               <span className="sr-only">{item.earned ? " (earned)" : " (locked)"}</span>
             </p>
@@ -53,5 +57,25 @@ export default async function ChildAchievementsPage() {
         ))}
       </ul>
     </div>
+  );
+}
+
+function BadgeArt({ item }: { item: AchievementGalleryItem }) {
+  const asset = getItemAsset(item.themeKey, item.iconKey);
+  if (!asset) {
+    return (
+      <span aria-hidden className="text-2xl">
+        {item.earned ? "🏅" : "🔒"}
+      </span>
+    );
+  }
+  return (
+    <Image
+      src={asset.path}
+      alt=""
+      width={asset.width}
+      height={asset.height}
+      className={item.earned ? "size-14 shrink-0" : "size-14 shrink-0 opacity-50 grayscale"}
+    />
   );
 }
