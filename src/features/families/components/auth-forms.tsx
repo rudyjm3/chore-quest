@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth/auth-client";
+import { cn } from "@/lib/utils";
 
 /** Only same-site relative paths are allowed as post-auth destinations (no open redirects). */
 export function safeNext(next: string | undefined | null): string | undefined {
@@ -163,16 +164,18 @@ export function SignOutButton({ className }: { className?: string }) {
   const router = useRouter();
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       size="sm"
-      className={className}
+      className={cn("min-h-11 gap-2", className)}
+      data-testid="parent-sign-out"
       onClick={async () => {
         await authClient.signOut();
         router.push("/");
         router.refresh();
       }}
     >
-      Sign out
+      <span aria-hidden>🚪</span>
+      Log out
     </Button>
   );
 }
