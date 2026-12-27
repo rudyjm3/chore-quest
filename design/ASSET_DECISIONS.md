@@ -205,3 +205,17 @@ Delegated approval as in the earlier 2026-12-27 records: the badges were not ind
 ## Decision record — 2026-12-27: social share image
 
 `src/app/opengraph-image.png` (1200×630) is the wordmark and emblem over a darkened, blurred crop of the Home Port scene. It is composed locally from shipped assets (no new generation) and approved by the assistant under the owner's delegation; the owner has not individually reviewed it. SHA-256 `d40896c54330693938a13b24fa16f46bfd8c2ff1d941c22a8498edeabffda10e`. Next serves it as the Open Graph image; `metadataBase` comes from `NEXT_PUBLIC_APP_URL`. Rights/provenance gate not cleared (decision 12).
+
+## Decision record — 2026-12-27: reward chest and celebration screens (delegated approval)
+
+The owner asked for the reward chest and celebration screens on 2026-12-27 and had delegated approval of art; the chest was not individually reviewed by the owner and can be rejected after merge.
+
+- Art: `ui.reward-chest-open` was redrawn from the selected `reward_chest.jpg` design (red-brown chest, gold brackets, keyhole plate, gold and three blue gems) as a complete sprite, with the loose star coin, diamond, map and table removed; `ui.reward-chest-closed` was edited from that exact render (lid shut, contents removed). Both share one baseline and scale so swapping does not jump. 512×512 RGBA, displayed at 256×256.
+- Rays and confetti are CSS (`CelebrationStage`), not art, and switch off for reduced motion.
+- Screens: the chapter page shows a tap-to-open chest (with the Captain) when a chapter is complete; the adventure page shows an open-chest celebration when the whole campaign is complete. The reward is still granted only by `claimChapterReward` (idempotent); the screen only presents it.
+- Rights/provenance gate not cleared (decision 12).
+
+| File                         | SHA-256                                                            |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `ui/reward-chest-closed.png` | `7787e9a1d7f27fff8097f582ee2f812990f03823b2f0cc08222c55176591d6c8` |
+| `ui/reward-chest-open.png`   | `d39b70682efd181ebc5050b532328e7ea6e764dba241fd63c1087074b4a710ac` |

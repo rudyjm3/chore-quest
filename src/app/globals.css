@@ -309,3 +309,44 @@
     animation: none;
   }
 }
+
+/* Celebration stage: rays and confetti are decorative and switch off for reduced motion. */
+@keyframes cq-rays-turn {
+  to {
+    transform: translateY(-25%) rotate(360deg);
+  }
+}
+@keyframes cq-confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(320px) rotate(540deg);
+  }
+}
+.cq-rays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in srgb, currentColor 38%, transparent) 0deg 10deg,
+    transparent 10deg 30deg
+  );
+  mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  animation: cq-rays-turn 40s linear infinite;
+}
+.cq-confetti {
+  opacity: 0;
+  animation: cq-confetti-fall 2.6s ease-in 2 both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cq-rays {
+    animation: none;
+  }
+  .cq-confetti {
+    display: none;
+  }
+}

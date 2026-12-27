@@ -139,3 +139,9 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 ## 2026-12-27 — Social share image
 
 - Composited with PIL from the shipped Home Port scene, wordmark and emblem (see their entries above); no new generation. Approved by the assistant under the owner's delegation. The legal and commercial review is open and not asserted here.
+
+## 2026-12-27 — Reward chest (open and closed)
+
+- **Generation:** `gpt-image-2-high`. The open chest was redrawn from the owner-selected `reward_chest.jpg` (Home Port v4 / Parrot Island v5 packages) with the Parrot Island reference for style; the closed chest was edited from the open render. Candidates: `design/incoming/production-candidates/2026-12-27/reward-chest/`.
+- **Processing:** background removed deterministically; both fitted at one shared scale and baseline; shipped at 512×512 RGBA.
+- **Approval:** the assistant, under the owner's delegation; not individually reviewed by the owner. The legal and commercial review is open and not asserted.
