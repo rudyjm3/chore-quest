@@ -44,6 +44,8 @@ Production art (`placeholder: false` in the manifest), owner-approved 2026-12-26
 
 - `adventures/pirate/characters/child-avatar-{side,back}.png` (512×768 RGBA, the base's canvas and baseline) and `pip-flying.png` (512×512 RGBA) — used on the dock and lighthouse pages.
 
+- `adventures/pirate/puzzles/<puzzleKey>-<choice>.png` and `route-<tile>.png` (192×192 RGBA, declared 64×64) — puzzle choice icons and route-board tiles, resolved by `puzzle.<puzzleKey>.<choice>` and `route.<tile>` ids; text labels remain on every control.
+
 Every other pirate asset (the map marker) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
 replaced before launch. See `design/ASSET_DECISIONS.md` and `design/asset-audit/PROVENANCE.md` for provenance.
 

@@ -155,6 +155,33 @@ describe("pirate theme data", () => {
     "whispering-jungle",
     "treasure-island",
   ] as const;
+  const PUZZLE_ART_IDS: string[] = (() => {
+    const ids: string[] = [];
+    for (const chapter of pirateAdventure.chapters) {
+      for (const puzzle of chapter.puzzles) {
+        const data = puzzle.config.data as Record<string, unknown>;
+        const keys: string[] =
+          puzzle.type === "sequence-match"
+            ? (data.symbols as string[])
+            : puzzle.type === "pair-match"
+              ? [...(data.parts as { key: string }[]), ...(data.tools as { key: string }[])].map(
+                  (i) => i.key,
+                )
+              : puzzle.type === "clue-order"
+                ? (data.items as { key: string }[]).map((i) => i.key)
+                : [];
+        // Glyph meanings (day, night, danger...) are ideas, not pictures: they stay text.
+        const textOnly =
+          puzzle.key === "temple-glyphs" ? ["day", "night", "danger", "water", "warmth"] : [];
+        for (const key of keys) {
+          if (!textOnly.includes(key)) ids.push(`puzzle.${puzzle.key}.${key.toLowerCase()}`);
+        }
+      }
+    }
+    ids.push(...["water", "trail", "rocks", "start", "goal", "ship"].map((n) => `route.${n}`));
+    return ids;
+  })();
+
   const ITEM_ICON_IDS = [
     "item.supply-crate",
     "item.compass-feather",
@@ -202,11 +229,12 @@ describe("pirate theme data", () => {
       ...EXPRESSIONS.flatMap((e) => [`character.captain.${e}`, `character.pip.${e}`]),
       ...SHIP_TIERS.map((t) => `ship.${t}`),
       ...pirateAdventure.chapters.map((c) => `island.${c.key}`),
+      ...PUZZLE_ART_IDS,
     ]);
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(76);
+    expect(productionIds.size).toBe(129);
   });
 
   describe("production art", () => {
@@ -345,6 +373,21 @@ describe("pirate theme data", () => {
         expect(asset?.placeholder, id).toBe(false);
         expect(readPngHeader(asset?.path ?? ""), id).toEqual({
           ...size,
+          colorType: COLOR_TYPE_RGBA,
+        });
+      }
+    });
+
+    it("has 192x192 RGBA art for every puzzle choice and the six route tiles", () => {
+      const ids = PUZZLE_ART_IDS;
+      expect(ids).toHaveLength(53);
+      for (const id of ids) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === id);
+        expect(asset, id).toBeDefined();
+        expect(asset?.placeholder, id).toBe(false);
+        expect(readPngHeader(asset?.path ?? ""), id).toEqual({
+          width: 192,
+          height: 192,
           colorType: COLOR_TYPE_RGBA,
         });
       }

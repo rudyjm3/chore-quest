@@ -2,7 +2,9 @@
 
 import { useState, useTransition } from "react";
 
+import { PuzzleIcon } from "@/components/shared/puzzle-icon";
 import { Button } from "@/components/ui/button";
+import type { AssetEntry } from "@/game/schemas";
 
 import { submitPuzzleAction } from "../actions";
 import { sceneStore } from "../scene-store";
@@ -34,6 +36,7 @@ export function CluePuzzle({
   clues,
   hint,
   solved,
+  art = {},
 }: {
   puzzleId: string;
   title: string;
@@ -42,6 +45,8 @@ export function CluePuzzle({
   clues: string[];
   hint?: string | null;
   solved: boolean;
+  /** Theme art per choice key (from the theme manifest); choices without art show their text only. */
+  art?: Record<string, AssetEntry>;
 }) {
   const [order, setOrder] = useState<Array<string | null>>(() =>
     Array.from({ length: slots }, () => null),
@@ -171,7 +176,10 @@ export function CluePuzzle({
                     onClick={() => take(at)}
                   >
                     <span>{at + 1}</span>
-                    <span>{key ? labelOf(key) : "Empty"}</span>
+                    <span className="flex items-center gap-2">
+                      {key ? <PuzzleIcon asset={art[key]} className="size-9" /> : null}
+                      {key ? labelOf(key) : "Empty"}
+                    </span>
                   </Button>
                 </li>
               ))}
@@ -191,6 +199,7 @@ export function CluePuzzle({
                   className="min-h-12 rounded-2xl px-4 font-bold"
                   onClick={() => place(item.key)}
                 >
+                  <PuzzleIcon asset={art[item.key]} className="size-9" />
                   {item.label}
                 </Button>
               ))}

@@ -152,3 +152,7 @@ deduplicated by `adventure-complete:{childId}:{adventureId}`, text limited to th
 3. Run `pnpm db:seed` (idempotent upserts by key).
 4. No changes to services, schema or shared components should be necessary; if they are, the engine is
    missing a generic capability — add it generically.
+
+### Puzzle art ids
+
+Optional, theme-owned art for puzzle choices is resolved from the manifest by id: `puzzle.<puzzleKey>.<choiceKey lowercased>` (a sequence-match symbol, a pair-match part or tool key, a clue-order item key) and `route.<water|trail|rocks|start|goal|ship>` for route-plan boards. A choice without an entry renders as text only; the answer sent to the server is unchanged.

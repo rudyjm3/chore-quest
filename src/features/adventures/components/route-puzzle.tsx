@@ -2,7 +2,9 @@
 
 import { useState, useTransition } from "react";
 
+import { PuzzleIcon } from "@/components/shared/puzzle-icon";
 import { Button } from "@/components/ui/button";
+import type { AssetEntry } from "@/game/schemas";
 import {
   ROUTE_PLAN_MAX_MOVES,
   stepOnBoard,
@@ -30,6 +32,8 @@ const ARROWS: Array<{ move: RoutePlanMove; label: string; glyph: string }> = [
   { move: "down", label: "Down", glyph: "⬇️" },
 ];
 
+export type RouteTileName = "water" | "trail" | "rocks" | "start" | "goal" | "ship";
+
 const same = (a: RoutePlanCell, b: RoutePlanCell) => a.x === b.x && a.y === b.y;
 /** Columns and rows are numbered from 1 for people. */
 const spoken = (cell: RoutePlanCell) => `column ${cell.x + 1}, row ${cell.y + 1}`;
@@ -44,11 +48,14 @@ export function RoutePuzzle({
   title,
   board,
   solved,
+  tiles = {},
 }: {
   puzzleId: string;
   title: string;
   board: RoutePlanClientView;
   solved: boolean;
+  /** Theme art for the board cells; cells without art keep the emoji and colour fallback. */
+  tiles?: Partial<Record<RouteTileName, AssetEntry>>;
 }) {
   const [moves, setMoves] = useState<RoutePlanMove[]>([]);
   const [verdict, setVerdict] = useState<Verdict>({ kind: "none" });
@@ -174,7 +181,25 @@ export function RoutePuzzle({
       ) : (
         <>
           <p className="text-sm font-bold">
-            Plan a route from ⚓ to 🏴‍☠️ without touching a 🪨 rock.
+            Plan a route from{" "}
+            {tiles.start ? (
+              <PuzzleIcon asset={tiles.start} className="inline size-6 align-middle" />
+            ) : (
+              "⚓"
+            )}
+            <span className="sr-only"> the start</span> to{" "}
+            {tiles.goal ? (
+              <PuzzleIcon asset={tiles.goal} className="inline size-6 align-middle" />
+            ) : (
+              "🏴‍☠️"
+            )}
+            <span className="sr-only"> the goal</span> without touching a{" "}
+            {tiles.rocks ? (
+              <PuzzleIcon asset={tiles.rocks} className="inline size-6 align-middle" />
+            ) : (
+              "🪨"
+            )}
+            <span className="sr-only"> rock</span>.
           </p>
           <div
             key={attempts}
@@ -193,24 +218,37 @@ export function RoutePuzzle({
               const isReef = board.reefs.some((r) => same(r, cell));
               const isShip = same(cell, ship);
               const visited = trail.some((t) => same(t, cell));
-              const glyph = isShip
-                ? "⛵"
+              const tile: RouteTileName = isShip
+                ? "ship"
                 : isReef
-                  ? "🪨"
+                  ? "rocks"
                   : same(cell, board.goal)
-                    ? "🏴‍☠️"
+                    ? "goal"
                     : same(cell, board.start)
-                      ? "⚓"
+                      ? "start"
                       : visited
-                        ? "·"
-                        : "";
+                        ? "trail"
+                        : "water";
+              const glyph = tiles[tile]
+                ? ""
+                : isShip
+                  ? "⛵"
+                  : isReef
+                    ? "🪨"
+                    : same(cell, board.goal)
+                      ? "🏴‍☠️"
+                      : same(cell, board.start)
+                        ? "⚓"
+                        : visited
+                          ? "·"
+                          : "";
               return (
                 <div
                   key={i}
                   aria-hidden="true"
                   data-testid={`route-cell-${cell.x}-${cell.y}`}
                   data-kind={isReef ? "reef" : isShip ? "ship" : visited ? "trail" : "water"}
-                  className={`flex aspect-square items-center justify-center rounded-lg text-xl ${
+                  className={`relative flex aspect-square items-center justify-center overflow-hidden rounded-lg text-xl ${
                     isReef
                       ? "bg-pirate-wood/40"
                       : visited
@@ -218,6 +256,10 @@ export function RoutePuzzle({
                         : "bg-pirate-parchment/80"
                   }`}
                 >
+                  <PuzzleIcon
+                    asset={tiles[tile]}
+                    className="absolute inset-0 size-full object-cover"
+                  />
                   {glyph}
                 </div>
               );

@@ -74,6 +74,7 @@ export default async function LocationPage({
         <PuzzlePanel
           ctx={ctx}
           adventureKey={state.adventure.key}
+          themeKey={state.adventure.themeKey}
           chapterKey={chapter.key}
           puzzleKey={view.puzzleKey}
           available={view.available}
