@@ -26,7 +26,7 @@ export function ParentShell({
           <p className="truncate text-xs text-muted-foreground">{userName}</p>
         </div>
         <ParentNav variant="sidebar" unread={unreadCount} />
-        <div className="mt-auto pt-4">{signOut}</div>
+        <div className="mt-auto border-t pt-4 [&>button]:w-full">{signOut}</div>
       </aside>
       <div className="flex flex-1 flex-col">
         <header className="flex items-center justify-between border-b bg-card px-4 py-3 md:hidden">

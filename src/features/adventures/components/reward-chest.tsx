@@ -94,7 +94,7 @@ export function RewardChest({
               alt={helper.alt}
               width={helper.width}
               height={helper.height}
-              className="hidden h-32 w-auto sm:block"
+              className="h-52 w-auto sm:h-72"
             />
           ) : null}
           {chest ? (
@@ -108,8 +108,8 @@ export function RewardChest({
               height={chest.height}
               className={
                 opened
-                  ? "cq-pop size-48 object-contain sm:size-56"
-                  : "size-48 object-contain sm:size-56"
+                  ? "cq-pop size-40 object-contain sm:size-56"
+                  : "size-40 object-contain sm:size-56"
               }
               priority
             />
