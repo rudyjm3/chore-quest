@@ -350,3 +350,21 @@
     display: none;
   }
 }
+
+/* Sprite strips (SpriteStrip): one row of equal frames, stepped with background-position. */
+@keyframes cq-sprite-play {
+  to {
+    background-position: 100% 0;
+  }
+}
+.cq-sprite {
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  animation: cq-sprite-play var(--cq-sprite-duration, 1s) steps(var(--cq-sprite-steps), jump-none)
+    infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cq-sprite {
+    animation: none;
+  }
+}

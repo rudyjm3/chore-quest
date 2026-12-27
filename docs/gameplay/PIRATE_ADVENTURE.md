@@ -189,3 +189,4 @@ the cove requires a `map-fragment` and rewards the `cove-pearl` collectible; Pip
 
 - **Chapter reward:** a completed, unclaimed chapter shows `RewardChest` (tap "Open the chest"). It calls `claimChapterRewardAction`, which is idempotent per chapter, then shows the open chest, confetti and the reward chips. The screen is presentation only; amounts come from the chapter config and are granted by the service.
 - **Campaign complete:** `/child/adventure` shows an open-chest celebration. Both use the theme-neutral `CelebrationStage`; the pirate colours come from `ART_FRAMES.pirate` in `src/features/adventures/art-frames.ts`.
+- **Crew-camp ship:** draws the highest owned tier with its 12-frame sailing strip (`ship.<tier>.sailing`, falls back to the still). Worn items are drawn on the hull at each slot's `overlay` anchor; art comes from `worn.<iconKey>` or else the item icon, and slots without an overlay show icon tiles.

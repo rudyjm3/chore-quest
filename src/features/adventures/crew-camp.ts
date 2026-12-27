@@ -52,6 +52,8 @@ export interface SceneSlotView {
   label: string;
   x: number;
   y: number;
+  /** Where the worn item is drawn on the ship, when the theme defines it (percent of the art box). */
+  overlay?: { x: number; y: number; width: number };
   /** What is worn in this slot, or null when it is empty. */
   worn: SceneSlotItem | null;
 }
@@ -61,7 +63,10 @@ export interface SceneSlotView {
  * drawn (the picker still lists them); anchors without any owned item show as empty spots.
  */
 export function buildSceneSlots(
-  anchors: Record<string, { x: number; y: number; label: string }>,
+  anchors: Record<
+    string,
+    { x: number; y: number; label: string; overlay?: { x: number; y: number; width: number } }
+  >,
   owned: Record<string, SceneSlotItem[]>,
 ): SceneSlotView[] {
   return Object.entries(anchors).map(([slot, anchor]) => ({
@@ -69,6 +74,7 @@ export function buildSceneSlots(
     label: anchor.label,
     x: anchor.x,
     y: anchor.y,
+    overlay: anchor.overlay,
     worn: owned[slot]?.find((i) => i.equipped) ?? null,
   }));
 }

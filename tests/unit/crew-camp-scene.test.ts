@@ -52,8 +52,25 @@ describe("pirate crew-camp scene data", () => {
       expect(getItemAsset("pirate", i.iconKey), `art for ${i.key}`).not.toBeNull();
     }
   });
+  it("keeps every overlay inside the art box and gives every slot one", () => {
+    for (const [slot, anchor] of Object.entries(scene?.slots ?? {})) {
+      const o = anchor.overlay;
+      expect(o, `overlay for ${slot}`).toBeDefined();
+      expect(o!.x - o!.width / 2, slot).toBeGreaterThanOrEqual(0);
+      expect(o!.x + o!.width / 2, slot).toBeLessThanOrEqual(100);
+      expect(o!.y, slot).toBeGreaterThan(0);
+    }
+  });
   it("returns null for an unknown theme", () => {
     expect(getCrewCampScene("nope")).toBeNull();
+  });
+});
+
+describe("buildSceneSlots overlays", () => {
+  it("passes the theme overlay through so the scene can draw the item on the ship", () => {
+    const overlay = { x: 50, y: 8, width: 18 };
+    const slots = buildSceneSlots({ head: { x: 50, y: 10, label: "Head", overlay } }, {});
+    expect(slots[0].overlay).toEqual(overlay);
   });
 });
 

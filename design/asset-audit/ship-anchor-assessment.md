@@ -63,3 +63,7 @@ Because the rig is identical, one shared anchor set is correct for all tiers. Th
 | flag | fly end of the pennant (390, 100)     | 61, 21          |
 
 Derived by eyeballing marker overlays on all five ships against the measured bbox/flag/sail numbers, then dividing by 640 and 480. At the scene's max width (448 px) the head and flag tiles (56 px) do not overlap (72 px apart; 56 px at a 350 px-wide frame).
+
+## Update 2026-12-27 (later) — overlays use the anchors
+
+The slots now also carry an `overlay` (centre and width, percent of the art box) so worn items are drawn on the ship at those anchors (`pirateCrewCampScene` in `camp.ts`). The icon tiles remain for empty slots and for slots without an overlay.

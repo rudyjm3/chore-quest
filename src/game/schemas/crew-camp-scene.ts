@@ -14,6 +14,16 @@ export const crewCampSceneSchema = z.object({
    * rig, because `slots` are a single set of anchors for all of them (percent of the 4:3 art box).
    */
   shipAssetId: z.string(),
-  slots: z.record(z.string(), positionSchema.extend({ label: z.string() })),
+  slots: z.record(
+    z.string(),
+    positionSchema.extend({
+      label: z.string(),
+      /**
+       * Where a worn item is drawn ON the ship: centre `x`/`y` and `width`, all percent of the art box.
+       * Omit it to show the item as an icon tile at the anchor instead.
+       */
+      overlay: positionSchema.extend({ width: z.number().min(1).max(100) }).optional(),
+    }),
+  ),
 });
 export type CrewCampScene = z.infer<typeof crewCampSceneSchema>;
