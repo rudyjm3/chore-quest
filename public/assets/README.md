@@ -36,4 +36,4 @@ Production art (`placeholder: false` in the manifest), owner-approved 2026-12-26
 Every other pirate asset (achievement badges, UI) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
 replaced before launch. See `design/ASSET_DECISIONS.md` and `design/asset-audit/PROVENANCE.md` for provenance.
 
-Brand art (wordmark, emblem, PWA icons) is not theme art and lives in `public/brand/`, with the app icon files in `src/app/` (`icon.png`, `apple-icon.png`, `favicon.ico`).
+Brand art (wordmark, emblem, PWA icons) is not theme art and lives in `public/brand/`, described by `src/lib/brand-assets.ts`, with the app icon files in `src/app/` (`icon.png`, `apple-icon.png`, `favicon.ico`).

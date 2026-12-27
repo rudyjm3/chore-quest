@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+import { brandAssets } from "@/lib/brand-assets";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Chore Quest",
@@ -10,9 +12,17 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#12304a",
     theme_color: "#2f5d8a",
     icons: [
-      { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
-      { src: "/brand/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      ...[brandAssets.icon192, brandAssets.icon512].map((a) => ({
+        src: a.path,
+        sizes: `${a.width}x${a.height}`,
+        type: "image/png",
+      })),
+      {
+        src: brandAssets.maskable512.path,
+        sizes: `${brandAssets.maskable512.width}x${brandAssets.maskable512.height}`,
+        type: "image/png",
+        purpose: "maskable" as const,
+      },
     ],
   };
 }

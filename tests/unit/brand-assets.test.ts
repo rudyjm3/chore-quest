@@ -3,6 +3,8 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { brandAssets } from "@/lib/brand-assets";
+
 function pngHeader(file: string) {
   const buf = readFileSync(path.join(process.cwd(), file));
   expect(buf.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
@@ -12,15 +14,15 @@ function pngHeader(file: string) {
 const RGBA = 6;
 
 describe("brand assets", () => {
-  it.each([
-    ["public/brand/wordmark.png", 1600, 400, RGBA],
-    ["public/brand/emblem.png", 1024, 1024, RGBA],
-    ["public/brand/icon-192.png", 192, 192, RGBA],
-    ["public/brand/icon-512.png", 512, 512, RGBA],
-    ["public/brand/maskable-512.png", 512, 512, RGBA],
+  const cases: [string, number, number, number][] = [
+    ...Object.values(brandAssets).map(
+      (a) => [`public${a.path}`, a.width, a.height, RGBA] as [string, number, number, number],
+    ),
     ["src/app/icon.png", 512, 512, RGBA],
     ["src/app/apple-icon.png", 180, 180, RGBA],
-  ])("%s is %ix%i", (file, width, height, colorType) => {
+  ];
+
+  it.each(cases)("%s is %ix%i", (file, width, height, colorType) => {
     expect(pngHeader(file)).toEqual({ width, height, colorType });
   });
 
