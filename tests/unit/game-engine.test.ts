@@ -14,7 +14,12 @@ import {
 } from "@/game/engine";
 import { getPuzzleVerifier } from "@/game/puzzles";
 import { adventureDefinitionSchema, assetManifestSchema } from "@/game/schemas";
-import { pirateAdventure, pirateAssetManifest, pirateItems } from "@/game/themes/pirate";
+import {
+  pirateAchievements,
+  pirateAdventure,
+  pirateAssetManifest,
+  pirateItems,
+} from "@/game/themes/pirate";
 
 describe("chapter unlock conditions", () => {
   const parrotIsland = pirateAdventure.chapters.find((c) => c.key === "parrot-island")!;
@@ -182,6 +187,7 @@ describe("pirate theme data", () => {
       "character.child-avatar-base",
       "scene.home-port",
       ...ITEM_ICON_IDS,
+      ...pirateAchievements.map((a) => a.iconKey ?? ""),
       ...CHAPTER_SCENE_KEYS.map((k) => `scene.${k}`),
       ...LOCATION_KEYS.map((k) => `location.${k}`),
       ...EXPRESSIONS.flatMap((e) => [`character.captain.${e}`, `character.pip.${e}`]),
@@ -191,7 +197,7 @@ describe("pirate theme data", () => {
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(52);
+    expect(productionIds.size).toBe(63);
   });
 
   describe("production art", () => {
@@ -250,6 +256,23 @@ describe("pirate theme data", () => {
         expect(asset, item.key).toBeDefined();
         if (item.type !== "SHIP") continue;
         expect(asset?.placeholder, item.key).toBe(false);
+      }
+    });
+
+    it("has a transparent 192x192 badge for every achievement", () => {
+      expect(pirateAchievements).toHaveLength(11);
+      for (const achievement of pirateAchievements) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === achievement.iconKey);
+        expect(asset, achievement.key).toBeDefined();
+        expect(asset?.placeholder, achievement.key).toBe(false);
+        expect(asset?.path, achievement.key).toMatch(
+          /^\/assets\/adventures\/pirate\/achievements\/[a-z-]+\.png$/,
+        );
+        expect(readPngHeader(asset?.path ?? ""), achievement.key).toEqual({
+          width: 192,
+          height: 192,
+          colorType: COLOR_TYPE_RGBA,
+        });
       }
     });
 

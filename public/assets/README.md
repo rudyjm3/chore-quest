@@ -33,7 +33,9 @@ Production art (`placeholder: false` in the manifest), owner-approved 2026-12-26
 - `adventures/pirate/collectibles/*.png` (14) and `adventures/pirate/cosmetics/*.png` (5) — 192×192 RGBA item, cosmetic and upgrade icons displayed at 96×96
   (`item.*`, `cosmetic.*`, `upgrade.*`, including the new `item.magic-compass`).
 
-Every other pirate asset (achievement badges, UI) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
+- `adventures/pirate/achievements/*.png` (11) — 192×192 RGBA badge icons displayed at 96×96 (`achievement.*`), shown in the badge gallery.
+
+Every other pirate asset (UI) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
 replaced before launch. See `design/ASSET_DECISIONS.md` and `design/asset-audit/PROVENANCE.md` for provenance.
 
 Brand art (wordmark, emblem, PWA icons) is not theme art and lives in `public/brand/`, described by `src/lib/brand-assets.ts`, with the app icon files in `src/app/` (`icon.png`, `apple-icon.png`, `favicon.ico`).

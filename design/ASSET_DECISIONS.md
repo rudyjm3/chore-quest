@@ -179,3 +179,25 @@ Delegated approval, as in the chapter-scene record above: the 14 collectible ico
 | `maskable-512.png`   | `11ed71a3728124d00c37c6cd3083ffc02c518009d7dc2896f2bc848c0d002835` |
 | `app/icon.png`       | `1de9321f0dda0d7f47ace4324d724822ada06798533c1499977ad9d74c10992d` |
 | `app/apple-icon.png` | `cdfc6cc99d57a5300593f3e4f18e2360dcd335955b5ae65ece4f31cf34134d70` |
+
+## Decision record — 2026-12-27: 11 achievement badges shipped under delegated approval
+
+Delegated approval as in the earlier 2026-12-27 records: the badges were not individually reviewed by the owner and can be rejected after merge. They passed a vision audit on dark and magenta backgrounds (consistent medallion family, no baked text or compass letters, no halos).
+
+- 192×192 RGBA PNG displayed at 96×96, `placeholder: false`, manifest ids `achievement.*` (type `icon`), one per `pirateAchievements` entry. All medallions share one diameter (1000 px in the 1024 master).
+- The badge gallery (`/child/achievements`) now renders them; locked badges are shown greyscale at 50% opacity. The gallery resolves the theme through the achievement's `adventureKey` so the page stays theme-neutral.
+- Source candidates: `design/incoming/production-candidates/2026-12-27/badges/`. This does not clear the rights/provenance gate (decision 12).
+
+| File                                 | SHA-256                                                            |
+| ------------------------------------ | ------------------------------------------------------------------ |
+| `achievements/deckhand.png`          | `709239d14d2716293d47c9cf8eaa1cf9a3472d2e31f6fc0ea1ce8d7537afab39` |
+| `achievements/able-seaman.png`       | `c8562e7ea8d2789a4a30a1f6d65a7be694afa59e847b7b9a32874bec0bc41880` |
+| `achievements/ship-shape.png`        | `09b0f489253973a305f926c24213f8cfb6deb8049172ff11ec533f8d3168e791` |
+| `achievements/anchors-aweigh.png`    | `ba6325964ba9cb29ed5d63a4d4ac19ac89a0829e611b0aec0415bb8e1048a0a6` |
+| `achievements/true-north.png`        | `ccdbac762ae8467da43fa89ec67e4615f21c8e687416e6e3beb677aeea6ffb41` |
+| `achievements/master-shipwright.png` | `fe8f4d12e6a4d5e9d8f19a45ca5a647048fb24571083ef1dc8e0b34dc8ce93d3` |
+| `achievements/reef-navigator.png`    | `b9b76526e874aed7c5699170c8d9956fb825f3171b2f5ec9a2986f4a14f3878f` |
+| `achievements/kraken-slayer.png`     | `1bdab7c1cf08ed97a3e6922173f9806a585496a7c50ecc869688315b433dd479` |
+| `achievements/clue-reader.png`       | `b3ea2ba43fd8c54d348bf0dd4662b9636cdecbb143d4bca4a585f2846cd121d2` |
+| `achievements/temple-explorer.png`   | `8344de3e5ae9d43298fa77a21117ccf846ecf60cb450ca9d998e4fa176ccff33` |
+| `achievements/legend.png`            | `d76089c6534e6067ef7a28971e2df676a3670337ef90db9b6ca786565f36f554` |
