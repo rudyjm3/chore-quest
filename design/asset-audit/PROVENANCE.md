@@ -103,3 +103,11 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 - **Owner statement:** the owner approved these assets on 2026-12-27 (see `design/ASSET_DECISIONS.md`).
 - **Not asserted:** the legal and commercial review (generation service terms, output ownership, trademark, likeness) remains open; this entry does not claim it is complete or cleared.
 - **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.
+
+## 2026-12-27 — Production chapter scenes (Parrot Island, Shipwreck Cove, Skull Reef, Whispering Jungle, Treasure Island)
+
+- **Generation:** generated with OpenAI `gpt-image-2-high` on 2026-12-27, one pass each. Parrot Island was rebuilt from the owner-selected `parrot_island_scene.jpg` plus the Parrot Island reference; the other four were created from the approved island markers plus the reference. Candidates and hotspot overlays are in `design/incoming/production-candidates/2026-12-27/scenes/`.
+- **Processing:** Lanczos upscale 1672×941 to 3200×1800, WebP quality 88. No hand-painted additions are recorded here.
+- **Approval:** approved by the assistant under the owner's delegation on 2026-12-27, not by the owner directly (see `design/ASSET_DECISIONS.md`).
+- **Not asserted:** the legal and commercial review (generation service terms, output ownership, trademark) remains open; this entry does not claim it is complete or cleared.
+- **Shipped files:** SHA-256 values are listed in `design/ASSET_DECISIONS.md`.

@@ -143,6 +143,13 @@ describe("pirate theme data", () => {
   ] as const;
   const EXPRESSIONS = ["joyful", "thinking", "surprised"] as const;
 
+  const CHAPTER_SCENE_KEYS = [
+    "parrot-island",
+    "shipwreck-cove",
+    "skull-reef",
+    "whispering-jungle",
+    "treasure-island",
+  ] as const;
   const SHIP_TIERS = ["starter", "explorer", "voyager", "captain", "legendary"] as const;
 
   it("asset manifest validates and flags placeholders", () => {
@@ -153,6 +160,7 @@ describe("pirate theme data", () => {
       "character.pip",
       "character.child-avatar-base",
       "scene.home-port",
+      ...CHAPTER_SCENE_KEYS.map((k) => `scene.${k}`),
       ...LOCATION_KEYS.map((k) => `location.${k}`),
       ...EXPRESSIONS.flatMap((e) => [`character.captain.${e}`, `character.pip.${e}`]),
       ...SHIP_TIERS.map((t) => `ship.${t}`),
@@ -161,7 +169,7 @@ describe("pirate theme data", () => {
     for (const asset of pirateAssetManifest.assets) {
       expect(asset.placeholder, asset.id).toBe(!productionIds.has(asset.id));
     }
-    expect(productionIds.size).toBe(28);
+    expect(productionIds.size).toBe(33);
   });
 
   describe("production art", () => {
@@ -197,6 +205,17 @@ describe("pirate theme data", () => {
       expect(file.subarray(23, 26).toString("hex"), publicPath).toBe("9d012a");
       return { width: file.readUInt16LE(26) & 0x3fff, height: file.readUInt16LE(28) & 0x3fff };
     }
+
+    it("has a 3200x1800 WebP scene for each of the five other chapters", () => {
+      for (const key of CHAPTER_SCENE_KEYS) {
+        const asset = pirateAssetManifest.assets.find((a) => a.id === `scene.${key}`);
+        expect(asset?.type, key).toBe("scene");
+        expect(asset?.chapterKey, key).toBe(key);
+        expect(asset?.path, key).toBe(`/assets/adventures/pirate/scenes/${key}.webp`);
+        expect([asset?.width, asset?.height], key).toEqual([1600, 900]);
+        expect(readWebpSize(asset?.path ?? ""), key).toEqual({ width: 3200, height: 1800 });
+      }
+    });
 
     it("has a 3200x1800 WebP Home Port scene displayed at 1600x900", () => {
       const asset = pirateAssetManifest.assets.find((a) => a.id === "scene.home-port");

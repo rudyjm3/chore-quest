@@ -113,3 +113,21 @@ Shipped file hashes (verified with `sha256sum`, 2026-12-27):
 | `characters/pip-joyful.png`        | `fd1ac0b5872b0c870ac12d01ec38c1c8d62da1b34f3245310d95bfe8cd51d332` |
 | `characters/pip-thinking.png`      | `fd737d24aaab412bb234c88128ae5115f23a061d0c4b6c6b0ab1df1db9265f81` |
 | `characters/pip-surprised.png`     | `99715a8c021bc7029c3e06fe6776ab17317e0d25627ea96c6e5b13844144eac1` |
+
+## Decision record — 2026-12-27: five chapter scenes shipped under delegated approval
+
+The owner delegated approval of the remaining production art to the assistant on 2026-12-27 ("continue on all work needed without me checking in to approve anything"). The Parrot Island, Shipwreck Cove, Skull Reef, Whispering Jungle and Treasure Island scenes were therefore **not individually reviewed by the owner before merge**; they passed an automated vision audit and a hotspot-overlay check (each hotspot sits on its intended landmark, no baked text, UI, pins, characters or reward items). The owner can still reject any of them after merge.
+
+- Shipped as 3200×1800 WebP (Lanczos 1.9x upscale of a 1672×941 model output), displayed at 1600×900; `placeholder: false`. The five placeholder SVGs are deleted.
+- Landmarks were painted to the existing authored hotspot positions in `src/game/themes/pirate/adventure.ts`, so the hotspots were not retuned.
+- Treasure Island deliberately shows no chest or gold (reward state is app-rendered). Skull Reef shows a friendly skull-shaped rock and no kraken.
+- Parrot Island was rebuilt from `parrot_island_scene.jpg` with its baked pins, route, speech bubble and parrot removed; the other four were created from the approved island markers and the Parrot Island reference.
+- Source candidates: `design/incoming/production-candidates/2026-12-27/scenes/`. This does not clear the rights/provenance gate (decision 12).
+
+| File                            | SHA-256                                                            |
+| ------------------------------- | ------------------------------------------------------------------ |
+| `scenes/parrot-island.webp`     | `3e3dd69c32f20dd7b584591216e9f959cf78468dec288469b561766031c4fd03` |
+| `scenes/shipwreck-cove.webp`    | `b65fa71698875a484d822819b43478c72d43fce30e6b0830cdc38b95d234ffba` |
+| `scenes/skull-reef.webp`        | `c20a76859b56212b5ce1f29449d82569f17085abcad54a33441c63dc125c0819` |
+| `scenes/whispering-jungle.webp` | `e46d68be598b7fcf9c838976a0f8add29e9292fe442202b383c68439af0aa619` |
+| `scenes/treasure-island.webp`   | `c5868baf941076c10b3b8d5550318154c1045d0f3480551b035ae19d2e2fa4f2` |
