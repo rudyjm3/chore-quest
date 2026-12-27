@@ -2,7 +2,9 @@
 
 import { useState, useTransition } from "react";
 
+import { PuzzleIcon } from "@/components/shared/puzzle-icon";
 import { Button } from "@/components/ui/button";
+import type { AssetEntry } from "@/game/schemas";
 
 import { submitPuzzleAction } from "../actions";
 import { sceneStore } from "../scene-store";
@@ -34,6 +36,7 @@ export function PairPuzzle({
   tools,
   hint,
   solved,
+  art = {},
 }: {
   puzzleId: string;
   title: string;
@@ -41,6 +44,8 @@ export function PairPuzzle({
   tools: Labelled[];
   hint?: string | null;
   solved: boolean;
+  /** Theme art per choice key (from the theme manifest); choices without art show their text only. */
+  art?: Record<string, AssetEntry>;
 }) {
   const [pairs, setPairs] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<string | null>(parts[0]?.key ?? null);
@@ -158,7 +163,10 @@ export function PairPuzzle({
                       className="min-h-12 w-full justify-between gap-3 rounded-2xl px-4 text-left text-base font-black"
                       onClick={() => choosePart(part.key)}
                     >
-                      <span>{part.label}</span>
+                      <span className="flex items-center gap-2">
+                        <PuzzleIcon asset={art[part.key]} className="size-10" />
+                        {part.label}
+                      </span>
                       <span className="text-sm font-bold" data-testid={`part-${part.key}-tool`}>
                         {tool ? `🔧 ${tool}` : "Choose a tool"}
                       </span>
@@ -185,6 +193,7 @@ export function PairPuzzle({
                   }`}
                   onClick={() => chooseTool(tool.key)}
                 >
+                  <PuzzleIcon asset={art[tool.key]} className="size-9" />
                   {tool.label}
                 </Button>
               ))}

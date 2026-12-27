@@ -2,7 +2,9 @@
 
 import { useState, useTransition } from "react";
 
+import { PuzzleIcon } from "@/components/shared/puzzle-icon";
 import { Button } from "@/components/ui/button";
+import type { AssetEntry } from "@/game/schemas";
 
 import { submitPuzzleAction } from "../actions";
 import { sceneStore } from "../scene-store";
@@ -30,6 +32,7 @@ export function SequencePuzzle({
   symbols,
   hint,
   solved,
+  art = {},
 }: {
   puzzleId: string;
   title: string;
@@ -37,6 +40,8 @@ export function SequencePuzzle({
   hint?: string | null;
   /** Server-side truth (the puzzle objective is complete); stays mounted so the celebration can finish. */
   solved: boolean;
+  /** Theme art per choice key (from the theme manifest); choices without art show their text only. */
+  art?: Record<string, AssetEntry>;
 }) {
   const [picks, setPicks] = useState<string[]>([]);
   const [verdict, setVerdict] = useState<Verdict>({ kind: "none" });
@@ -144,7 +149,14 @@ export function SequencePuzzle({
                     className="flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-pirate-wood px-3 text-lg font-black text-white"
                   >
                     <span className="sr-only">Step {i + 1}: </span>
-                    {symbol}
+                    {art[symbol] ? (
+                      <>
+                        <PuzzleIcon asset={art[symbol]} className="size-9" />
+                        <span className="sr-only">{symbol}</span>
+                      </>
+                    ) : (
+                      symbol
+                    )}
                   </li>
                 ))
               )}
@@ -159,9 +171,14 @@ export function SequencePuzzle({
                 variant="secondary"
                 disabled={locked}
                 aria-label={`Add ${symbol}`}
-                className="size-16 rounded-2xl text-2xl font-black"
+                className={
+                  art[symbol]
+                    ? "h-auto min-h-20 w-20 flex-col gap-0.5 rounded-2xl px-1 py-1.5 text-xs font-black"
+                    : "size-16 rounded-2xl text-2xl font-black"
+                }
                 onClick={() => pick(symbol)}
               >
+                <PuzzleIcon asset={art[symbol]} className="size-12" />
                 {symbol}
               </Button>
             ))}

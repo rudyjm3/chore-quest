@@ -183,6 +183,7 @@ export default async function ChapterPage({ params }: PageProps<"/child/adventur
                 key={puzzle.id}
                 ctx={ctx}
                 adventureKey={state.adventure.key}
+                themeKey={state.adventure.themeKey}
                 chapterKey={chapter.key}
                 puzzleKey={puzzle.key}
                 available={objective?.available ?? true}

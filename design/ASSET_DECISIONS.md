@@ -266,3 +266,68 @@ Built under the standing delegation (the owner asked to continue the remaining l
 | `characters/child-avatar-side.png` | `e54cc1b650a15a0048b6a4ac5f169bdff754c222787a788ab651e6d417b766e7` |
 | `characters/child-avatar-back.png` | `9e29f52b2db5b85219d0f7146b6fac82294aed3ac27364f31b4819eedcabafe8` |
 | `characters/pip-flying.png`        | `409f6e2268d7ed7e30fdc5234541cee7d08088e9a556f01853ad825ff8372435` |
+
+## Decision record — 2026-12-27: puzzle symbols and route-board tiles (delegated approval)
+
+Built under the standing delegation (the owner asked to continue the list in order); not individually reviewed by the owner, who can reject them after merge.
+
+- **Scope:** 47 choice icons and 6 route tiles = 53 images (`/assets/adventures/pirate/puzzles/`). Choices: compass N/E/S/W, Kraken tentacle moves, lock anchor/skull/cannon/compass, ship repair parts and tools, Kraken weak points and tools, temple glyph carvings, ruins relics and chest runes. The glyph meanings (day, night, danger, water, warmth) stay text because they are ideas, not objects.
+- **Method:** generated as sheets in the style of an approved icon, cut apart deterministically (connected components, no halo), fitted to 192×192 RGBA and declared 64×64. The route tiles are full-bleed rounded squares that share one water background so they tile into a board.
+- **Behaviour is unchanged:** puzzle answers, verification and the data sent to the browser are exactly what they were. The art is looked up by the puzzle's own keys (`puzzle.<puzzleKey>.<choice key lowercased>`, `route.<tile>`) and the text label stays on every control for accessibility and as the fallback when art is missing.
+- Rights/provenance gate not cleared (decision 12).
+
+| File                                      | SHA-256                                                            |
+| ----------------------------------------- | ------------------------------------------------------------------ |
+| `puzzles/compass-puzzle-n.png`            | `159de2eed42ec73e32d3ca07c77c70f26984e315de46307d9c7f0833126bebcf` |
+| `puzzles/compass-puzzle-e.png`            | `4b71b431b7e89764ce833c371347d845360f7710f6c429935bd2d7f57bec8c70` |
+| `puzzles/compass-puzzle-s.png`            | `395320d916c9fc6b850742077577a45c46ea04ac909eb0c272be1f57df560e30` |
+| `puzzles/compass-puzzle-w.png`            | `4e8ca44b074207ef21de1610f61a4a8d8e6d6a484a216b8eb4fc737455c37924` |
+| `puzzles/kraken-tentacles-coil.png`       | `bc9f6d3ac0a94d233091d9d212effd8cf779ba5ad4b7887b88140a241fd0a637` |
+| `puzzles/kraken-tentacles-slam.png`       | `273731a4d7406691aca8bdd91428dee96cfdd61fd238b726d804d158f3c6865f` |
+| `puzzles/kraken-tentacles-sweep.png`      | `b56468c7fb526c5aeb92bb0ddb23e3867aef0b65cc6c604fddc8932a36771749` |
+| `puzzles/kraken-tentacles-snap.png`       | `006ac73a0b4060c542d86992ed7082abb5e02ca768551fe475d480c801efc06b` |
+| `puzzles/treasure-lock-anchor.png`        | `ae2644d8a9ffddae82b3ca562e2717986e09730a1b718f4def3dfba1972806b6` |
+| `puzzles/treasure-lock-skull.png`         | `0b269703f04fd6ec56dcefcc5027ecfafcf9929840563801fdd5b484a59d6e0d` |
+| `puzzles/treasure-lock-cannon.png`        | `19da40efa7494719856aba3063fb55055c499c1cecd4259613761fa88a35b81a` |
+| `puzzles/treasure-lock-compass.png`       | `8928b5381463cf8a8cef3537f77c650b33fe50403def34fdf4c74468dbdc2eb5` |
+| `puzzles/repair-puzzle-hull.png`          | `a56783cb9112579278c75a0ca9bacdae755ae309a683d555f285c5f1ff4e7c9c` |
+| `puzzles/repair-puzzle-mast.png`          | `05ad468f27acb89fcba016b959e69b7f674c0b15d546ff6b8e38578b07ab2b21` |
+| `puzzles/repair-puzzle-sail.png`          | `e5e408950942069483bc4f59267fb2a6414f76bcf643142befde519bf14fc99e` |
+| `puzzles/repair-puzzle-wheel.png`         | `2fdab6d0de4271964117f4943e5dbc34c1bdd1d61a353d3e21f4838ad1728229` |
+| `puzzles/repair-puzzle-anchor.png`        | `41d333da60d326eaa0fb909a9fe4b47223253ac04e547eb11a70a690a02b061d` |
+| `puzzles/repair-puzzle-hammer.png`        | `4823477424f833b9216ba8a4b1b15b78e556af1eb70725ff9d5d31a4688bc3e7` |
+| `puzzles/repair-puzzle-needle.png`        | `5260a0595837260f262e486e2ae2962e9e6732ceb0ec3c4875dbcfa5664d3d47` |
+| `puzzles/repair-puzzle-oil.png`           | `fa4fcf53a49b5cef0eb7ee684318c9e5555a845962a6503f92ecc6ef35278317` |
+| `puzzles/repair-puzzle-saw.png`           | `71a7b18a6e3e403bf4e3901b11ce4b93bf3adaa6e2d953b0605ecaad64eafbb0` |
+| `puzzles/repair-puzzle-wrench.png`        | `225321a94cdcc3856afda3e3f45578a72236f8d53596fd2b7e6d55d722ee079e` |
+| `puzzles/kraken-weak-points-tentacle.png` | `e216db4420642f84d1e138c6b772b14598dc3148b3d33762a65cc2713f32c1a0` |
+| `puzzles/kraken-weak-points-beak.png`     | `cf40c55088f70b8d9b2cfeb7099f62932d09efd931a1979660dd9f1688f03bb3` |
+| `puzzles/kraken-weak-points-eye.png`      | `fc96c4d1b7d0d4bd8e22e889ed79097b43ee6b06243a35b906cf32e38040aafd` |
+| `puzzles/kraken-weak-points-ink.png`      | `f1914dad96e7738647675eaa6e783a705fb911062b69fa6c535172c8a0a089c8` |
+| `puzzles/kraken-weak-points-grip.png`     | `f0a6c29d2e3b572c43d947343dd343003a063c46d58471c5662d1ec4d290a1af` |
+| `puzzles/kraken-weak-points-net.png`      | `f738f4851e9fac43b90619bc16d0741ab750097c753565e2f887579fa8393027` |
+| `puzzles/kraken-weak-points-shield.png`   | `8d6749a4962cdcc54477a569728a59f6d538c5b101d2b696a5fc3312705b47e1` |
+| `puzzles/kraken-weak-points-glass.png`    | `3c3baedc662bf9c55f89dc1004ce19f54124d5d336e012db7b7dda54d7f55490` |
+| `puzzles/kraken-weak-points-lantern.png`  | `2be023e04f99be8dc160eaf0f1f1761360f911066d7700cd6c0ebe77dc79b541` |
+| `puzzles/kraken-weak-points-hook.png`     | `1f71a44c883d8c5f84baf2754ef2ed414dea37e31c7e0d8deec52454752c6d0b` |
+| `puzzles/temple-glyphs-sun.png`           | `a32b378f5882eee3a015248f553402f22fa6ea9174e575974bffd2bbcfb83063` |
+| `puzzles/temple-glyphs-moon.png`          | `f9e437110fe73a8f0e0255a7de9f7d2e8967de844ce6ff502aabf2e720d78756` |
+| `puzzles/temple-glyphs-snake.png`         | `78bfb8c20c58416c7970e6837b38c8675276e89c92bcf58947a8770d6296d090` |
+| `puzzles/temple-glyphs-wave.png`          | `11b0f4fe356bab53fcea6abf9a5b860ec4335d04079af17024a74b740b55adc0` |
+| `puzzles/temple-glyphs-flame.png`         | `94006cca11a03d857bf83ed373522fab5d45fdccc241591e363aa70d174c082e` |
+| `puzzles/treasure-runes-star.png`         | `e10a2663ed8efb559e70c6307aa8587f7f462a2dca2982e545c81023c7630495` |
+| `puzzles/treasure-runes-skull.png`        | `7fc802933b8a15d1655cdd3c52d708323deb3b2333b2478970910239a8c9854b` |
+| `puzzles/treasure-runes-crown.png`        | `4aa02e23c5b3d04d59e36699a1d0a3463efd163a82fea848d096e4bee1e4f0e4` |
+| `puzzles/treasure-runes-flame.png`        | `3cd2ad5fbdf6658a0c5d56eb4d2a0d606d614592105bc4092d021049aad25682` |
+| `puzzles/treasure-runes-wave.png`         | `57d512fc65922f95939e578cee6bf273ce388ef2c15b0316513395382095c610` |
+| `puzzles/route-water.png`                 | `8004ca1dd19e81db343420507b6e15ba7229ba3ad026bcb86d522746a7b3b77b` |
+| `puzzles/route-trail.png`                 | `6e672fe715c079d27cfe44160dbb2d4ff896a1712653bb138a4d07353a5c2047` |
+| `puzzles/route-rocks.png`                 | `32fd27318b9ac7220c31b4e2e9d9b4a7c6b12767785f6c47394d4b76fb6943ba` |
+| `puzzles/route-start.png`                 | `3823a522ba6666f2a7bf062b93dd0379261754ae4580801627dc4932ebad6dbe` |
+| `puzzles/route-goal.png`                  | `124f9f36b99d06d38d3d02f29ff82db607a922f8a8b2687d931b449434f250bb` |
+| `puzzles/route-ship.png`                  | `05e75155f9dcff5a1ad78118b701bdfe07b10be35d92523d115a95f44312e3fc` |
+| `puzzles/ruins-puzzle-idol.png`           | `373eab991a189bff87bef11ba67e6e5c7a9adb6379bd07fcecc813d0d9c21758` |
+| `puzzles/ruins-puzzle-mask.png`           | `00be7053dc366b7ed53a383f45cb59fb627e6a87287c8a165d7e0d19409a6e10` |
+| `puzzles/ruins-puzzle-key.png`            | `3b1fa192f4991e700b48e36714c583c16e60a48042846cf202016659bb8a68fd` |
+| `puzzles/ruins-puzzle-statue.png`         | `f41ccba1c940b2dc42155f1db50875bc6251ec9a391abad2000f9118039872ab` |
+| `puzzles/ruins-puzzle-bowl.png`           | `37636d37a63d1537aac770dfaf51a2e3bac1733a7ed973d30467fa3456f03ef1` |

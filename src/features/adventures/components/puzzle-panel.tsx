@@ -4,14 +4,35 @@ import {
   routePlanClientViewSchema,
   sequenceMatchClientViewSchema,
 } from "@/game/puzzles";
+import type { AssetEntry } from "@/game/schemas";
+import { getAsset } from "@/game/themes";
 import { prisma } from "@/lib/db/prisma";
 import type { ChildContext } from "@/server/policies/context";
 import { getPuzzleForChild } from "@/server/services/adventure.service";
 
 import { CluePuzzle } from "./clue-puzzle";
 import { PairPuzzle } from "./pair-puzzle";
-import { RoutePuzzle } from "./route-puzzle";
+import { RoutePuzzle, type RouteTileName } from "./route-puzzle";
 import { SequencePuzzle } from "./sequence-puzzle";
+
+/** Theme art for a puzzle's choices, keyed by the choice's own key/symbol (`puzzle.<puzzle>.<lowercase key>`). */
+function artFor(themeKey: string, puzzleKey: string, keys: string[]): Record<string, AssetEntry> {
+  const art: Record<string, AssetEntry> = {};
+  for (const key of keys) {
+    const asset = getAsset(themeKey, `puzzle.${puzzleKey}.${key.toLowerCase()}`);
+    if (asset) art[key] = asset;
+  }
+  return art;
+}
+
+function routeTiles(themeKey: string): Partial<Record<RouteTileName, AssetEntry>> {
+  const tiles: Partial<Record<RouteTileName, AssetEntry>> = {};
+  for (const name of ["water", "trail", "rocks", "start", "goal", "ship"] as const) {
+    const asset = getAsset(themeKey, `route.${name}`);
+    if (asset) tiles[name] = asset;
+  }
+  return tiles;
+}
 
 /**
  * Server component that picks the right puzzle UI for a puzzle type. It only ever receives the verifier's
@@ -20,6 +41,7 @@ import { SequencePuzzle } from "./sequence-puzzle";
 export async function PuzzlePanel({
   ctx,
   adventureKey,
+  themeKey,
   chapterKey,
   puzzleKey,
   available,
@@ -29,6 +51,8 @@ export async function PuzzlePanel({
 }: {
   ctx: ChildContext;
   adventureKey: string;
+  /** Selects the art; puzzle logic never depends on it. */
+  themeKey: string;
   chapterKey: string;
   puzzleKey: string;
   available: boolean;
@@ -73,6 +97,11 @@ export async function PuzzlePanel({
       <PairPuzzle
         puzzleId={puzzle.id}
         title={puzzle.title}
+        art={artFor(
+          themeKey,
+          puzzleKey,
+          [...view.parts, ...view.tools].map((i) => i.key),
+        )}
         parts={view.parts}
         tools={view.tools}
         hint={view.hint}
@@ -86,6 +115,11 @@ export async function PuzzlePanel({
       <CluePuzzle
         puzzleId={puzzle.id}
         title={puzzle.title}
+        art={artFor(
+          themeKey,
+          puzzleKey,
+          view.items.map((i) => i.key),
+        )}
         items={view.items}
         slots={view.slots}
         clues={view.clues}
@@ -100,6 +134,7 @@ export async function PuzzlePanel({
         puzzleId={puzzle.id}
         title={puzzle.title}
         board={routePlanClientViewSchema.parse(puzzle.view)}
+        tiles={routeTiles(themeKey)}
         solved={puzzle.solved}
       />
     );
@@ -110,6 +145,7 @@ export async function PuzzlePanel({
       <SequencePuzzle
         puzzleId={puzzle.id}
         title={puzzle.title}
+        art={artFor(themeKey, puzzleKey, view.symbols)}
         symbols={view.symbols}
         hint={view.hint}
         solved={puzzle.solved}

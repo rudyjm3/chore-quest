@@ -162,3 +162,8 @@ All incoming artwork is **prototype/reference material**. It is not production-a
 
 - **Generation:** `gpt-image-2-high` edits of the shipped `child-avatar-base.png` and `pip.png`; background removed deterministically; candidates in `design/incoming/production-candidates/2026-12-27/characters-extra/`.
 - **Approval:** the assistant, under the owner's delegation; not individually reviewed. The legal and commercial review is open and not asserted.
+
+## 2026-12-27 — Puzzle symbols and route-board tiles
+
+- **Generation:** `gpt-image-2-high` sheets (text prompt plus one approved collectible icon for style); cut apart and normalised deterministically; candidates and the sheets are in `design/incoming/production-candidates/2026-12-27/puzzle-symbols/`.
+- **Approval:** the assistant, under the owner's delegation; not individually reviewed. The legal and commercial review is open and not asserted.
