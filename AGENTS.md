@@ -12,7 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project purpose
 
-Chore Quests is a family chore/routine/goal manager with a theme-independent adventure engine.
+Chore Quest is a family chore/routine/goal manager with a theme-independent adventure engine.
 Parents assign responsibilities; children complete them; verified completions drive points, goals,
 and adventure progress. The first theme is the Pirate Adventure. Children under 13 are expected users:
 privacy and safety are foundational, not features.

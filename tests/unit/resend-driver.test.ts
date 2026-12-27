@@ -10,7 +10,7 @@ const message: EmailMessage = {
   text: "Open https://app.example.test/verify?token=secret-token",
 };
 const API_KEY = "test-api-key";
-const FROM = "Chore Quests <no-reply@example.test>";
+const FROM = "Chore Quest <no-reply@example.test>";
 
 function sender(fetchImpl: typeof fetch, timeoutMs?: number) {
   return createResendEmailSender({ apiKey: API_KEY, from: FROM, fetch: fetchImpl, timeoutMs });

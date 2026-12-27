@@ -161,3 +161,21 @@ Delegated approval, as in the chapter-scene record above: the 14 collectible ico
 | `cosmetics/parrot-perch.png`            | `937e4a13efb6f43d16e020dd981c226f630130bf2a7e66621bdc4b78c18aa092` |
 | `cosmetics/brass-cannon.png`            | `0fa75405d8fc744c2815b7cf3e0be7f3904c19d8d2728139b0c8ee1528cbb7e8` |
 | `cosmetics/captain-hat.png`             | `9e718430da3ca01fe748aaef8ea0622b32c713b32595ca6e5b189b9b7de853f2` |
+
+## Decision record — 2026-12-27: Chore Quest brand (name, wordmark, emblem, app icons)
+
+- **Name:** the owner declared "Chore Quest" final on 2026-12-27. User-facing copy, email templates, metadata, docs and CI now say "Chore Quest" (not "Chore Quests").
+- **Trademark/name search: NOT done.** The plan requires a clearance check before launch; nothing in this repo asserts the name is cleared. Do it before store submission.
+- **Art:** an original wordmark and compass-wheel emblem generated for this project (not extracted from any baked mockup), approved by the assistant under the owner's delegation; the owner has not individually reviewed them and can reject them. The emblem is deliberately text-free and the wordmark is a separate file.
+- Shipped: `public/brand/` (wordmark 1600×400, emblem 1024×1024, PWA icons 192/512 and a maskable 512), `src/app/icon.png`, `src/app/apple-icon.png`, `src/app/favicon.ico`, and a web manifest (`src/app/manifest.ts`). Sources: `design/incoming/production-candidates/2026-12-27/brand/`.
+- This does not clear the rights/provenance gate (decision 12).
+
+| File                 | SHA-256                                                            |
+| -------------------- | ------------------------------------------------------------------ |
+| `emblem.png`         | `1f7fda0ff30faa380946ac95f50b9346e5c6489279ca928d9c6a2cc3e8d16d0a` |
+| `wordmark.png`       | `7353de02437898e2600ca51afe87e730312d2d25dcd6cacae24ac646355bd04b` |
+| `icon-192.png`       | `c4d972c743a3415207b202ff251462a4db681b19dd6ca349aebc3c92b2d81937` |
+| `icon-512.png`       | `1de9321f0dda0d7f47ace4324d724822ada06798533c1499977ad9d74c10992d` |
+| `maskable-512.png`   | `11ed71a3728124d00c37c6cd3083ffc02c518009d7dc2896f2bc848c0d002835` |
+| `app/icon.png`       | `1de9321f0dda0d7f47ace4324d724822ada06798533c1499977ad9d74c10992d` |
+| `app/apple-icon.png` | `cdfc6cc99d57a5300593f3e4f18e2360dcd335955b5ae65ece4f31cf34134d70` |

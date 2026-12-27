@@ -20,7 +20,7 @@ env:
   EMAIL_DRIVER: dev
   # Dummy values: the dev driver ignores them and CI never calls the provider.
   EMAIL_API_KEY: ci-only-dummy-email-api-key
-  EMAIL_FROM: Chore Quests <no-reply@example.com>
+  EMAIL_FROM: Chore Quest <no-reply@example.com>
   REQUIRE_EMAIL_VERIFICATION: "true"
 
 jobs:

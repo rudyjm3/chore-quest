@@ -96,7 +96,7 @@ export async function listAuditLog(
       action: row.action,
       actorLabel:
         row.actorType === "SYSTEM"
-          ? "Chore Quests"
+          ? "Chore Quest"
           : (row.actorUser?.name ?? row.actorChild?.displayName ?? "Someone"),
       summary: summarizeAudit(
         row.action,

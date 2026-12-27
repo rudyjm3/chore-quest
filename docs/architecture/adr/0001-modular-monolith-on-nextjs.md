@@ -4,7 +4,7 @@
 
 ## Context
 
-Chore Quests combines a family management application and an adventure engine. Both must evolve
+Chore Quest combines a family management application and an adventure engine. Both must evolve
 quickly, share identity and data, and be deployable by a small team on Vercel + managed PostgreSQL.
 
 ## Decision

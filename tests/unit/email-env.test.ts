@@ -37,7 +37,7 @@ describe("email environment validation", () => {
     expect(getServerEnv().EMAIL_DRIVER).toBe("dev");
   });
 
-  it.each(["no-reply@example.com", "Chore Quests <no-reply@example.com>"])(
+  it.each(["no-reply@example.com", "Chore Quest <no-reply@example.com>"])(
     "accepts resend with sender %s",
     (from) => {
       email("resend", "key", from);
@@ -59,8 +59,8 @@ describe("email environment validation", () => {
     "no-reply@example.com\r\nBcc: other@example.com",
     "Chore\nQuests <no-reply@example.com>",
     "no-reply@example.com\n",
-    "Chore Quests",
-    "Chore Quests <not-an-address>",
+    "Chore Quest",
+    "Chore Quest <not-an-address>",
     "<no-reply@example.com> trailing",
   ])("rejects sender %j without echoing it", (from) => {
     email("resend", "secret-key", from);

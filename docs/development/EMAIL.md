@@ -44,7 +44,7 @@ old `PENDING` row (for example after a process stopped mid-send) is ambiguous to
 1. Create the Resend account and verify the sending domain by publishing the SPF and DKIM records it lists. Also publish a DMARC record
    (`_dmarc.<domain>`; start with `p=none` and tighten once reports look clean).
 2. Add `EMAIL_API_KEY` (a key limited to sending) and `EMAIL_FROM` (a `no-reply` address on that domain, for example
-   `Chore Quests <no-reply@example.com>`) to the deployment secret store. Never commit either key or put it in a `NEXT_PUBLIC_*` name.
+   `Chore Quest <no-reply@example.com>`) to the deployment secret store. Never commit either key or put it in a `NEXT_PUBLIC_*` name.
 3. Set `EMAIL_DRIVER=resend` and keep `REQUIRE_EMAIL_VERIFICATION=true`. The server refuses to start with incomplete values.
 4. Smoke test: send a verification, a password reset and a guardian invitation to test parent accounts. Confirm acceptance in the
    provider dashboard and arrival in the inbox, without copying addresses or links into an issue or log.

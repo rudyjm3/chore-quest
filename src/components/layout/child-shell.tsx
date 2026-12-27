@@ -27,7 +27,7 @@ export function ChildShell({
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold tracking-widest text-pirate-gold uppercase">
-              Chore Quests
+              Chore Quest
             </p>
             <p className="text-lg font-bold" data-testid="child-name">
               Ahoy, {childName}!

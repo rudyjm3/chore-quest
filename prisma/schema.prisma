@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Chore Quests — Prisma schema
+// Chore Quest — Prisma schema
 //
 // Sections (each section was introduced by its own migration, in this order):
 //   1. Authentication, users, families, children, audit

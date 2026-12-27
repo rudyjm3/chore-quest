@@ -1,6 +1,6 @@
 # Threat model
 
-Scope: the pilot deployment of Chore Quests (Next.js on Vercel, PostgreSQL on Supabase, mail through Resend). Written for Phase 6B
+Scope: the pilot deployment of Chore Quest (Next.js on Vercel, PostgreSQL on Supabase, mail through Resend). Written for Phase 6B
 (`docs/specs/phase-6-security.md`, ADR 0024). Controls are described in [SECURITY.md](SECURITY.md) and privacy rules in
 [PRIVACY.md](PRIVACY.md). Review this document whenever a new public endpoint, data type, vendor or auth flow is added.
 

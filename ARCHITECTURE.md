@@ -1,6 +1,6 @@
 # Architecture
 
-Chore Quests is a **modular monolith** on Next.js. Two systems share one codebase and one database
+Chore Quest is a **modular monolith** on Next.js. Two systems share one codebase and one database
 but are kept logically separate:
 
 - **System A — Family management**: families, children, tasks, routines, approvals, goals, rewards.
