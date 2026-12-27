@@ -1,16 +1,16 @@
 manifest_id,in_manifest,type,declared_size,current_path,placeholder,referenced_by,incoming_candidate (status),gap
 map.world,yes,background,1600x900,/assets/adventures/pirate/world-map/world-map.svg,yes,,assets/ocean_background.svg (USABLE_TEMP),candidate = clean ocean SVG only; islands and labels must be separate layers
 scene.home-port,yes,scene,1600x900,/assets/adventures/pirate/scenes/home-port.webp,no,chapter:home-port,assets/home_port_scene.jpg (USABLE_TEMP),production art approved 2026-12-27 (3200x1800 WebP)
-scene.parrot-island,yes,scene,1600x900,/assets/adventures/pirate/scenes/parrot-island.svg,yes,chapter:parrot-island,,no art candidate
-scene.skull-reef,yes,scene,1600x900,/assets/adventures/pirate/scenes/skull-reef.svg,yes,chapter:skull-reef,,no art candidate
-scene.whispering-jungle,yes,scene,1600x900,/assets/adventures/pirate/scenes/whispering-jungle.svg,yes,chapter:whispering-jungle,,no art candidate
-scene.treasure-island,yes,scene,1600x900,/assets/adventures/pirate/scenes/treasure-island.svg,yes,chapter:treasure-island,,no art candidate
+scene.parrot-island,yes,scene,1600x900,/assets/adventures/pirate/scenes/parrot-island.webp,no,chapter:parrot-island,,production art shipped 2026-12-27 (3200x1800 WebP; delegated approval)
+scene.skull-reef,yes,scene,1600x900,/assets/adventures/pirate/scenes/skull-reef.webp,no,chapter:skull-reef,,production art shipped 2026-12-27 (3200x1800 WebP; delegated approval)
+scene.whispering-jungle,yes,scene,1600x900,/assets/adventures/pirate/scenes/whispering-jungle.webp,no,chapter:whispering-jungle,,production art shipped 2026-12-27 (3200x1800 WebP; delegated approval)
+scene.treasure-island,yes,scene,1600x900,/assets/adventures/pirate/scenes/treasure-island.webp,no,chapter:treasure-island,,production art shipped 2026-12-27 (3200x1800 WebP; delegated approval)
 character.captain,yes,character,256x384,/assets/adventures/pirate/characters/captain.png,no,,assets/captain.jpg (USABLE_TEMP),candidate available (needs approval)
 character.pip,yes,character,256x256,/assets/adventures/pirate/characters/pip.png,no,,assets/pip_parrot.jpg (USABLE_TEMP_AFTER_CLEANUP),candidate available (needs approval)
 ship.starter,yes,ship,320x240,/assets/adventures/pirate/ships/ship-starter.svg,yes,item:ship-starter; crew-camp ship scene,assets/ships/starter_ship_256.png (USABLE_TEMP),candidate available (needs approval)
 item.supply-crate,yes,collectible,96x96,/assets/adventures/pirate/collectibles/supply-crate.svg,yes,item:supply-crate,,no art candidate
 item.compass-feather,yes,collectible,96x96,/assets/adventures/pirate/collectibles/compass-feather.svg,yes,item:compass-feather,,no art candidate
-scene.shipwreck-cove,yes,scene,1600x900,/assets/adventures/pirate/scenes/shipwreck-cove.svg,yes,chapter:shipwreck-cove,,no art candidate
+scene.shipwreck-cove,yes,scene,1600x900,/assets/adventures/pirate/scenes/shipwreck-cove.webp,no,chapter:shipwreck-cove,,production art shipped 2026-12-27 (3200x1800 WebP; delegated approval)
 item.salvage-plank,yes,collectible,96x96,/assets/adventures/pirate/collectibles/salvage-plank.svg,yes,item:salvage-plank,,no art candidate
 item.rope-coil,yes,collectible,96x96,/assets/adventures/pirate/collectibles/rope-coil.svg,yes,item:rope-coil,,no art candidate
 item.chart-piece,yes,collectible,96x96,/assets/adventures/pirate/collectibles/chart-piece.svg,yes,item:chart-piece,,no art candidate

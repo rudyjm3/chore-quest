@@ -27,5 +27,8 @@ Production art (`placeholder: false` in the manifest), owner-approved 2026-12-26
   `hidden-cove`, `lighthouse`, `quest-board`, `supply-shop`; displayed at 880×588). Used as hub card thumbnails and as the
   header image on each location page. `dock` has no page yet.
 
-Every other pirate asset (the other chapter scenes, collectibles, cosmetics, UI) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
+- `adventures/pirate/scenes/<chapterKey>.webp` — five more 3200×1800 chapter scenes (`scene.parrot-island`, `shipwreck-cove`, `skull-reef`,
+  `whispering-jungle`, `treasure-island`), displayed at 1600×900, painted to the authored hotspot positions.
+
+Every other pirate asset (collectibles, cosmetics, UI) is still a flat-colour prototype placeholder (`placeholder: true`) and must be
 replaced before launch. See `design/ASSET_DECISIONS.md` and `design/asset-audit/PROVENANCE.md` for provenance.
